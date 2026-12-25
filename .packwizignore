@@ -1,0 +1,18 @@
+# Repo, agent, CI, and editor metadata
+.agents/**
+.github/**
+.vscode/**
+.idea/**
+README.md
+LICENSE
+LICENSE*
+CHANGELOG.md
+
+# Local test servers and logs
+server/**
+run/**
+*.log
+
+# Placeholder and OS metadata files
+**/.gitkeep
+Thumbs.db

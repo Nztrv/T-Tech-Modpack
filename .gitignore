@@ -1,0 +1,12 @@
+# Exported modpack archives
+*.mrpack
+*.zip
+
+# Local test servers and game instances
+server/
+run/
+
+# Logs and OS/editor junk
+*.log
+.DS_Store
+Thumbs.db
