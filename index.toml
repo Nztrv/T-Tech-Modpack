@@ -257,7 +257,7 @@ metafile = true
 
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
-hash = "835bd8b05a05ce6c0981ddc37c49e4c476aa0414cc2a5321fd9f8994193b6feb"
+hash = "c873980cc4df2765285197be769b722189f95d28bfac65c7c57663ccc5d4a29e"
 metafile = true
 
 [[files]]
@@ -277,7 +277,7 @@ metafile = true
 
 [[files]]
 file = "mods/jei.pw.toml"
-hash = "5d5ea0ac866824b48ee2ac14e23192d782e22c6f05819b9cde94b0c5b70282e5"
+hash = "87bcac8ee07e565a1b2772cdd5a78f900377d3a4893a4480a22043ec34d4d19c"
 metafile = true
 
 [[files]]
@@ -317,7 +317,7 @@ metafile = true
 
 [[files]]
 file = "mods/long-nbt-killer.pw.toml"
-hash = "0b42533f39fe1ee4eea9655eb131ec5f756b2dac22ea7e32a2a1a32131621086"
+hash = "c5b2668e289bd1f2f4648e2c12ab31827de6568f19538a1dd9d5a77f932fa44e"
 metafile = true
 
 [[files]]
@@ -343,6 +343,11 @@ metafile = true
 [[files]]
 file = "mods/memory-settings.pw.toml"
 hash = "92e4ac64e8646a2fdd0cfcdf448199ea9381ad74b96ffe284466c811072a23d9"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "43a2cc3f06021f7a1862e9ef5be384bb39abec748e62c0d6d918dc80bdb04d12"
 metafile = true
 
 [[files]]

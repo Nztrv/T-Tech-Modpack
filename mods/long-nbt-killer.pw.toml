@@ -1,13 +1,14 @@
 name = "Long NBT Killer"
-filename = "LongNbtKiller-Forge-1.20.2-1.0.0.jar"
+filename = "LongNbtKiller-Forge-1.20.1-1.0.0.jar"
 side = "both"
+pin = true
 
 [download]
-url = "https://cdn.modrinth.com/data/rWOcJQI6/versions/9YPdHp3H/LongNbtKiller-Forge-1.20.2-1.0.0.jar"
-hash-format = "sha512"
-hash = "7b38ea08e3e15741bc0f212b1c326bfd47019ba05481b73208e2a91f6d2c57c0cf7c661beeb82a0f719956ec39cebebd4b316972bcaa54401261b9f975d7d49d"
+hash-format = "sha1"
+hash = "f185e91d40a1c12d96c176cdf635532e9b066bb3"
+mode = "metadata:curseforge"
 
 [update]
-[update.modrinth]
-mod-id = "rWOcJQI6"
-version = "9YPdHp3H"
+[update.curseforge]
+file-id = 4956449
+project-id = 950085

@@ -1,12 +1,12 @@
 name = "T-Tech Modpack"
 author = "Nztrv"
-version = "0.2.0"
+version = "0.2.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "c56a2aa3bec67e6b77a762439ddf56bca5246d13e264c677b1b4895ec03b6568"
+hash = "fcf7467b5aed8d8ba1d9800b8fcfa4fd643ba232b9584f843f660c4f6fdf9ed6"
 
 [versions]
 forge = "47.4.32"
