@@ -156,11 +156,6 @@ hash = "c2dd4c95f3b6a0949cf7c2787377a93ff08af93f18bc31a1b3b625ebea5162d1"
 metafile = true
 
 [[files]]
-file = "mods/fancymenu.pw.toml"
-hash = "00ac8500047ee3d68d529fb2acbf57be3c0f622531ab0434bf192b2d3760937e"
-metafile = true
-
-[[files]]
 file = "mods/farsight.pw.toml"
 hash = "745d4fd379fcad3e86953e60bf77a789c39234b0b5774a08cd7059089cbfeead"
 metafile = true
