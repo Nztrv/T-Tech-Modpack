@@ -16,3 +16,9 @@ run/**
 # Placeholder and OS metadata files
 **/.gitkeep
 Thumbs.db
+
+# Distribution, staging, and helper scripts
+scripts/**
+prism/**
+dist/**
+_site/**
