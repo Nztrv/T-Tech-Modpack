@@ -1,0 +1,13 @@
+name = "Fastvancements"
+filename = "fastvancements-1.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TArrF9ym/versions/pRaKEJ3r/fastvancements-1.3.jar"
+hash-format = "sha512"
+hash = "78064877f8891d59ddc84a8517be6a3c5294e997057729627be2c30d1951d0e9d9a3685c1e101ed301020ca352d4c7737d9d7ed4042781fc1d5f072d45f91f73"
+
+[update]
+[update.modrinth]
+mod-id = "TArrF9ym"
+version = "pRaKEJ3r"

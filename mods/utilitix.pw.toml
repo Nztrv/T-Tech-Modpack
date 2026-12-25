@@ -1,0 +1,13 @@
+name = "UtilitiX"
+filename = "UtilitiX-1.20.1-0.8.29.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MMMWYsjm/versions/r68qCdKs/UtilitiX-1.20.1-0.8.29.jar"
+hash-format = "sha512"
+hash = "32ff37d9e8250b22d64a6bbc35e2158932f631bb1a6616d20cbf235c00cf02357e7abbe8af5bdb96f7e0ab886ac8c87c18abce90477ba32c9f070d5d165349f5"
+
+[update]
+[update.modrinth]
+mod-id = "MMMWYsjm"
+version = "r68qCdKs"

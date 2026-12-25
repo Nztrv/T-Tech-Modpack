@@ -1,0 +1,13 @@
+name = "SuperMartijn642's Config Lib"
+filename = "supermartijn642configlib-1.1.8.1-forge-mc1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/LN9BxssP/versions/KT8WtKbg/supermartijn642configlib-1.1.8.1-forge-mc1.20.1.jar"
+hash-format = "sha512"
+hash = "382d1f6284f76d0f0a720d206772bcb2218103d365059fde6f36ee9b32a54c8008342b8d301af1002a8801ea8c79c2247bf9146463e588204e0c85cb86398171"
+
+[update]
+[update.modrinth]
+mod-id = "LN9BxssP"
+version = "KT8WtKbg"

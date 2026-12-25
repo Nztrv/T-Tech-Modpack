@@ -1,0 +1,13 @@
+name = "Configuration"
+filename = "configuration-forge-3.1.1+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3WjjSM5O/versions/qyAZOGzj/configuration-forge-3.1.1%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "61101431204f8df4fdf8c15a116cf7f76ab474e0c3994d559919993757fbea55226107957036bad0d13beccb7bd5edd6b7e2dc6b057a24fc569d020c8f4a0b6c"
+
+[update]
+[update.modrinth]
+mod-id = "3WjjSM5O"
+version = "qyAZOGzj"

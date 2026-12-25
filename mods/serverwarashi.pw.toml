@@ -1,0 +1,13 @@
+name = "ServerWarashi"
+filename = "serverwarashi-1.20.1-2.1.1.3-all.jar"
+side = "server"
+
+[download]
+hash-format = "sha1"
+hash = "bc852f5e7417f718824f9fc43b71065ee5a881c4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9028822
+project-id = 1359418

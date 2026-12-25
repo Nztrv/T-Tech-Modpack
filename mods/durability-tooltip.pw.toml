@@ -1,0 +1,13 @@
+name = "Durability Tooltip"
+filename = "durabilitytooltip-1.3.0-forge-mc1.20.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/smUP7V3r/versions/MsOetzmJ/durabilitytooltip-1.3.0-forge-mc1.20.jar"
+hash-format = "sha512"
+hash = "2c1b9f32e184339c901d2c826c27253a7ea9f25ffde477b7c14b4a26cd915a54aad28bcae70989fe78f771cd887bb9e35aa05916761747be039239e675c59779"
+
+[update]
+[update.modrinth]
+mod-id = "smUP7V3r"
+version = "MsOetzmJ"

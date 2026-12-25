@@ -1,0 +1,13 @@
+name = "No Chat Reports"
+filename = "NoChatReports-FORGE-MC1.20.1-v2.2.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qQyHxfxd/versions/nxKNBgJb/NoChatReports-FORGE-MC1.20.1-v2.2.6.jar"
+hash-format = "sha512"
+hash = "23c027176250b3b64d9707fb2428b0ccb78ca334c286360866fca90eb8c5240122f169263aa62082f13a97f39bd4221221298e8a43f064c165c481f0e182b44c"
+
+[update]
+[update.modrinth]
+mod-id = "qQyHxfxd"
+version = "nxKNBgJb"
