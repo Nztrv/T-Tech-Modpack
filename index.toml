@@ -158,11 +158,15 @@ hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
 
 [[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
-hash = "043addba82a59fb5014c6167c87483f6dbdff0e682c45571e5c26b9e2abd1376"
+hash = "62d98a950b65aa9a3fe328685a1f06429dc7a6dd801e3fd744e3f3df7a95e936"
+
+[[files]]
+file = "kubejs/startup_scripts/old_world_events.js"
+hash = "f7359ce316803614473cfe807315c59fedb10332af370a8c47f7772b8743ad49"
 
 [[files]]
 file = "kubejs/startup_scripts/old_world_portal.js"
-hash = "8b76516128868be8b9742a11c459418e137032236fbeb07572f66add52341f01"
+hash = "aad906b3444c416f06b8f59314c22f7dc954027e19fe9fa0a9dfaf4af9cc5c91"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"

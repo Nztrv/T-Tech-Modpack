@@ -7,8 +7,6 @@
 //   5. Block Nether portals from being lit in or linking to the Old World.
 
 const OLD_WORLD_DIM = 'old_world:old_world'
-const NEW_WORLD_DIM = 'minecraft:overworld'
-const NETHER_DIM = 'minecraft:the_nether'
 const RESPECT_OLD_WORLD_BED = true
 const FORCE_OLD_WORLD_ON_DEATH = true
 
@@ -35,7 +33,7 @@ function isSafeSpawnColumn(level, x, z) {
 function getOrComputeOldWorldSpawn(server) {
   const data = server.persistentData
   if (data.contains('old_world_spawn')) {
-    const saved = data.getCompound('old_world_spawn')
+    var saved = data.getCompound('old_world_spawn')
     return {
       x: saved.getDouble('x'),
       y: saved.getDouble('y'),
@@ -53,12 +51,12 @@ function getOrComputeOldWorldSpawn(server) {
   const step = 8
   const maxRadius = 256
 
-  for (let r = step; !found && r <= maxRadius; r += step) {
-    for (let dx = -r; !found && dx <= r; dx += step) {
+  for (var r = step; !found && r <= maxRadius; r += step) {
+    for (var dx = -r; !found && dx <= r; dx += step) {
       found = isSafeSpawnColumn(oldWorld, dx, -r)
       if (!found) found = isSafeSpawnColumn(oldWorld, dx, r)
     }
-    for (let dz = -r + step; !found && dz <= r - step; dz += step) {
+    for (var dz = -r + step; !found && dz <= r - step; dz += step) {
       found = isSafeSpawnColumn(oldWorld, -r, dz)
       if (!found) found = isSafeSpawnColumn(oldWorld, r, dz)
     }
@@ -66,7 +64,7 @@ function getOrComputeOldWorldSpawn(server) {
 
   if (!found) {
     oldWorld.getChunk(0, 0)
-    const fallbackY = Math.max(64, oldWorld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0))
+    var fallbackY = Math.max(64, oldWorld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0))
     found = { x: 0.5, y: fallbackY, z: 0.5 }
     console.warn('[old_world_rules] No ideal dry Beta surface found within radius ' + maxRadius + '; using fallback (' + found.x + ', ' + found.y + ', ' + found.z + ')')
   }
@@ -103,33 +101,33 @@ function resolveOldWorldRespawnPos(server, player) {
   if (!oldWorld) return null
 
   if (RESPECT_OLD_WORLD_BED && player.persistentData.contains('old_world_bed')) {
-    const bed = player.persistentData.getCompound('old_world_bed')
-    const bx = bed.getInt('x')
-    const by = bed.getInt('y')
-    const bz = bed.getInt('z')
-    const bedPos = new BlockPos(bx, by, bz)
+    var bed = player.persistentData.getCompound('old_world_bed')
+    var bx = bed.getInt('x')
+    var by = bed.getInt('y')
+    var bz = bed.getInt('z')
+    var bedPos = new BlockPos(bx, by, bz)
     oldWorld.getChunk(bx >> 4, bz >> 4)
-    const bedState = oldWorld.getBlockState(bedPos)
+    var bedState = oldWorld.getBlockState(bedPos)
 
     if (bedState.block instanceof BedBlock) {
       // Try standing beside the bed first, then on top of the bed.
-      const offsets = [
+      var offsets = [
         [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1],
         [1, 0, 1], [-1, 0, 1], [1, 0, -1], [-1, 0, -1]
       ]
-      for (let i = 0; i < offsets.length; i++) {
-        const ox = bx + offsets[i][0]
-        const oy = by + offsets[i][1]
-        const oz = bz + offsets[i][2]
-        const below = oldWorld.getBlockState(new BlockPos(ox, oy - 1, oz))
-        const at = oldWorld.getBlockState(new BlockPos(ox, oy, oz))
-        const above = oldWorld.getBlockState(new BlockPos(ox, oy + 1, oz))
+      for (var i = 0; i < offsets.length; i++) {
+        var ox = bx + offsets[i][0]
+        var oy = by + offsets[i][1]
+        var oz = bz + offsets[i][2]
+        var below = oldWorld.getBlockState(new BlockPos(ox, oy - 1, oz))
+        var at = oldWorld.getBlockState(new BlockPos(ox, oy, oz))
+        var above = oldWorld.getBlockState(new BlockPos(ox, oy + 1, oz))
         if (below.blocksMotion() && !at.blocksMotion() && at.fluidState.isEmpty() && !above.blocksMotion() && above.fluidState.isEmpty()) {
           return { x: ox + 0.5, y: oy, z: oz + 0.5 }
         }
       }
-      const onAt = oldWorld.getBlockState(new BlockPos(bx, by + 1, bz))
-      const onAbove = oldWorld.getBlockState(new BlockPos(bx, by + 2, bz))
+      var onAt = oldWorld.getBlockState(new BlockPos(bx, by + 1, bz))
+      var onAbove = oldWorld.getBlockState(new BlockPos(bx, by + 2, bz))
       if (!onAt.blocksMotion() && onAt.fluidState.isEmpty() && !onAbove.blocksMotion()) {
         return { x: bx + 0.5, y: by + 0.6, z: bz + 0.5 }
       }
@@ -157,90 +155,41 @@ ServerEvents.loaded(event => {
 
 PlayerEvents.loggedIn(event => {
   try {
-    const player = event.player
-    const server = event.server
+    var player = event.player
+    var server = event.server
     if (player.persistentData.getBoolean('old_world_initialized')) return
 
-    player.persistentData.putBoolean('old_world_initialized', true)
-    const currentDim = player.level().dimension().location().toString()
+    var currentDim = player.level().dimension().location().toString()
     if (currentDim !== OLD_WORLD_DIM || isPlayerUnsafe(player)) {
-      const spawn = getOrComputeOldWorldSpawn(server)
+      var spawn = getOrComputeOldWorldSpawn(server)
+      if (!spawn) return
       teleportToOldWorld(server, player, spawn)
     }
+    player.persistentData.putBoolean('old_world_initialized', true)
   } catch (err) {
     console.error('[old_world_rules] PlayerEvents.loggedIn error: ' + err)
   }
 })
 
-ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerSetSpawnEvent', event => {
-  try {
-    if (!RESPECT_OLD_WORLD_BED) return
-    const spawnLevel = event.spawnLevel
-    const newSpawn = event.newSpawn
-    if (spawnLevel && spawnLevel.location().toString() === OLD_WORLD_DIM && newSpawn != null) {
-      const data = event.entity.persistentData
-      const tag = data.getCompound('old_world_bed')
-      tag.putInt('x', newSpawn.x)
-      tag.putInt('y', newSpawn.y)
-      tag.putInt('z', newSpawn.z)
-      data.put('old_world_bed', tag)
-    }
-  } catch (err) {
-    console.error('[old_world_rules] PlayerSetSpawnEvent error: ' + err)
-  }
-})
+// The startup Forge listener calls the current server script after respawn.
+global.handleOldWorldRespawn = (player, endConquered) => {
+  if (!endConquered && !FORCE_OLD_WORLD_ON_DEATH) return
+  const server = player.server
+  if (!server) return
+  const uuid = player.uuid
 
-ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerRespawnEvent', event => {
-  try {
-    const endConquered = event.isEndConquered()
-    if (!endConquered && !FORCE_OLD_WORLD_ON_DEATH) return
+  // Let the client finish respawning or exiting the End before teleporting.
+  server.scheduleInTicks(1, () => {
+    try {
+      var livePlayer = server.playerList.getPlayer(uuid)
+      if (!livePlayer) return
 
-    const player = event.entity
-    const server = player.server
-    if (!server) return
-    const uuid = player.uuid
-
-    // Defer by 1 tick so the client finishes respawn / End credits cleanly.
-    server.scheduleInTicks(1, () => {
-      try {
-        const livePlayer = server.playerList.getPlayer(uuid)
-        if (!livePlayer) return
-
-        const currentDim = livePlayer.level().dimension().location().toString()
-        if (endConquered) {
-          const target = resolveOldWorldRespawnPos(server, livePlayer)
-          teleportToOldWorld(server, livePlayer, target)
-        } else if (currentDim !== OLD_WORLD_DIM || isPlayerUnsafe(livePlayer)) {
-          const target = resolveOldWorldRespawnPos(server, livePlayer)
-          teleportToOldWorld(server, livePlayer, target)
-        }
-      } catch (err) {
-        console.error('[old_world_rules] Deferred respawn teleport error: ' + err)
+      var currentDim = livePlayer.level().dimension().location().toString()
+      if (endConquered || currentDim !== OLD_WORLD_DIM || isPlayerUnsafe(livePlayer)) {
+        teleportToOldWorld(server, livePlayer, resolveOldWorldRespawnPos(server, livePlayer))
       }
-    })
-  } catch (err) {
-    console.error('[old_world_rules] PlayerRespawnEvent error: ' + err)
-  }
-})
-
-ForgeEvents.onEvent('net.minecraftforge.event.level.BlockEvent$PortalSpawnEvent', event => {
-  try {
-    if (event.level.dimension().location().toString() === OLD_WORLD_DIM) {
-      event.setCanceled(true)
+    } catch (err) {
+      console.error('[old_world_rules] Deferred respawn teleport error: ' + err)
     }
-  } catch (err) {
-    console.error('[old_world_rules] PortalSpawnEvent error: ' + err)
-  }
-})
-
-ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', event => {
-  try {
-    const fromDim = event.entity.level().dimension().location().toString()
-    const toDim = event.dimension.location().toString()
-    if (fromDim === OLD_WORLD_DIM && toDim === NETHER_DIM) {
-      event.setCanceled(true)
-    }
-  } catch (err) {
-    console.error('[old_world_rules] EntityTravelToDimensionEvent error: ' + err)
-  }
-})
+  })
+}
