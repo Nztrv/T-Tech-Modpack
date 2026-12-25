@@ -81,11 +81,6 @@ hash = "dc051a5b15f851b06f913b2522d327b1ebd5b0421275f19950529b4bac89c62a"
 metafile = true
 
 [[files]]
-file = "mods/collections-of-optimizations.pw.toml"
-hash = "9f11c067358be7f91fee343cb22f83c56684b48b002121b1ee1f8e87dcfe131d"
-metafile = true
-
-[[files]]
 file = "mods/colorful-hearts.pw.toml"
 hash = "7981cc78d8cb003af39d161cfe26173c3cbdb327b47bce79fc61123c915fb9e0"
 metafile = true
@@ -212,7 +207,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-chunks-forge.pw.toml"
-hash = "916d7fca1be8e49f1c780e5a1bc9e6c5e8ef195f3d5ebe68d4b25e15ae264002"
+hash = "41158a94eafb6102940a635efb059c42a2894c6b06b65c10eb56c6754263336f"
 metafile = true
 
 [[files]]
