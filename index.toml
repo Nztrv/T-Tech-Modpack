@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "kubejs/client_scripts/ftbchunks_spawn_fix.js"
+hash = "c95068f1d135912eadbb08e3d3d3deea716185572eccfe1043b3626dd737ffa9"
+
+[[files]]
 file = "mods/ai-improvements.pw.toml"
 hash = "a624c17be58a19cca8a8e3e61b8060e43a3c77b44efdaafd3a1826642aafa3da"
 metafile = true
