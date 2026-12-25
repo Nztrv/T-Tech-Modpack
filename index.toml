@@ -212,7 +212,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-chunks-forge.pw.toml"
-hash = "41158a94eafb6102940a635efb059c42a2894c6b06b65c10eb56c6754263336f"
+hash = "916d7fca1be8e49f1c780e5a1bc9e6c5e8ef195f3d5ebe68d4b25e15ae264002"
 metafile = true
 
 [[files]]
