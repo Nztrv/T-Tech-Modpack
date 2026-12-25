@@ -1,0 +1,14 @@
+name = "Moderner Beta"
+filename = "moderner-beta-forge-4.1.10+1.20.1.jar"
+side = "both"
+pin = true
+
+[download]
+url = "https://cdn.modrinth.com/data/xkrdwmh2/versions/GCiNHFPF/moderner-beta-forge-4.1.10%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "afdcc08e7a4f82b1f005fc6f232e93f11a0eb2967cc35287962b62d2a6042ffc72908aed63a0fec7265730a5ee3de58d3a9ba2018b85dd33a0ffb0720e3445f1"
+
+[update]
+[update.modrinth]
+mod-id = "xkrdwmh2"
+version = "GCiNHFPF"

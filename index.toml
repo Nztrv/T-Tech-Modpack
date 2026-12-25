@@ -1,8 +1,168 @@
 hash-format = "sha256"
 
 [[files]]
+file = "defaultconfigs/respawn-server.toml"
+hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
+
+[[files]]
 file = "kubejs/client_scripts/ftbchunks_spawn_fix.js"
 hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
+
+[[files]]
+file = "kubejs/data/moderner_beta/tags/worldgen/biome/surface_config/sand.json"
+hash = "42d5c63c7eff2f328f644d7d570de42cb095d530c98d27144e493d234681fc12"
+
+[[files]]
+file = "kubejs/data/old_world/dimension/old_world.json"
+hash = "a407c2655e369024cb2f613e7c6cb1e670988d4a7a1175430d636d39a180257f"
+
+[[files]]
+file = "kubejs/data/old_world/dimension_type/old_world.json"
+hash = "bc4fe74421f80cd630dcabfe7b7fc8c2a8d82d3deb060d3b62ebbe55c52c6f31"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_cold_ocean.json"
+hash = "928d928ff98a6029d7831b5c5f9661a2b6e2ad5a4d0a4e4c106d6c8be5cb57f6"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_desert.json"
+hash = "09221502f5c91125f7d761da93e82ac0abf2e60b452fc23624687dc0851d12a6"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_forest.json"
+hash = "b14b2e59c77b99774a1071946cdd8caaf889bb6e1d6ea04a17e8b360afe43481"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_frozen_ocean.json"
+hash = "7ab2282d5ea0838507bbf4e6a44b3876eb63307adc40c190fee7d1a03eb8cc1b"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_lukewarm_ocean.json"
+hash = "9e90a8139c73aacc2960e68f28f5b578f6bc3d616372c84fb32662106399258d"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_ocean.json"
+hash = "375dece7d35ad2e944cdadcb289afd26474cee8381745b9733ffa6f229879a8a"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_plains.json"
+hash = "de2880aa205387b586297021ed0894259d34705f091eeda197dc9dd7a48f8679"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_rainforest.json"
+hash = "0f19b3b055383358fd8a515eef738313fa08d8b6f28727226429cb9966fe5a86"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_savanna.json"
+hash = "29be60abc2e0b6a8c88ccd07e59c1b35088e4632a10c8260ca29fc536cf45587"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_seasonal_forest.json"
+hash = "a572dd66f48f06a180b0808f40f8d12afe6b24df1bd3974db2a6fa351858b36d"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_shrubland.json"
+hash = "3c8c166691b7f98672ded748acc39aa100cbd644b54981ceefd55f6c4578d5c7"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_swampland.json"
+hash = "080b3057bcafc84eb46a96cfdb7027b75923d2b4b2791010d12d0f5afe64967f"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_taiga.json"
+hash = "b859d43d87a1788dc9212a0ca9944fb82a702a083a2838b8e9648a32044154a5"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_tundra.json"
+hash = "a1186957cfbbb14375ce7e9a88437f020b2371e4774d05e65898f66951fce8a0"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/biome/beta_warm_ocean.json"
+hash = "77480eb99a37033e70e2114a1954925175d8e884f3a898ffec9b1347dd2f1407"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_coal_beta.json"
+hash = "fa120d92d207e35965192c25458b45d78b8ff1776b46436506a70ac9d3ebac34"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_copper_beta.json"
+hash = "c708064a86e94a5f5978d85a677022cb1aed33cd5076c2ae57e62768f19df496"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_diamond_beta.json"
+hash = "183f221332e23925e0e801edd3fba8db08fe906738d04f5b9b6f24c5d05e0695"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_dirt_beta.json"
+hash = "0885639ba474311e0a5773f486e4b3fc2b3cfbc09f9989ef7e460dd75d61e209"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_gold_beta.json"
+hash = "9b7d0620cd57249e2aaae12afa34e042fe416937632c3b20f8873f1992ef2b8a"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_gravel_beta.json"
+hash = "8bdc493b0aaececdd226f0ee37c0a51f41ea0504479f8319169cc39717ae8b97"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_iron_beta.json"
+hash = "a9206703d799cc3cde6a742218fc2b147226a2a8da0e55633c516941b97ce886"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_lapis_beta.json"
+hash = "1ea05821b19ba7a3403fb317663bdd0d2e759820502ee3d19cb6e17ffe87bc9b"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/configured_feature/ore_redstone_beta.json"
+hash = "b2262946588a383dc0ed2e4fa317163b104fcea39dd509389728ae48ef7d5fc5"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/noise_settings/beta_1_7_3.json"
+hash = "a0c1919b5a530eb8826b480b567dbb3352d8d6c6174ec550cb8948096c25e5ef"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_coal_beta.json"
+hash = "bf6446b3ec5dbceb435c44de4d71d1f21c2dd72ff10b059499536c5b189cb86a"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_copper_beta.json"
+hash = "32c05d5a0640a01b908e58b8c6baf4563a6dca00d2f03c39f8d097dc5ee6e603"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_diamond_beta.json"
+hash = "74e77f7602d69d5c9d19634f873094e72c7fd31b261062b6d7d74ee6e29a3354"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_dirt_beta.json"
+hash = "02e7c354edaaf520478f0fe6baf3bb84338ea700872ef2e4aa1cd063ac56a3b7"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_gold_beta.json"
+hash = "37ec9a23bed8f46debe8da0dbf542314e0fde49fe26e4685700cc3cbb67d337a"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_gravel_beta.json"
+hash = "37a74a2356f3c58e1c84ce0006e530e98ad0de8abeeb876c5b287c53e8607845"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_iron_beta.json"
+hash = "e9f81e7ec2d47686136e71aaa86d7c6de2d928d8724bae712a1ea29edc349b35"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_lapis_beta.json"
+hash = "a7d2fbfd4d778c83e741a7e318d294641b9fd4e59750611cb2ecefe91ea2b313"
+
+[[files]]
+file = "kubejs/data/old_world/worldgen/placed_feature/ore_redstone_beta.json"
+hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
+
+[[files]]
+file = "kubejs/server_scripts/old_world_rules.js"
+hash = "043addba82a59fb5014c6167c87483f6dbdff0e682c45571e5c26b9e2abd1376"
+
+[[files]]
+file = "kubejs/startup_scripts/old_world_portal.js"
+hash = "8b76516128868be8b9742a11c459418e137032236fbeb07572f66add52341f01"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"
@@ -117,6 +277,11 @@ metafile = true
 [[files]]
 file = "mods/cupboard.pw.toml"
 hash = "5d3368bcf40c562ea8164ccff8c37cff109a28b7ea8b84bf64652d5abe884ba1"
+metafile = true
+
+[[files]]
+file = "mods/custom-portal-api-reforged.pw.toml"
+hash = "768aa833acade5229fe4efbf1fbfd4d691c9f17e1eb59271e8cb10b53c479521"
 metafile = true
 
 [[files]]
@@ -360,6 +525,11 @@ hash = "86e696f8ac10317cab0be4bd04649866ff1e708e69f5aef2bcd10b25e70dcd5d"
 metafile = true
 
 [[files]]
+file = "mods/moderner-beta.pw.toml"
+hash = "7211becc5ba2fecdbf0dd390f8934ee239e78c30ddcbd018adf72f8c9aa7902d"
+metafile = true
+
+[[files]]
 file = "mods/modernfix.pw.toml"
 hash = "cd5962eba18695b5709327c227abc8bf43c29a091cdf067ed58e9891f7448d20"
 metafile = true
@@ -452,6 +622,11 @@ metafile = true
 [[files]]
 file = "mods/radium-re-reforged.pw.toml"
 hash = "9b519ce552db5190b798b67750b122d72d99d41390f9d84ae027b9931577b4a9"
+metafile = true
+
+[[files]]
+file = "mods/respawn.pw.toml"
+hash = "00288028e0fb3e764881ce03b6fe8d02e88395dedc3e69d458fb537a53d91813"
 metafile = true
 
 [[files]]

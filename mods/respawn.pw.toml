@@ -1,0 +1,13 @@
+name = "Respawn"
+filename = "respawn-1.20.1-1.0.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gtEuPQFO/versions/uS2v3RrO/respawn-1.20.1-1.0.0.1.jar"
+hash-format = "sha512"
+hash = "d61456ac273aedcf4dc3d59d49374cc390830dedcfd72329012595539b30123dba29b8500aea7c082aca4a01a42398a8c95ef47dc7a880471a214236bf14ae01"
+
+[update]
+[update.modrinth]
+mod-id = "gtEuPQFO"
+version = "uS2v3RrO"

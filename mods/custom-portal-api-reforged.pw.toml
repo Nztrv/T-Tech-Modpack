@@ -1,0 +1,13 @@
+name = "Custom Portal API Reforged"
+filename = "cpapireforged-1.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VepYPOdy/versions/l8aUG8oZ/cpapireforged-1.0.2.jar"
+hash-format = "sha512"
+hash = "77891fa49fbfcc439e7fc7313ca1b699f884156c88a185ce578459e1b1274bb48c5646b02a725975fe1132aedb1060772787e8e48981d77db06f4721c749224b"
+
+[update]
+[update.modrinth]
+mod-id = "VepYPOdy"
+version = "l8aUG8oZ"
