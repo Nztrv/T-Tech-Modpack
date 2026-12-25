@@ -21,6 +21,16 @@ hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
 metafile = true
 
 [[files]]
+file = "mods/astages-ftb-quests.pw.toml"
+hash = "d749c14db49dd815229ae8f285797010ccba1afec874c7ffa3df5e096e72cd32"
+metafile = true
+
+[[files]]
+file = "mods/astages.pw.toml"
+hash = "6507c49360bcee38b5a0a3537438eadc1bdb53ac60e9cda7927ed079b54a9a62"
+metafile = true
+
+[[files]]
 file = "mods/attributefix.pw.toml"
 hash = "1af0f2515f459bc59ac0f489ef94bf2d6e0453e57831d5711c64da695929bde9"
 metafile = true
