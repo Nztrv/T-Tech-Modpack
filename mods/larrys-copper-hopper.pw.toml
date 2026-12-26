@@ -1,0 +1,13 @@
+name = "Larry's Copper Hopper"
+filename = "larryscopperhopper-1.0.0-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "64d1bd69989b64074175b79f9a860eb23932e965"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6861279
+project-id = 1322916

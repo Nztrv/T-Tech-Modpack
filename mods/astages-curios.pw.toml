@@ -1,0 +1,13 @@
+name = "AStages Curios"
+filename = "astages_curios-2.0.0-1.20.1-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lBYd97ML/versions/JTsT0ZwK/astages_curios-2.0.0-1.20.1-all.jar"
+hash-format = "sha512"
+hash = "586b6925a8ac4a1c94de301da5e2965946d0158aa1c7ec5d80501c65310d3b41f14d9aaa699003649cfafdceefaa9b9965f51944d403992f7ee96e29d3881e7a"
+
+[update]
+[update.modrinth]
+mod-id = "lBYd97ML"
+version = "JTsT0ZwK"

@@ -1,0 +1,13 @@
+name = "Hardcore Torches"
+filename = "hardcore_torches-1.20.1-x.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Ru97clEJ/versions/nelN8ILF/hardcore_torches-1.20.1-x.jar"
+hash-format = "sha512"
+hash = "9ebbd310367288d84df89162120660e796fa1b6efe91c93fc055362d66c567c801c047a345658d341939fd80c187e6a56d23a4b7d5e5a9e655038866336906bc"
+
+[update]
+[update.modrinth]
+mod-id = "Ru97clEJ"
+version = "nelN8ILF"

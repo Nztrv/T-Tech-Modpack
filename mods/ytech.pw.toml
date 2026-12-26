@@ -1,0 +1,13 @@
+name = "YTech"
+filename = "ytech-1.20.1-0.10.13-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dgeYVBGN/versions/fxYwS9Mv/ytech-1.20.1-0.10.13-all.jar"
+hash-format = "sha512"
+hash = "767db97728b518529aa6bdc929e743907320b4e58f1ececb5bf4bdeebbd138ca0264a8c0f08fa2ac4c6aa89b4af28406b9e541bfb75e708ff2807ebefe194ece"
+
+[update]
+[update.modrinth]
+mod-id = "dgeYVBGN"
+version = "fxYwS9Mv"

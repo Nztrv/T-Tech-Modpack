@@ -184,8 +184,18 @@ hash = "bc9bc4dc5e09b5213fb158a83d63d5def7bb016c3cef65405f8f2f6c0c62b158"
 metafile = true
 
 [[files]]
+file = "mods/appleskin.pw.toml"
+hash = "793693a85f3c87d4e899ee0c58deabc53690bf5a70f17343f28fd5063ce8a1e1"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
+metafile = true
+
+[[files]]
+file = "mods/astages-curios.pw.toml"
+hash = "55239ba0c62c710b7b062ba7f7a39500aba2dfe3a42f7af7c620d48fd5a41cce"
 metafile = true
 
 [[files]]
@@ -221,6 +231,11 @@ metafile = true
 [[files]]
 file = "mods/betterf3.pw.toml"
 hash = "28358fe53c22695b3bf1f93ac2225c46fe3525918b7b993ac36e68a7f0a16fe8"
+metafile = true
+
+[[files]]
+file = "mods/butchery.pw.toml"
+hash = "ef204f1e0702eb75b3179ee28b20c426b338e893fc61685d2b075dc161ca6557"
 metafile = true
 
 [[files]]
@@ -269,6 +284,11 @@ hash = "4063abe583282834b2f78e3b3e6b9ee4d231a680f74c020e405a4ef196f21ee4"
 metafile = true
 
 [[files]]
+file = "mods/copperative.pw.toml"
+hash = "0e5662e56df54c8b4df6005d705c05ee6f3a1e9e1aafa066cf81934c574c9c77"
+metafile = true
+
+[[files]]
 file = "mods/crafting-tweaks.pw.toml"
 hash = "71b6267e2c7f91e6dae89aaea6fefdb36e8fcc15db9ee180d10b5d706d4a657b"
 metafile = true
@@ -281,6 +301,11 @@ metafile = true
 [[files]]
 file = "mods/cupboard.pw.toml"
 hash = "5d3368bcf40c562ea8164ccff8c37cff109a28b7ea8b84bf64652d5abe884ba1"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "9eefd607e0d54ec444e798ccdeede1a09a3939440bd1e11c11b84c07a5134be2"
 metafile = true
 
 [[files]]
@@ -321,6 +346,11 @@ metafile = true
 [[files]]
 file = "mods/extreme_sound_muffler.pw.toml"
 hash = "c2dd4c95f3b6a0949cf7c2787377a93ff08af93f18bc31a1b3b625ebea5162d1"
+metafile = true
+
+[[files]]
+file = "mods/farmers-delight.pw.toml"
+hash = "c83385838fbf5cdd40684e5f6d4b7bcc2126de4abca229a60b7063e57a5a4615"
 metafile = true
 
 [[files]]
@@ -424,6 +454,11 @@ hash = "1f72f53e155c1b3b927ed3ed5c5747447e7713202a96c0d8255f98fe1d0ec94d"
 metafile = true
 
 [[files]]
+file = "mods/hardcore-torches.pw.toml"
+hash = "2ce2f783287a907d31e97edf900401e21305bb68c64bd3c146c470ccf9cad31b"
+metafile = true
+
+[[files]]
 file = "mods/harvest-with-ease.pw.toml"
 hash = "3d5d71177f4b6fe0615e638dbbbbfae2b41cd44c128c65e0a2139eb5e9236165"
 metafile = true
@@ -484,6 +519,11 @@ hash = "9ec37ad87c0c174bdafe7d52fc98f96b83aaef0ad42ae59e196655d3d784f31f"
 metafile = true
 
 [[files]]
+file = "mods/larrys-copper-hopper.pw.toml"
+hash = "d0db57e820d627b70ae28acb1508eecfa74c216d40ae5687c8634fd91e20b1c6"
+metafile = true
+
+[[files]]
 file = "mods/libx.pw.toml"
 hash = "5f92ea3a89a013d4a004e1a391ee00dad45715d46e002210a5692b87ef324815"
 metafile = true
@@ -541,6 +581,11 @@ metafile = true
 [[files]]
 file = "mods/modonomicon.pw.toml"
 hash = "11a52fe3ca031baf3f9425b0ac98bc79c8818bc261ee8f59ee7d322193902658"
+metafile = true
+
+[[files]]
+file = "mods/moonlight.pw.toml"
+hash = "a4711e3ca33449752b0baeb98686e38871632f04d97f38e73a07bbe5bf7af8cd"
 metafile = true
 
 [[files]]
@@ -659,6 +704,11 @@ hash = "0be4976227df8e261fd362889bf8e85b93e224d1b1c3cd2a11b73a9de3b64083"
 metafile = true
 
 [[files]]
+file = "mods/spartan-weaponry.pw.toml"
+hash = "2245f3d120ab366a525dd63f07d83bcb879a410fe973db60c189d24395212279"
+metafile = true
+
+[[files]]
 file = "mods/structure-essentials-forge-fabric.pw.toml"
 hash = "f70e922fa4005a3f843ede114486acf3c735617c803e8efd6373cfbc9b0ed563"
 metafile = true
@@ -666,6 +716,11 @@ metafile = true
 [[files]]
 file = "mods/supermartijn642s-config-lib.pw.toml"
 hash = "f898da9960ec845c7bfe54420254e77d85f9c05bf39402e97978583c83c8b6b1"
+metafile = true
+
+[[files]]
+file = "mods/thirst-was-taken.pw.toml"
+hash = "ce8bf92b15d52138235ade355923aea4d9c10469cc64017251c12bbb66c9b88c"
 metafile = true
 
 [[files]]
@@ -691,6 +746,11 @@ metafile = true
 [[files]]
 file = "mods/yeetus-experimentus.pw.toml"
 hash = "f1ab9504f1664dd80407ea5c44425723a6621e0092051bd23dc5241757bccb17"
+metafile = true
+
+[[files]]
+file = "mods/ytech.pw.toml"
+hash = "b8857f32e19b050608336b7abf79e86765f58f7b53540a03aee5fc6d25e8edc4"
 metafile = true
 
 [[files]]
