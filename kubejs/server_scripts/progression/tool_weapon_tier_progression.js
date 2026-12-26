@@ -222,7 +222,8 @@ ServerEvents.loaded(() => {
   try {
     for (var i = 0; i < PLANNED_UNIMPLEMENTED_TIERS.length; i++) {
       var mat = PLANNED_UNIMPLEMENTED_TIERS[i]
-      if (!Ingredient.of('#forge:ingots/' + mat).isEmpty()) {
+      var matchingIds = Ingredient.of('#forge:ingots/' + mat).itemIds
+      if (matchingIds && matchingIds.length > 0) {
         console.warn(
           '[PROGRESSION REMINDER] Material "' + mat + '" is now present in the pack! ' +
           'Activate it in kubejs/server_scripts/progression/tool_weapon_tier_progression.js ' +
@@ -232,31 +233,5 @@ ServerEvents.loaded(() => {
     }
   } catch (err) {
     console.warn('[PROGRESSION REMINDER] Failed to check future material tags: ' + err)
-  }
-})
-
-// ======================================================================
-// BLOCK WOODEN TOOL & SPARTAN WEAPONRY ANVIL RECIPES
-// ======================================================================
-// - Blocks ALL anvil recipes (repair, combining, enchanting) for wooden tools
-//   (minecraft:wooden_*) and removed wooden Spartan weapons (spartanweaponry:wooden_*).
-// - Blocks anvil repair/combining on all other spartanweaponry:* items while
-//   still allowing Enchanted Books and simple renaming.
-ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', event => {
-  try {
-    const left = event.left
-    const right = event.right
-    if (!left || left.isEmpty() || !right || right.isEmpty()) return
-
-    const leftId = left.id
-    if (leftId.startsWith('minecraft:wooden_') || leftId.startsWith('spartanweaponry:wooden_')) {
-      event.setCanceled(true)
-      return
-    }
-    if (leftId.startsWith('spartanweaponry:') && right.id !== 'minecraft:enchanted_book') {
-      event.setCanceled(true)
-    }
-  } catch (err) {
-    console.error('[progression] AnvilUpdateEvent handler error: ' + err)
   }
 })

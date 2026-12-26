@@ -195,6 +195,17 @@ ServerEvents.loaded(() => {
       'minecraft:netherite_helmet', 'minecraft:netherite_chestplate', 'minecraft:netherite_leggings', 'minecraft:netherite_boots'
     ]))
 
+    // ------------------------------------------------------------------
+    // 6. PERMANENTLY DISABLED ITEMS (Unobtainable stage — ensures AStages
+    //    also hides removed wooden Spartan weapons, Antler Pickaxe, and
+    //    Wooden Sword from JEI and prevents use/pickup)
+    // ------------------------------------------------------------------
+    const disabledItems = [].concat(
+      collectItemsByPrefix('spartanweaponry', ['wooden_'], ['spartanweaponry:wooden_arrow']),
+      collectExplicitItems(['ytech:antler_pickaxe', 'minecraft:wooden_sword'])
+    )
+    restrictItemList('stage_disabled_progression_items', 'disabled_items', disabledItems)
+
     console.info('[stages] Registered Stone -> Copper -> Bronze -> Iron -> Late Ages AStages restrictions')
   } catch (err) {
     console.error('[stages] Error registering AStages restrictions: ' + err)

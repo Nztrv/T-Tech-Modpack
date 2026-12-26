@@ -1,5 +1,9 @@
-// Hide retired Antler Pickaxe, Wooden Sword, and all removed Wooden Spartan Weaponry
-// variants from JEI. (See kubejs/assets/emi/index/stacks/hidden_progression_items.json for EMI.)
+// Hide retired Antler Pickaxe, Wooden Sword, and all 25 removed Wooden Spartan Weaponry
+// weapons from JEI, and remove all wooden tool + Spartan Weaponry anvil recipes from JEI.
+// (See kubejs/assets/emi/index/stacks/hidden_progression_items.json for EMI.)
+
+const _JEIRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+const _JEIRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
 const HIDDEN_PROGRESSION_ITEMS = [
   'ytech:antler_pickaxe',
@@ -32,11 +36,18 @@ const HIDDEN_PROGRESSION_ITEMS = [
 ]
 
 JEIEvents.hideItems(event => {
-  for (let i = 0; i < HIDDEN_PROGRESSION_ITEMS.length; i++) {
-    const id = HIDDEN_PROGRESSION_ITEMS[i]
-    if (Item.exists(id)) {
-      event.hide(id)
+  try {
+    let hidden = 0
+    for (let i = 0; i < HIDDEN_PROGRESSION_ITEMS.length; i++) {
+      const id = HIDDEN_PROGRESSION_ITEMS[i]
+      if (_JEIRegistries.ITEMS.containsKey(new _JEIRL(id))) {
+        event.hide(id)
+        hidden++
+      }
     }
+    console.info('[hide_removed_progression_items] Hid ' + hidden + ' items in JEI')
+  } catch (err) {
+    console.error('[hide_removed_progression_items] JEIEvents.hideItems error: ' + err)
   }
 })
 
@@ -45,7 +56,6 @@ JEIEvents.hideItems(event => {
 //   - any Spartan Weaponry item (spartanweaponry:*) — self-repair, material-repair, AND enchanted book recipes for wooden_*
 JEIEvents.removeRecipes(event => {
   try {
-    const ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
     const uids = []
     const vanillaWooden = ['wooden_pickaxe', 'wooden_axe', 'wooden_shovel', 'wooden_hoe', 'wooden_sword']
     for (let i = 0; i < vanillaWooden.length; i++) {
@@ -53,7 +63,8 @@ JEIEvents.removeRecipes(event => {
       uids.push('minecraft:/anvil.self_repair.minecraft.' + p)
       uids.push('minecraft:/anvil.materials_repair.minecraft.' + p)
     }
-    const it = ForgeRegistries.ITEMS.getKeys().iterator()
+
+    const it = _JEIRegistries.ITEMS.getKeys().iterator()
     while (it.hasNext()) {
       const key = it.next()
       if (key.getNamespace() !== 'spartanweaponry') continue
@@ -61,6 +72,7 @@ JEIEvents.removeRecipes(event => {
       uids.push('spartanweaponry:/anvil.self_repair.spartanweaponry.' + p)
       uids.push('spartanweaponry:/anvil.materials_repair.spartanweaponry.' + p)
     }
+
     if (uids.length > 0) {
       event.remove('minecraft:anvil', uids)
     }
@@ -83,7 +95,7 @@ JEIEvents.removeRecipes(event => {
         for (let j = 0; j < outputs.size(); j++) {
           const outStack = outputs.get(j)
           if (!outStack || outStack.isEmpty()) continue
-          const outKey = ForgeRegistries.ITEMS.getKey(outStack.getItem())
+          const outKey = _JEIRegistries.ITEMS.getKey(outStack.getItem())
           if (!outKey) continue
           const outId = outKey.toString()
           if (outId.startsWith('minecraft:wooden_') || outId.startsWith('spartanweaponry:wooden_')) {
