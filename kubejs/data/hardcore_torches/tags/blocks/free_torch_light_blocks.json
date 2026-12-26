@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "ytech:fire_pit",
+    "ytech:primitive_smelter",
+    "ytech:primitive_alloy_smelter"
+  ]
+}

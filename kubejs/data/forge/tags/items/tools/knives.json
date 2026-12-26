@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ytech:flint_knife",
+    "ytech:copper_knife",
+    "ytech:bronze_knife",
+    "ytech:iron_knife",
+    "ytech:golden_knife"
+  ]
+}

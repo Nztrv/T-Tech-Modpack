@@ -25,6 +25,26 @@ file = "kubejs/client_scripts/ftbchunks_spawn_fix.js"
 hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
+file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
+hash = "8dcd39b57b1961ba3391418d7fece96777ce4e0d0fcf7e5c7138ff59b601d21f"
+
+[[files]]
+file = "kubejs/data/farmersdelight/tags/items/tools/knives.json"
+hash = "94b4a53ea1465f4a844a236ce4474040340d1f8d89f64898f429e4fb7d47905b"
+
+[[files]]
+file = "kubejs/data/forge/tags/items/tools/knives.json"
+hash = "94b4a53ea1465f4a844a236ce4474040340d1f8d89f64898f429e4fb7d47905b"
+
+[[files]]
+file = "kubejs/data/hardcore_torches/tags/blocks/free_torch_light_blocks.json"
+hash = "62250091fa8cdb84cd7c2aa1335308df257961ecb35926e957732f5993645213"
+
+[[files]]
+file = "kubejs/data/hardcore_torches/tags/items/damage_torch_light_items.json"
+hash = "dd5d79be394d6c62b91b2d7058306aa07a18896379e9bee6f8d00163a21154f0"
+
+[[files]]
 file = "kubejs/data/moderner_beta/tags/worldgen/biome/surface_config/sand.json"
 hash = "42d5c63c7eff2f328f644d7d570de42cb095d530c98d27144e493d234681fc12"
 
@@ -171,6 +191,10 @@ hash = "a7d2fbfd4d778c83e741a7e318d294641b9fd4e59750611cb2ecefe91ea2b313"
 [[files]]
 file = "kubejs/data/old_world/worldgen/placed_feature/ore_redstone_beta.json"
 hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
+
+[[files]]
+file = "kubejs/server_scripts/compat/ytech_butchery_loot.js"
+hash = "7d60bd7db8416087f932635b5cf37044e7f8e267fe75edfcdcc0d460c5e2c046"
 
 [[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
