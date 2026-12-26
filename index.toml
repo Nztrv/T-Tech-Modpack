@@ -177,6 +177,14 @@ file = "kubejs/server_scripts/old_world_rules.js"
 hash = "62d98a950b65aa9a3fe328685a1f06429dc7a6dd801e3fd744e3f3df7a95e936"
 
 [[files]]
+file = "kubejs/server_scripts/stages/00_stage_definitions.js"
+hash = "7961ef0a0828cc369cfa09a8fe8484a64fa0a6d844181204df13d48df446b324"
+
+[[files]]
+file = "kubejs/server_scripts/stages/01_stage_triggers.js"
+hash = "0d780d1a3f1b6f9d0997cb2f9579f020ec55d17cbb7d4887d654ccb43863d8c8"
+
+[[files]]
 file = "kubejs/startup_scripts/old_world_events.js"
 hash = "f7359ce316803614473cfe807315c59fedb10332af370a8c47f7772b8743ad49"
 
