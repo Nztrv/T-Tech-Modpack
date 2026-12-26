@@ -234,3 +234,22 @@ ServerEvents.loaded(() => {
     console.warn('[PROGRESSION REMINDER] Failed to check future material tags: ' + err)
   }
 })
+
+// ======================================================================
+// BLOCK SPARTAN WEAPONRY ANVIL REPAIR / COMBINING RECIPES
+// ======================================================================
+// Cancels anvil repair/combining on spartanweaponry:* items (including
+// Spartan Weaponry's throwing-weapon ammo anvil handler) while still
+// allowing Enchanted Books and simple renaming.
+ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', event => {
+  try {
+    const left = event.left
+    const right = event.right
+    if (!left || left.isEmpty() || !right || right.isEmpty()) return
+    if (left.id.startsWith('spartanweaponry:') && right.id !== 'minecraft:enchanted_book') {
+      event.setCanceled(true)
+    }
+  } catch (err) {
+    console.error('[progression] AnvilUpdateEvent handler error: ' + err)
+  }
+})

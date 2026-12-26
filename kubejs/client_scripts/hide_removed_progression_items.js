@@ -39,3 +39,27 @@ JEIEvents.hideItems(event => {
     }
   }
 })
+
+// Remove all Spartan Weaponry anvil repair recipes from JEI's minecraft:anvil tab.
+// Verified UID format in JEI 15.75 (AnvilRecipeMaker + ResourceLocationUtil.sanitizePath):
+//   spartanweaponry:/anvil.self_repair.spartanweaponry.<path>
+//   spartanweaponry:/anvil.materials_repair.spartanweaponry.<path>
+JEIEvents.removeRecipes(event => {
+  try {
+    const ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+    const uids = []
+    const it = ForgeRegistries.ITEMS.getKeys().iterator()
+    while (it.hasNext()) {
+      const key = it.next()
+      if (key.getNamespace() !== 'spartanweaponry') continue
+      const p = key.getPath()
+      uids.push('spartanweaponry:/anvil.self_repair.spartanweaponry.' + p)
+      uids.push('spartanweaponry:/anvil.materials_repair.spartanweaponry.' + p)
+    }
+    if (uids.length > 0) {
+      event.remove('minecraft:anvil', uids)
+    }
+  } catch (err) {
+    console.error('[hide_removed_progression_items] Failed removing Spartan Weaponry JEI anvil recipes: ' + err)
+  }
+})
