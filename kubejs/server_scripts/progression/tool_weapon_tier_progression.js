@@ -119,7 +119,7 @@ ServerEvents.recipes(event => {
   }
 
   const woodenTools = ['minecraft:wooden_pickaxe', 'minecraft:wooden_hoe', 'minecraft:wooden_axe', 'minecraft:wooden_shovel']
-  for (let w = 0; w < woodenTools.length; w++) {
+  for (var w = 0; w < woodenTools.length; w++) {
     event.remove({ output: woodenTools[w] })
   }
 
@@ -133,27 +133,28 @@ ServerEvents.recipes(event => {
   event.shaped('minecraft:wooden_axe',     ['LLT', 'LST', ' S '], woodKeys).id('ttech:wooden_axe')
   event.shaped('minecraft:wooden_shovel',  ['TLT', ' S ', ' S '], woodKeys).id('ttech:wooden_shovel')
 
+  // Rhino 2001.2.3 redeclares block-scoped variables on repeated loop iterations.
   // --- Phase 2: Remove ALL Wooden Spartan Weaponry weapons ---
-  for (let i = 0; i < ALL_SPARTAN_WOODEN_WEAPONS.length; i++) {
-    const id = 'spartanweaponry:wooden_' + ALL_SPARTAN_WOODEN_WEAPONS[i]
+  for (var i = 0; i < ALL_SPARTAN_WOODEN_WEAPONS.length; i++) {
+    var id = 'spartanweaponry:wooden_' + ALL_SPARTAN_WOODEN_WEAPONS[i]
     event.remove({ output: id })
   }
 
   // --- Phase 3a: Linear Vanilla/YTech Tool Progression ---
   const toolTypes = Object.keys(TOOL_UPGRADE_PATTERNS)
-  for (let t = 0; t < toolTypes.length; t++) {
-    const toolType = toolTypes[t]
-    const pattern = TOOL_UPGRADE_PATTERNS[toolType]
+  for (var t = 0; t < toolTypes.length; t++) {
+    var toolType = toolTypes[t]
+    var pattern = TOOL_UPGRADE_PATTERNS[toolType]
 
-    for (let i = 1; i < ACTIVE_TOOL_TIERS.length; i++) {
-      const prev = ACTIVE_TOOL_TIERS[i - 1]
-      const curr = ACTIVE_TOOL_TIERS[i]
+    for (var i = 1; i < ACTIVE_TOOL_TIERS.length; i++) {
+      var prev = ACTIVE_TOOL_TIERS[i - 1]
+      var curr = ACTIVE_TOOL_TIERS[i]
 
       if (toolType === 'sword' && prev.name === 'wooden' && REMOVE_WOODEN_SWORD) continue
       if (curr.smithing) continue // Keep native smithing_transform for Netherite
 
-      const prevId = prev.ns + ':' + prev.name + '_' + toolType
-      const currId = curr.ns + ':' + curr.name + '_' + toolType
+      var prevId = prev.ns + ':' + prev.name + '_' + toolType
+      var currId = curr.ns + ':' + curr.name + '_' + toolType
 
       if (!Item.exists(prevId) || !Item.exists(currId)) {
         console.warn('[progression] Missing tool item(s): ' + prevId + ' -> ' + currId)
@@ -173,18 +174,18 @@ ServerEvents.recipes(event => {
 
   // --- Phase 3b: Linear Spartan Weaponry Progression ---
   function applySpartanChain(tiers, patternMap, label) {
-    const weaponTypes = Object.keys(patternMap)
-    for (let w = 0; w < weaponTypes.length; w++) {
-      const weaponType = weaponTypes[w]
-      const spec = patternMap[weaponType]
+    var weaponTypes = Object.keys(patternMap)
+    for (var w = 0; w < weaponTypes.length; w++) {
+      var weaponType = weaponTypes[w]
+      var spec = patternMap[weaponType]
 
-      for (let i = 1; i < tiers.length; i++) {
-        const prev = tiers[i - 1]
-        const curr = tiers[i]
+      for (var i = 1; i < tiers.length; i++) {
+        var prev = tiers[i - 1]
+        var curr = tiers[i]
         if (curr.smithing) continue // Keep native smithing_transform for Netherite
 
-        const prevId = 'spartanweaponry:' + prev.name + '_' + weaponType
-        const currId = 'spartanweaponry:' + curr.name + '_' + weaponType
+        var prevId = 'spartanweaponry:' + prev.name + '_' + weaponType
+        var currId = 'spartanweaponry:' + curr.name + '_' + weaponType
 
         if (!Item.exists(prevId) || !Item.exists(currId)) {
           console.warn('[progression] Missing Spartan ' + label + ' item(s): ' + prevId + ' -> ' + currId)
@@ -195,10 +196,10 @@ ServerEvents.recipes(event => {
         // Remove only crafting_shaped so nugget smelting/blasting recycling remains intact.
         event.remove({ type: 'minecraft:crafting_shaped', output: currId })
 
-        const keys = { '#': curr.material, 'U': prevId }
-        const extraKeys = Object.keys(spec.keys)
-        for (let k = 0; k < extraKeys.length; k++) {
-          const sym = extraKeys[k]
+        var keys = { '#': curr.material, 'U': prevId }
+        var extraKeys = Object.keys(spec.keys)
+        for (var k = 0; k < extraKeys.length; k++) {
+          var sym = extraKeys[k]
           keys[sym] = spec.keys[sym]
         }
 
@@ -219,8 +220,8 @@ ServerEvents.recipes(event => {
 // ======================================================================
 ServerEvents.loaded(() => {
   try {
-    for (let i = 0; i < PLANNED_UNIMPLEMENTED_TIERS.length; i++) {
-      const mat = PLANNED_UNIMPLEMENTED_TIERS[i]
+    for (var i = 0; i < PLANNED_UNIMPLEMENTED_TIERS.length; i++) {
+      var mat = PLANNED_UNIMPLEMENTED_TIERS[i]
       if (!Ingredient.of('#forge:ingots/' + mat).isEmpty()) {
         console.warn(
           '[PROGRESSION REMINDER] Material "' + mat + '" is now present in the pack! ' +

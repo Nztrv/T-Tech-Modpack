@@ -210,23 +210,23 @@ hash = "7d60bd7db8416087f932635b5cf37044e7f8e267fe75edfcdcc0d460c5e2c046"
 
 [[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
-hash = "62d98a950b65aa9a3fe328685a1f06429dc7a6dd801e3fd744e3f3df7a95e936"
+hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
 
 [[files]]
 file = "kubejs/server_scripts/progression/tool_weapon_tier_progression.js"
-hash = "fffcab98938fb2126c3cbd90b3b1e09eb41c04382876810a7b9112f330514cbd"
+hash = "126a80644ed3079adda4e5c52598c8963f874b83fa86ff97a090bb1b3a783b30"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "f3e4edc84b71c0082f751f5621396992f34cdffd6fa049ef75634393aa265725"
+hash = "085f244e7ea3b50bd50fe27dffc5c66d3c241ec34b54357d6d7875625361726e"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
-hash = "0d780d1a3f1b6f9d0997cb2f9579f020ec55d17cbb7d4887d654ccb43863d8c8"
+hash = "343b77c3d3bcc935cd14ac910c1a4d205e78d3c1e84e00e86cec5bea0993e5fa"
 
 [[files]]
 file = "kubejs/startup_scripts/old_world_events.js"
-hash = "f7359ce316803614473cfe807315c59fedb10332af370a8c47f7772b8743ad49"
+hash = "de253378d54c8430da49b4c1e11cdcf878808f0956d0790027d6d29bf9c0b237"
 
 [[files]]
 file = "kubejs/startup_scripts/old_world_portal.js"

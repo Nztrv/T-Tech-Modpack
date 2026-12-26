@@ -6,7 +6,6 @@
 
 const _StageRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const _StageRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-const _ItemArrayClass = 'net.minecraft.world.item.Item[]'
 
 function safeBlockState(id) {
   const block = _StageRegistries.BLOCKS.getValue(new _StageRL(id))
@@ -17,20 +16,20 @@ function safeBlockState(id) {
 function collectItemsByPrefix(namespace, prefixes, excludes) {
   const excludedSet = {}
   if (excludes) {
-    for (let i = 0; i < excludes.length; i++) excludedSet[excludes[i]] = true
+    for (var i = 0; i < excludes.length; i++) excludedSet[excludes[i]] = true
   }
   const out = []
   const keys = _StageRegistries.ITEMS.getKeys()
   const it = keys.iterator()
   while (it.hasNext()) {
-    const key = it.next()
+    var key = it.next()
     if (key.getNamespace() !== namespace) continue
-    const full = key.toString()
+    var full = key.toString()
     if (excludedSet[full]) continue
-    const path = key.getPath()
-    for (let p = 0; p < prefixes.length; p++) {
+    var path = key.getPath()
+    for (var p = 0; p < prefixes.length; p++) {
       if (path.indexOf(prefixes[p]) === 0) {
-        const item = _StageRegistries.ITEMS.getValue(key)
+        var item = _StageRegistries.ITEMS.getValue(key)
         if (item) out.push(item)
         break
       }
@@ -41,10 +40,10 @@ function collectItemsByPrefix(namespace, prefixes, excludes) {
 
 function collectExplicitItems(ids) {
   const out = []
-  for (let i = 0; i < ids.length; i++) {
-    const key = new _StageRL(ids[i])
+  for (var i = 0; i < ids.length; i++) {
+    var key = new _StageRL(ids[i])
     if (_StageRegistries.ITEMS.containsKey(key)) {
-      const item = _StageRegistries.ITEMS.getValue(key)
+      var item = _StageRegistries.ITEMS.getValue(key)
       if (item) out.push(item)
     } else {
       console.warn('[stages] Skipping missing item id: ' + ids[i])
@@ -53,14 +52,15 @@ function collectExplicitItems(ids) {
   return out
 }
 
+// Rhino converts JS arrays to the Item... arguments expected by AStages.
 function restrictItemList(restrictionId, stage, items) {
   if (!items || items.length === 0) return
-  AStages.addRestrictionForItem(restrictionId, stage, Java.to(items, _ItemArrayClass))
+  AStages.addRestrictionForItem(restrictionId, stage, items)
 }
 
 function restrictArmorList(restrictionId, stage, items) {
   if (!items || items.length === 0) return
-  AStages.addRestrictionForArmor(restrictionId, stage, Java.to(items, _ItemArrayClass))
+  AStages.addRestrictionForArmor(restrictionId, stage, items)
 }
 
 function restrictOre(restrictionId, stage, targetId, replacementId) {
@@ -99,7 +99,7 @@ ServerEvents.loaded(() => {
     // ------------------------------------------------------------------
     // 2. COPPER AGE
     // ------------------------------------------------------------------
-    const copperAgeItems = [].concat(
+    var copperAgeItems = [].concat(
       collectItemsByPrefix('ytech', ['copper_'], []),
       collectItemsByPrefix('spartanweaponry', ['copper_'], []),
       collectItemsByPrefix('larryscopperhopper', [''], []),
@@ -113,16 +113,16 @@ ServerEvents.loaded(() => {
       ])
     )
     // Functional Copperative mechanisms (leaves decorative bricks/tiles/pillars accessible)
-    const copperativeFunctional = []
-    const cKeys = _StageRegistries.ITEMS.getKeys().iterator()
-    const funcWords = ['cog_block', 'comparator', 'crank', 'dispenser', 'dropper', 'headlight', 'lever', 'observer', 'piston', 'powered_rail', 'relayer', 'repeater', 'toggler', 'copper_door', 'copper_trapdoor']
+    var copperativeFunctional = []
+    var cKeys = _StageRegistries.ITEMS.getKeys().iterator()
+    var funcWords = ['cog_block', 'comparator', 'crank', 'dispenser', 'dropper', 'headlight', 'lever', 'observer', 'piston', 'powered_rail', 'relayer', 'repeater', 'toggler', 'copper_door', 'copper_trapdoor']
     while (cKeys.hasNext()) {
-      const k = cKeys.next()
+      var k = cKeys.next()
       if (k.getNamespace() !== 'copperative') continue
-      const p = k.getPath()
-      for (let f = 0; f < funcWords.length; f++) {
+      var p = k.getPath()
+      for (var f = 0; f < funcWords.length; f++) {
         if (p.indexOf(funcWords[f]) !== -1) {
-          const item = _StageRegistries.ITEMS.getValue(k)
+          var item = _StageRegistries.ITEMS.getValue(k)
           if (item) copperativeFunctional.push(item)
           break
         }
@@ -137,7 +137,7 @@ ServerEvents.loaded(() => {
     // 3. BRONZE AGE
     // ------------------------------------------------------------------
     // Exclude ytech:bronze_ingot so obtaining it can trigger bronze_age.
-    const bronzeAgeItems = [].concat(
+    var bronzeAgeItems = [].concat(
       collectItemsByPrefix('ytech', ['bronze_'], ['ytech:bronze_ingot']),
       collectItemsByPrefix('spartanweaponry', ['bronze_'], []),
       collectExplicitItems(['ytech:reinforced_brick_chimney'])
@@ -151,7 +151,7 @@ ServerEvents.loaded(() => {
     // 4. IRON AGE
     // ------------------------------------------------------------------
     // Do NOT lock minecraft:iron_ingot so players can obtain it to trigger iron_age.
-    const ironAgeItems = [].concat(
+    var ironAgeItems = [].concat(
       collectItemsByPrefix('ytech', ['iron_', 'golden_'], ['ytech:iron_bloom']),
       collectItemsByPrefix('spartanweaponry', ['iron_', 'golden_'], []),
       collectExplicitItems([
@@ -173,11 +173,11 @@ ServerEvents.loaded(() => {
     // ------------------------------------------------------------------
     // 5. LATE AGES (Placeholder lock for dev branch)
     // ------------------------------------------------------------------
-    const latePrefixes = [
+    var latePrefixes = [
       'diamond_', 'netherite_', 'tin_', 'silver_', 'electrum_', 'lead_',
       'nickel_', 'invar_', 'constantan_', 'platinum_', 'aluminum_', 'steel_'
     ]
-    const lateItems = [].concat(
+    var lateItems = [].concat(
       collectItemsByPrefix('spartanweaponry', latePrefixes, []),
       collectItemsByPrefix('ytech', ['lead_'], []),
       collectExplicitItems([

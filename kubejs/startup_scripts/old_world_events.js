@@ -31,7 +31,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerRe
 
 ForgeEvents.onEvent('net.minecraftforge.event.level.BlockEvent$PortalSpawnEvent', event => {
   try {
-    if (event.level.dimension().location().toString() === OLD_WORLD_DIM) {
+    if (event.level.dimension.toString() === OLD_WORLD_DIM) {
       event.setCanceled(true)
     }
   } catch (err) {
@@ -41,7 +41,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.level.BlockEvent$PortalSpawnEvent'
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', event => {
   try {
-    var fromDim = event.entity.level().dimension().location().toString()
+    var fromDim = event.entity.level.dimension.toString()
     var toDim = event.dimension.location().toString()
     if (fromDim === OLD_WORLD_DIM && toDim === NETHER_DIM) {
       event.setCanceled(true)

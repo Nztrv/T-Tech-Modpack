@@ -78,7 +78,7 @@ function getOrComputeOldWorldSpawn(server) {
   // Mirror verified Beta surface coordinates onto Overworld default spawn so
   // Commoble's Respawn places joining players cleanly with zero flash/suffocation.
   try {
-    server.overworld().setDefaultSpawnPos(new BlockPos(Math.floor(found.x), Math.floor(found.y), Math.floor(found.z)), 0.0)
+    server.overworld.setDefaultSpawnPos(new BlockPos(Math.floor(found.x), Math.floor(found.y), Math.floor(found.z)), 0.0)
   } catch (err) {
     console.warn('[old_world_rules] Could not sync Overworld default spawn pos: ' + err)
   }
@@ -88,7 +88,7 @@ function getOrComputeOldWorldSpawn(server) {
 }
 
 function isPlayerUnsafe(player) {
-  const level = player.level()
+  const level = player.level
   const feet = player.blockPosition()
   const head = feet.above()
   const at = level.getBlockState(feet)
@@ -159,7 +159,7 @@ PlayerEvents.loggedIn(event => {
     var server = event.server
     if (player.persistentData.getBoolean('old_world_initialized')) return
 
-    var currentDim = player.level().dimension().location().toString()
+    var currentDim = player.level.dimension.toString()
     if (currentDim !== OLD_WORLD_DIM || isPlayerUnsafe(player)) {
       var spawn = getOrComputeOldWorldSpawn(server)
       if (!spawn) return
@@ -184,7 +184,7 @@ global.handleOldWorldRespawn = (player, endConquered) => {
       var livePlayer = server.playerList.getPlayer(uuid)
       if (!livePlayer) return
 
-      var currentDim = livePlayer.level().dimension().location().toString()
+      var currentDim = livePlayer.level.dimension.toString()
       if (endConquered || currentDim !== OLD_WORLD_DIM || isPlayerUnsafe(livePlayer)) {
         teleportToOldWorld(server, livePlayer, resolveOldWorldRespawnPos(server, livePlayer))
       }

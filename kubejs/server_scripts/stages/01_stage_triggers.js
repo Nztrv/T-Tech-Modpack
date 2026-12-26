@@ -7,7 +7,7 @@ function grantStageWithNotice(player, stage, titleText, chatText, color) {
     player.tell(Text.of(chatText).color(color || 'gold'))
   }
   if (titleText) {
-    const server = player.server
+    var server = player.server
     if (server) {
       server.runCommandSilent(
         'title ' + player.username + ' title {"text":"' + titleText + '","color":"' + (color || 'gold') + '","bold":true}'
@@ -19,8 +19,8 @@ function grantStageWithNotice(player, stage, titleText, chatText, color) {
 
 function playerHasItemInInventory(player, itemId) {
   const inv = player.inventory
-  for (let i = 0; i < inv.containerSize; i++) {
-    const stack = inv.getItem(i)
+  for (var i = 0; i < inv.containerSize; i++) {
+    var stack = inv.getItem(i)
     if (!stack.isEmpty() && stack.id === itemId) return true
   }
   return false
@@ -28,9 +28,9 @@ function playerHasItemInInventory(player, itemId) {
 
 PlayerEvents.inventoryChanged(event => {
   try {
-    const player = event.player
-    if (!player || player.level().isClientSide()) return
-    const itemId = event.item.id
+    var player = event.player
+    if (!player || player.level.isClientSide()) return
+    var itemId = event.item.id
 
     if (itemId === 'minecraft:copper_ingot') {
       grantStageWithNotice(
@@ -58,8 +58,8 @@ PlayerEvents.inventoryChanged(event => {
     }
 
     if (itemId === 'minecraft:iron_ingot') {
-      const hasBronzeStage = AStages.playerHasStage('bronze_age', player)
-      const hasBronzePick = playerHasItemInInventory(player, 'ytech:bronze_pickaxe')
+      var hasBronzeStage = AStages.playerHasStage('bronze_age', player)
+      var hasBronzePick = playerHasItemInInventory(player, 'ytech:bronze_pickaxe')
       if (hasBronzeStage || hasBronzePick) {
         if (!AStages.playerHasStage('copper_age', player)) {
           AStages.addStageToPlayer('copper_age', player)
