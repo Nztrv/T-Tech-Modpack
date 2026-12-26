@@ -1,0 +1,9 @@
+[loot]
+	# Prevent early-game loot and mob weapon leaks past Stone/Copper/Bronze staging.
+	add_iron_weapons_to_village_blacksmith = false
+	add_bow_and_crossbow_loot_to_village_fletcher = false
+	add_diamond_weapons_to_end_city = false
+	disable_spawning_zombie_with_weapon = true
+	disable_spawning_skeleton_with_longbow = true
+	disable_spawning_piglin_with_weapon = true
+	disable_spawning_wither_skeleton_with_weapon = true

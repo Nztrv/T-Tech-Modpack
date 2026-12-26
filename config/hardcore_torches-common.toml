@@ -1,0 +1,25 @@
+[general]
+	tickInInventory = false
+	animalsDropFat = true
+	craftLight = true
+	replaceInLootTables = true
+
+[oil_can]
+	maxCanFuel = 192000
+
+[torch]
+	craftUnlit = true
+	torchesRain = true
+	torchesSmolder = true
+	# 2 in-game days (24000 ticks/day * 2)
+	defaultTorchFuel = 48000
+
+[lantern]
+	lanternsUseFuel = true
+	lanternsNeedCan = true
+	# 4 in-game days (24000 ticks/day * 4)
+	defaultLanternFuel = 96000
+
+[campfire]
+	craftHardcoreCampfire = true
+	craftHardcoreStove = true

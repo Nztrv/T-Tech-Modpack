@@ -1,6 +1,22 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Butchery.toml"
+hash = "81fd3d0a228d649dec7e3c61c593a99520b6d6ed38630fb2c84ca490f087e904"
+
+[[files]]
+file = "config/hardcore_torches-common.toml"
+hash = "2ca6d9a21ac4715e3be7e3da6796e00b4be945374a33603c7a546c0dea470957"
+
+[[files]]
+file = "config/radium.properties"
+hash = "87c24383a87ea2884bd5f721e4c9dc73790d9a99a65028341fb7ae1436f24bd6"
+
+[[files]]
+file = "config/spartanweaponry-common.toml"
+hash = "d4c82c8d668fb2afc1cc2c334c4834c79feb65501a888326d785496f9511087b"
+
+[[files]]
 file = "defaultconfigs/respawn-server.toml"
 hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
 

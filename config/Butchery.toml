@@ -1,0 +1,10 @@
+[General]
+	"Welcome Message" = false
+	"First Join Book" = false
+	"Only Cleavers Drop Carcasses" = true
+	"Instant Bleeding" = false
+	Organs = true
+	"Weighted Carcasses" = true
+	"Sulfur Ore Generation" = false
+	"Salt Generation" = true
+	"Magic Wishbone" = false
