@@ -34,7 +34,7 @@ hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
 file = "kubejs/client_scripts/hide_removed_progression_items.js"
-hash = "9c096dbebd88b0592a5590f9bfa8451baf66ae6f055a652a6d521883004fdbd2"
+hash = "4c9074bebd02b20b123c18c08338416033e7fef78a7734a501689cf59404f863"
 
 [[files]]
 file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
@@ -214,7 +214,7 @@ hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
 
 [[files]]
 file = "kubejs/server_scripts/progression/tool_weapon_tier_progression.js"
-hash = "82fc3b2cf7a2a83805ec5c66b2478cccaaf381cf03ba39b567b0f539bbfb1a35"
+hash = "eec73da393bc0e68045dd9ec5d3c67fe28507c8b551cd28b013dc041e925445c"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"

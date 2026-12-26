@@ -236,17 +236,24 @@ ServerEvents.loaded(() => {
 })
 
 // ======================================================================
-// BLOCK SPARTAN WEAPONRY ANVIL REPAIR / COMBINING RECIPES
+// BLOCK WOODEN TOOL & SPARTAN WEAPONRY ANVIL RECIPES
 // ======================================================================
-// Cancels anvil repair/combining on spartanweaponry:* items (including
-// Spartan Weaponry's throwing-weapon ammo anvil handler) while still
-// allowing Enchanted Books and simple renaming.
+// - Blocks ALL anvil recipes (repair, combining, enchanting) for wooden tools
+//   (minecraft:wooden_*) and removed wooden Spartan weapons (spartanweaponry:wooden_*).
+// - Blocks anvil repair/combining on all other spartanweaponry:* items while
+//   still allowing Enchanted Books and simple renaming.
 ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', event => {
   try {
     const left = event.left
     const right = event.right
     if (!left || left.isEmpty() || !right || right.isEmpty()) return
-    if (left.id.startsWith('spartanweaponry:') && right.id !== 'minecraft:enchanted_book') {
+
+    const leftId = left.id
+    if (leftId.startsWith('minecraft:wooden_') || leftId.startsWith('spartanweaponry:wooden_')) {
+      event.setCanceled(true)
+      return
+    }
+    if (leftId.startsWith('spartanweaponry:') && right.id !== 'minecraft:enchanted_book') {
       event.setCanceled(true)
     }
   } catch (err) {

@@ -40,14 +40,19 @@ JEIEvents.hideItems(event => {
   }
 })
 
-// Remove all Spartan Weaponry anvil repair recipes from JEI's minecraft:anvil tab.
-// Verified UID format in JEI 15.75 (AnvilRecipeMaker + ResourceLocationUtil.sanitizePath):
-//   spartanweaponry:/anvil.self_repair.spartanweaponry.<path>
-//   spartanweaponry:/anvil.materials_repair.spartanweaponry.<path>
+// Remove ALL JEI minecraft:anvil recipes producing:
+//   - any vanilla wooden tool (minecraft:wooden_*) — self-repair, material-repair, AND enchanted book recipes
+//   - any Spartan Weaponry item (spartanweaponry:*) — self-repair, material-repair, AND enchanted book recipes for wooden_*
 JEIEvents.removeRecipes(event => {
   try {
     const ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
     const uids = []
+    const vanillaWooden = ['wooden_pickaxe', 'wooden_axe', 'wooden_shovel', 'wooden_hoe', 'wooden_sword']
+    for (let i = 0; i < vanillaWooden.length; i++) {
+      const p = vanillaWooden[i]
+      uids.push('minecraft:/anvil.self_repair.minecraft.' + p)
+      uids.push('minecraft:/anvil.materials_repair.minecraft.' + p)
+    }
     const it = ForgeRegistries.ITEMS.getKeys().iterator()
     while (it.hasNext()) {
       const key = it.next()
@@ -59,7 +64,43 @@ JEIEvents.removeRecipes(event => {
     if (uids.length > 0) {
       event.remove('minecraft:anvil', uids)
     }
+
+    // Also hide null-UID JEI Anvil recipes (Enchanted Book combinations) whose
+    // output is any minecraft:wooden_* or spartanweaponry:wooden_* item.
+    const RecipeTypes = Java.loadClass('mezz.jei.api.constants.RecipeTypes')
+    const ArrayList = Java.loadClass('java.util.ArrayList')
+    const runtimeField = event.getClass().getDeclaredField('runtime')
+    runtimeField.setAccessible(true)
+    const runtime = runtimeField.get(event)
+    if (runtime) {
+      const recipeManager = runtime.getRecipeManager()
+      const allAnvil = recipeManager.createRecipeLookup(RecipeTypes.ANVIL).get().toList()
+      const toHide = new ArrayList()
+      for (let i = 0; i < allAnvil.size(); i++) {
+        const recipe = allAnvil.get(i)
+        const outputs = recipe.getOutputs()
+        let match = false
+        for (let j = 0; j < outputs.size(); j++) {
+          const outStack = outputs.get(j)
+          if (!outStack || outStack.isEmpty()) continue
+          const outKey = ForgeRegistries.ITEMS.getKey(outStack.getItem())
+          if (!outKey) continue
+          const outId = outKey.toString()
+          if (outId.startsWith('minecraft:wooden_') || outId.startsWith('spartanweaponry:wooden_')) {
+            match = true
+            break
+          }
+        }
+        if (match) {
+          toHide.add(recipe)
+        }
+      }
+      if (!toHide.isEmpty()) {
+        recipeManager.hideRecipes(RecipeTypes.ANVIL, toHide)
+        console.info('[hide_removed_progression_items] Hid ' + toHide.size() + ' wooden tool/weapon JEI anvil recipes')
+      }
+    }
   } catch (err) {
-    console.error('[hide_removed_progression_items] Failed removing Spartan Weaponry JEI anvil recipes: ' + err)
+    console.error('[hide_removed_progression_items] Failed removing JEI anvil recipes: ' + err)
   }
 })
