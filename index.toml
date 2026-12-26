@@ -1,8 +1,16 @@
 hash-format = "sha256"
 
 [[files]]
+file = "DEV_NOTES_COLD_SWEAT.md"
+hash = "f4bc56776313ab960b63a59a5d5896fc869dfba6654ba1ae8b9d15bccdc4d359"
+
+[[files]]
 file = "config/Butchery.toml"
 hash = "81fd3d0a228d649dec7e3c61c593a99520b6d6ed38630fb2c84ca490f087e904"
+
+[[files]]
+file = "config/coldsweat/main.toml"
+hash = "f21f34b5cc28acd514b3a82e0965e44760b4312e398e6ff115549fce3a053603"
 
 [[files]]
 file = "config/hardcore_torches-common.toml"
@@ -193,6 +201,10 @@ file = "kubejs/data/old_world/worldgen/placed_feature/ore_redstone_beta.json"
 hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
 
 [[files]]
+file = "kubejs/server_scripts/compat/cold_sweat_compat.js"
+hash = "7fde085f77828bcfc491dd7425be719e6478b6a7e8901d4e87e7cb5509457055"
+
+[[files]]
 file = "kubejs/server_scripts/compat/ytech_butchery_loot.js"
 hash = "7d60bd7db8416087f932635b5cf37044e7f8e267fe75edfcdcc0d460c5e2c046"
 
@@ -309,6 +321,11 @@ metafile = true
 [[files]]
 file = "mods/cobweb.pw.toml"
 hash = "dc051a5b15f851b06f913b2522d327b1ebd5b0421275f19950529b4bac89c62a"
+metafile = true
+
+[[files]]
+file = "mods/cold-sweat.pw.toml"
+hash = "1e9ee7fda06b20e7c7fdbc676b8877696d2f830b187b92beacfd61b0c0231a6e"
 metafile = true
 
 [[files]]
