@@ -205,12 +205,8 @@ ServerEvents.loaded(() => {
 // 6. RECIPE CLEANUP & ITEM UNIFICATION
 // ----------------------------------------------------------------------
 ServerEvents.recipes(event => {
-  // Remove vanilla wooden & stone tool recipes that bypass YTech primitive progression
-  const tools = ['pickaxe', 'axe', 'shovel', 'hoe', 'sword']
-  for (let i = 0; i < tools.length; i++) {
-    event.remove({ id: 'minecraft:wooden_' + tools[i] })
-    event.remove({ id: 'minecraft:stone_' + tools[i] })
-  }
+  // Vanilla wooden & stone tool recipes are managed by:
+  // kubejs/server_scripts/progression/tool_weapon_tier_progression.js
 
   // Remove direct vanilla furnace smelting of iron ore into iron ingots
   event.remove({ type: 'minecraft:smelting', output: 'minecraft:iron_ingot' })

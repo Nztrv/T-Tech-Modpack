@@ -1,0 +1,31 @@
+{
+  "removed": [
+    "item:ytech:antler_pickaxe",
+    "item:minecraft:wooden_sword",
+    "item:spartanweaponry:wooden_club",
+    "item:spartanweaponry:wooden_battle_hammer",
+    "item:spartanweaponry:wooden_battleaxe",
+    "item:spartanweaponry:wooden_boomerang",
+    "item:spartanweaponry:wooden_dagger",
+    "item:spartanweaponry:wooden_flanged_mace",
+    "item:spartanweaponry:wooden_glaive",
+    "item:spartanweaponry:wooden_greatsword",
+    "item:spartanweaponry:wooden_halberd",
+    "item:spartanweaponry:wooden_heavy_crossbow",
+    "item:spartanweaponry:wooden_javelin",
+    "item:spartanweaponry:wooden_katana",
+    "item:spartanweaponry:wooden_lance",
+    "item:spartanweaponry:wooden_longbow",
+    "item:spartanweaponry:wooden_longsword",
+    "item:spartanweaponry:wooden_parrying_dagger",
+    "item:spartanweaponry:wooden_pike",
+    "item:spartanweaponry:wooden_quarterstaff",
+    "item:spartanweaponry:wooden_rapier",
+    "item:spartanweaponry:wooden_saber",
+    "item:spartanweaponry:wooden_scythe",
+    "item:spartanweaponry:wooden_spear",
+    "item:spartanweaponry:wooden_throwing_knife",
+    "item:spartanweaponry:wooden_tomahawk",
+    "item:spartanweaponry:wooden_warhammer"
+  ]
+}
