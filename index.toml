@@ -13,6 +13,10 @@ file = "config/radium.properties"
 hash = "87c24383a87ea2884bd5f721e4c9dc73790d9a99a65028341fb7ae1436f24bd6"
 
 [[files]]
+file = "config/sophisticatedbackpacks-common.toml"
+hash = "79096e54d7fcd00504088bc1824ebad747de590b268c1b1024f8ffe021fd5fcf"
+
+[[files]]
 file = "config/spartanweaponry-common.toml"
 hash = "d4c82c8d668fb2afc1cc2c334c4834c79feb65501a888326d785496f9511087b"
 
@@ -25,12 +29,20 @@ file = "defaultconfigs/respawn-server.toml"
 hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
 
 [[files]]
+file = "defaultconfigs/sophisticatedbackpacks-server.toml"
+hash = "f3975effe78b0f395f67ceae0abedd59c8ebe3f85f007e782d5ae20a1cf468c4"
+
+[[files]]
+file = "docs/STORAGE_PROGRESSION.md"
+hash = "aca471aab23bbc79f8722039d4c5b491ab19ac7e2cd43401779efb1e83789336"
+
+[[files]]
 file = "docs/TOOL_WEAPON_PROGRESSION.md"
 hash = "dcb1d1a10f795508efe203cdad8e09ed69629e2a65a5454b0801ea60e9d6e674"
 
 [[files]]
 file = "kubejs/assets/emi/index/stacks/hidden_progression_items.json"
-hash = "4dc9cf22f309ac9bcb5207422452cd7c2c441e98230cde0386030888913cdc99"
+hash = "4f67d0f2d0afaaff99358480bb1cfdcecd72c0763c800fd7c0a5bcb3a2d44ba3"
 
 [[files]]
 file = "kubejs/client_scripts/ftbchunks_spawn_fix.js"
@@ -38,11 +50,11 @@ hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
 file = "kubejs/client_scripts/hide_removed_progression_items.js"
-hash = "9e3ff43bf8ad8aa85030cb8f7dfd516542aa1da19cbe7fe40027efc8646368ac"
+hash = "2229f72118a388759fd7f637bf0d63ed821f20fc14ec8195bbcf62a045ad3ca7"
 
 [[files]]
 file = "kubejs/client_scripts/jei_stage_recipe_filter.js"
-hash = "358ec6e296dfead792c2c9c2029e8f178a49afec3c47b4ac95f4321ab505bc5f"
+hash = "4ca074717d39d43c1f0a610389ff2f25a718dadacd299057a939668ad7604e4f"
 
 [[files]]
 file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
@@ -229,12 +241,16 @@ file = "kubejs/server_scripts/progression/ore_harvest_tags.js"
 hash = "addb274ae89f0ee101bf295983b63504d2cfec39808b8630f26d6de8cd80d87b"
 
 [[files]]
+file = "kubejs/server_scripts/progression/storage_tier_progression.js"
+hash = "f85226419c3be5c379e5b8226b7d251dadcc6372ae83ae8acacb4918ff70a52e"
+
+[[files]]
 file = "kubejs/server_scripts/progression/tool_weapon_tier_progression.js"
 hash = "9d67f2925f517bc4205efca9306b173545cb31870f7e20c644f3fdd18d779c1b"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "e39497ef1a9b9cc9c68d35dd311bdb5baa759c5e3848f73f9188a491a7869541"
+hash = "6ca8637de4f65a4193bf71c64992f8dd9b13d50fb1ed59d41f71dbfcd3809117"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
@@ -259,6 +275,10 @@ hash = "85e1c3272162199ab1df2a0cdd2d7dafe33517d0b13dd7bdc214c7f5e48fb492"
 [[files]]
 file = "kubejs/startup_scripts/progression_anvil_block.js"
 hash = "e83b532e087802d01b8db9320ca5c924e094a05e9a257bacc4a41b78c75436c5"
+
+[[files]]
+file = "kubejs/startup_scripts/storage_progression_items.js"
+hash = "801caa431ea04ff199ea854369a9ea8c691dd3c125ca70e1b5523877950be613"
 
 [[files]]
 file = "mods/ae2.pw.toml"

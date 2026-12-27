@@ -21,8 +21,32 @@ const EARLY_MOD_NAMESPACES = {
   hardcore_torches: true,
   copperative: true,
   larryscopperhopper: true,
-  thirst: true
+  thirst: true,
+  sophisticatedstorage: true,
+  sophisticatedbackpacks: true
 }
+
+const STONE_AGE_SOPHISTICATED_STORAGE_PATHS = [
+  'chest', 'copper_chest',
+  'barrel', 'copper_barrel',
+  'limited_barrel_1', 'limited_barrel_2', 'limited_barrel_3', 'limited_barrel_4',
+  'limited_copper_barrel_1', 'limited_copper_barrel_2', 'limited_copper_barrel_3', 'limited_copper_barrel_4',
+  'basic_tier_upgrade', 'basic_to_copper_tier_upgrade'
+]
+
+const STONE_AGE_SOPHISTICATED_BACKPACK_PATHS = [
+  'backpack', 'copper_backpack'
+]
+
+const IRON_AGE_SOPHISTICATED_STORAGE_PATHS = [
+  'iron_chest', 'iron_barrel',
+  'limited_iron_barrel_1', 'limited_iron_barrel_2', 'limited_iron_barrel_3', 'limited_iron_barrel_4',
+  'copper_to_iron_tier_upgrade'
+]
+
+const IRON_AGE_SOPHISTICATED_BACKPACK_PATHS = [
+  'iron_backpack'
+]
 
 const WIP_SPARTAN_PREFIXES = [
   'golden_', 'diamond_', 'netherite_', 'tin_', 'silver_',
@@ -435,8 +459,10 @@ ServerEvents.loaded(() => {
     // 4. PERMANENTLY DISABLED ITEMS (unobtainable stage)
     // ------------------------------------------------------------------
     var disabledSpartanItems = collectExplicitItems(global.removedSpartanWeapons)
+    var disabledSophisticatedSkipUpgrades = collectExplicitItems(global.removedSophisticatedSkipUpgrades)
     var disabledItems = dedupeItems([].concat(
       disabledSpartanItems,
+      disabledSophisticatedSkipUpgrades,
       collectExplicitItems(['ytech:antler_pickaxe', 'minecraft:wooden_sword'])
     ))
     restrictItemList('stage_disabled_progression_items', 'disabled_items', disabledItems)
@@ -531,6 +557,54 @@ ServerEvents.loaded(() => {
     )
     if (survivalNetherEnd.length > 0) stoneSurvivalMod.ignoreItems(survivalNetherEnd)
 
+    // Partition Sophisticated Storage & Backpacks into 4 disjoint buckets:
+    //   skip-tier upgrades -> disabled_items (Section 4)
+    //   Basic + Copper containers/backpacks/upgrades -> stone_age
+    //   Iron containers/backpack/copper_to_iron upgrade -> iron_age
+    //   Everything else (Gold+, Shulkers, upgrades, tanks, network/utility) -> wip_age
+    var stoneSophStorageSet = buildPathSet(STONE_AGE_SOPHISTICATED_STORAGE_PATHS)
+    var stoneSophBackpackSet = buildPathSet(STONE_AGE_SOPHISTICATED_BACKPACK_PATHS)
+    var ironSophStorageSet = buildPathSet(IRON_AGE_SOPHISTICATED_STORAGE_PATHS)
+    var ironSophBackpackSet = buildPathSet(IRON_AGE_SOPHISTICATED_BACKPACK_PATHS)
+    var disabledSkipSet = buildPathSet(global.removedSophisticatedSkipUpgrades)
+
+    var stoneSophStorageItems = []
+    var stoneSophBackpackItems = []
+    var ironSophItems = []
+    var wipSophItems = []
+
+    var sophIt = _StageRegistries.ITEMS.getKeys().iterator()
+    while (sophIt.hasNext()) {
+      var sKey = sophIt.next()
+      var sNs = sKey.getNamespace()
+      if (sNs !== 'sophisticatedstorage' && sNs !== 'sophisticatedbackpacks') continue
+      var sFull = sKey.toString()
+      if (disabledSkipSet[sFull]) continue
+      var sPath = sKey.getPath()
+      var sItem = _StageRegistries.ITEMS.getValue(sKey)
+      if (!sItem) continue
+      if (sNs === 'sophisticatedstorage') {
+        if (stoneSophStorageSet[sPath]) {
+          stoneSophStorageItems.push(sItem)
+        } else if (ironSophStorageSet[sPath]) {
+          ironSophItems.push(sItem)
+        } else {
+          wipSophItems.push(sItem)
+        }
+      } else {
+        if (stoneSophBackpackSet[sPath]) {
+          stoneSophBackpackItems.push(sItem)
+        } else if (ironSophBackpackSet[sPath]) {
+          ironSophItems.push(sItem)
+        } else {
+          wipSophItems.push(sItem)
+        }
+      }
+    }
+
+    restrictItemList('stage_stone_age_sophisticated_storage', 'stone_age', stoneSophStorageItems)
+    restrictItemList('stage_stone_age_sophisticated_backpacks', 'stone_age', stoneSophBackpackItems)
+
     // ------------------------------------------------------------------
     // 7. BRONZE AGE (ALL Bronze gear & ingot + Iron Bloom + Crushed Iron + Iron Ore reveal)
     // ------------------------------------------------------------------
@@ -548,7 +622,8 @@ ServerEvents.loaded(() => {
       ytechIronItems,
       spartanIronItems,
       fdIronItems,
-      butcheryIronItems
+      butcheryIronItems,
+      ironSophItems
     ))
 
     // ------------------------------------------------------------------
@@ -560,7 +635,8 @@ ServerEvents.loaded(() => {
       spartanWipItems,
       fdWipItems,
       butcheryWipItems,
-      earlyModsNetherEndItems
+      earlyModsNetherEndItems,
+      wipSophItems
     ))
 
     var wipNamespaceSet = {}
@@ -614,6 +690,8 @@ ServerEvents.loaded(() => {
     AStages.addRestrictionForModRecipe('stage_recipe_stone_copperative', 'stone_age', 'copperative')
     AStages.addRestrictionForModRecipe('stage_recipe_stone_hopper', 'stone_age', 'larryscopperhopper')
     AStages.addRestrictionForModRecipe('stage_recipe_stone_thirst', 'stone_age', 'thirst')
+    AStages.addRestrictionForModRecipe('stage_recipe_stone_sophisticatedstorage', 'stone_age', 'sophisticatedstorage')
+    AStages.addRestrictionForModRecipe('stage_recipe_stone_sophisticatedbackpacks', 'stone_age', 'sophisticatedbackpacks')
 
     for (var w = 0; w < wipNamespaces.length; w++) {
       var wipNs = wipNamespaces[w]

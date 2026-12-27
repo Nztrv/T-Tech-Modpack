@@ -23,6 +23,11 @@ JEIEvents.hideItems(event => {
   for (var i = 0; i < global.removedSpartanWeapons.length; i++) {
     event.hide(global.removedSpartanWeapons[i])
   }
+  if (global.removedSophisticatedSkipUpgrades) {
+    for (var s = 0; s < global.removedSophisticatedSkipUpgrades.length; s++) {
+      event.hide(global.removedSophisticatedSkipUpgrades[s])
+    }
+  }
 })
 
 // JEI generates anvil recipes independently of server recipes, including

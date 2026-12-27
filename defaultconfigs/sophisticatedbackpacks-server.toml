@@ -1,0 +1,4 @@
+[server]
+	[server.entityBackpackAdditions]
+		#Chance of an entity spawning with Backpack
+		chance = 0.0

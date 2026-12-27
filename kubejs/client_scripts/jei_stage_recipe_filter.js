@@ -83,6 +83,8 @@ const STONE_BASE_NAMESPACES = [
   'copperative',
   'larryscopperhopper',
   'thirst',
+  'sophisticatedstorage',
+  'sophisticatedbackpacks',
   'ttech'
 ]
 
