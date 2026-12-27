@@ -45,7 +45,7 @@ const ACTIVE_SPARTAN_RANGED_TIERS = [
 ]
 
 // Future tiers checked automatically on server load for #forge:ingots/<mat>
-// (Note: tin and lead exist in YTech tags and are intentionally deferred to late_ages.)
+// (Note: tin and lead exist in YTech tags; ytech:lead_* is intentionally deferred to wip_age.)
 const PLANNED_UNIMPLEMENTED_TIERS = [
   'silver',
   'nickel',

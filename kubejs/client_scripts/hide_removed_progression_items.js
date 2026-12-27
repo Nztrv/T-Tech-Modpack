@@ -2,6 +2,21 @@
 const JEIRecipeTypes = Java.loadClass('mezz.jei.api.constants.RecipeTypes')
 const JEIArrayList = Java.loadClass('java.util.ArrayList')
 
+global.isPermanentlyHiddenAnvilRecipe = function (recipe) {
+  var outputs = recipe.getOutputs()
+  for (var i = 0; i < outputs.size(); i++) {
+    var id = outputs.get(i).id
+    if (
+      id.startsWith('minecraft:wooden_') ||
+      global.removedSpartanWeapons.indexOf(id) !== -1 ||
+      (id.startsWith('spartanweaponry:') && recipe.getUid() != null)
+    ) {
+      return true
+    }
+  }
+  return false
+}
+
 JEIEvents.hideItems(event => {
   event.hide('ytech:antler_pickaxe')
   event.hide('minecraft:wooden_sword')
@@ -18,15 +33,11 @@ JEIEvents.removeRecipes(() => {
   const hidden = new JEIArrayList()
   while (recipes.hasNext()) {
     var recipe = recipes.next()
-    var outputs = recipe.getOutputs()
-    for (var i = 0; i < outputs.size(); i++) {
-      var id = outputs.get(i).id
-      if (id.startsWith('minecraft:wooden_') || global.removedSpartanWeapons.indexOf(id) !== -1 ||
-          (id.startsWith('spartanweaponry:') && recipe.getUid() != null)) {
-        hidden.add(recipe)
-        break
-      }
+    if (global.isPermanentlyHiddenAnvilRecipe(recipe)) {
+      hidden.add(recipe)
     }
   }
   if (!hidden.isEmpty()) manager.hideRecipes(JEIRecipeTypes.ANVIL, hidden)
+
+  if (global.scheduleJeiStageSync) global.scheduleJeiStageSync(5)
 })

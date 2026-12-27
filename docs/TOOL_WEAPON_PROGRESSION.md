@@ -18,10 +18,10 @@ This document is the master roadmap for the **Primitive Wooden Tools & Linear Ma
 | 1 | `wooden` | `minecraft:wooden_*` (base, no sword) | *Removed* | *Removed* | **[ACTIVE]** |
 | 2 | `stone` / `leather` | `minecraft:stone_*` | `spartanweaponry:stone_*` (base) | `spartanweaponry:leather_*` (base) | **[ACTIVE]** |
 | 3 | `copper` | `ytech:copper_*` | `spartanweaponry:copper_*` | `spartanweaponry:copper_*` | **[ACTIVE]** |
-| 4 | `tin` | `ytech:tin_pickaxe` (Copper-equivalent); other `ytech:tin_*` deferred | `spartanweaponry:tin_*` | `spartanweaponry:tin_*` | **`tin_pickaxe` [ACTIVE] / rest [DEFERRED / LATE_AGES]** |
+| 4 | `tin` | `ytech:tin_pickaxe` (Copper-equivalent); other `ytech:tin_*` deferred | `spartanweaponry:tin_*` | `spartanweaponry:tin_*` | **`tin_pickaxe` [ACTIVE] / rest [DEFERRED / WIP_AGE]** |
 | 5 | `bronze` | `ytech:bronze_*` | `spartanweaponry:bronze_*` | `spartanweaponry:bronze_*` | **[ACTIVE]** |
 | 6 | `iron` | `minecraft:iron_*` | `spartanweaponry:iron_*` | `spartanweaponry:iron_*` | **[ACTIVE]** |
-| 7 | `lead` | `ytech:lead_*` | `spartanweaponry:lead_*` | `spartanweaponry:lead_*` | **[DEFERRED / LATE_AGES]** |
+| 7 | `lead` | `ytech:lead_*` | `spartanweaponry:lead_*` | `spartanweaponry:lead_*` | **[DEFERRED / WIP_AGE]** |
 | 8 | `silver` | — | `spartanweaponry:silver_*` | `spartanweaponry:silver_*` | **[NOT YET IMPLEMENTED]** |
 | 9 | `golden` | `minecraft:golden_*` | `spartanweaponry:golden_*` | `spartanweaponry:golden_*` | **[ACTIVE]** |
 | 10 | `nickel` | — | `spartanweaponry:nickel_*` | `spartanweaponry:nickel_*` | **[NOT YET IMPLEMENTED]** |
@@ -46,7 +46,7 @@ Registered for pickaxes only (preserving all original pickaxe stats) in [pickaxe
 | Iron | `minecraft:iron_pickaxe` | `#minecraft:needs_iron_tool` | Gold (`minecraft:gold_ore`, `minecraft:deepslate_gold_ore`, `minecraft:nether_gold_ore`) |
 | Gold | `minecraft:golden_pickaxe` | `#ttech:needs_gold_tool` | *(Reserved for future Gold-tier ores)* |
 
-- **Recursive Bronze Pickaxe Base Tag:** `ytech:bronze_pickaxe` requires `#ttech:bronze_pickaxe_bases` (`ytech:copper_pickaxe` or `ytech:tin_pickaxe`), accepting damaged inputs and preserving enchantments/coatings/name. `ytech:tin_pickaxe` is gated to `copper_age` and upgrades from `minecraft:stone_pickaxe`.
+- **Recursive Bronze Pickaxe Base Tag:** `ytech:bronze_pickaxe` requires `#ttech:bronze_pickaxe_bases` (`ytech:copper_pickaxe` or `ytech:tin_pickaxe`), accepting damaged inputs and preserving enchantments/coatings/name. `ytech:tin_pickaxe` is gated to `primitive` (with all YTech items except Bronze gear & WIP metals) and upgrades from `minecraft:stone_pickaxe`.
 
 ## Upgrade Recipe Invariants
 - **Standard 2-Stick Tools (Pickaxe, Axe, Hoe, Shovel):** Full vanilla material counts with the middle stick replaced by the previous tier's tool (1 stick remaining).
