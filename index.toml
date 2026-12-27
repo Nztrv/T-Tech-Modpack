@@ -26,7 +26,7 @@ hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
 
 [[files]]
 file = "docs/TOOL_WEAPON_PROGRESSION.md"
-hash = "9f86067190f2d1bd5dd3d79ca7b533157938af4e647049db5438a67c8b4acdad"
+hash = "dcb1d1a10f795508efe203cdad8e09ed69629e2a65a5454b0801ea60e9d6e674"
 
 [[files]]
 file = "kubejs/assets/emi/index/stacks/hidden_progression_items.json"
@@ -42,7 +42,7 @@ hash = "9e3ff43bf8ad8aa85030cb8f7dfd516542aa1da19cbe7fe40027efc8646368ac"
 
 [[files]]
 file = "kubejs/client_scripts/jei_stage_recipe_filter.js"
-hash = "58413df93e6f09ff1c51d15eae8dfd36adee087ed65ae4285758b780c101e9c1"
+hash = "358ec6e296dfead792c2c9c2029e8f178a49afec3c47b4ac95f4321ab505bc5f"
 
 [[files]]
 file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
@@ -234,11 +234,11 @@ hash = "9d67f2925f517bc4205efca9306b173545cb31870f7e20c644f3fdd18d779c1b"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "127c43686048ceeb0a7b7e604fe265275ab08e89597de7e72b99826fe634e528"
+hash = "e39497ef1a9b9cc9c68d35dd311bdb5baa759c5e3848f73f9188a491a7869541"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
-hash = "439eb068ac3074802251e09bcd302e40153e615b4a3a6f9552da31c289baab69"
+hash = "7fd5ff4e14ef702587a6cafb7c431eb07d6e24d1f07cf3308d8731a791c5b952"
 
 [[files]]
 file = "kubejs/startup_scripts/jei_stage_sync_hook.js"

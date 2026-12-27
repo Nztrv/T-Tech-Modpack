@@ -1,7 +1,7 @@
 // Stage progression is now manual / FTB Quests only (no automatic pickup triggers).
 // This handler only strips deprecated legacy stages from players loading older saves.
 
-const LEGACY_REMOVED_STAGES = ['copper_age', 'iron_age', 'late_ages']
+const LEGACY_REMOVED_STAGES = ['copper_age', 'late_ages']
 
 PlayerEvents.loggedIn(event => {
   try {

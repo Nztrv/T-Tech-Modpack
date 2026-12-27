@@ -1,6 +1,10 @@
-// 4-Stage Age Progression System (dev branch)
-// Stages: primitive -> stone_age -> bronze_age -> wip_age
+// 5-Stage Age Progression System (dev branch)
+// Stages: primitive -> stone_age -> bronze_age -> iron_age -> wip_age
 // Permanently retired items live on unobtainable stage `disabled_items`.
+//
+// IMPORTANT: Never use AStages.addRestrictionForArmor — it sets SHOW_RECIPE_VIEWER_NAME = true
+// and leaves locked armor visible in JEI. addRestrictionForItem already blocks equipping,
+// pickup, crafting, inventory storage, AND hides items in JEI.
 //
 // Stage unlocks are manual / FTB Quests only (no automatic pickup triggers).
 // See kubejs/client_scripts/jei_stage_recipe_filter.js for live JEI recipe/category filtering.
@@ -21,11 +25,20 @@ const EARLY_MOD_NAMESPACES = {
 }
 
 const WIP_SPARTAN_PREFIXES = [
-  'iron_', 'golden_', 'diamond_', 'netherite_', 'tin_', 'silver_',
+  'golden_', 'diamond_', 'netherite_', 'tin_', 'silver_',
   'electrum_', 'lead_', 'nickel_', 'invar_', 'constantan_',
   'platinum_', 'aluminum_', 'steel_'
 ]
 
+// Forced into wip_age across ALL early mods so zero Nether/End/spawn-egg items leak.
+const WIP_FORBIDDEN_SUBSTRINGS = [
+  'nether', 'soul', 'crimson', 'warped', 'blaze', 'ghast', 'wither',
+  'magma', 'basalt', 'blackstone', 'quartz', 'piglin', 'shroomlight',
+  'enderman', 'endermite', 'ender_dragon', 'shulker', 'chorus', 'purpur',
+  'obsidian', 'crying', 'spawn_egg'
+]
+
+// Unrestricted at No Age (strictly Old World Beta 1.7.3 natural surface/raw blocks & drops)
 const OLD_WORLD_NATURAL_VANILLA_PATHS = [
   'air', 'dirt', 'coarse_dirt', 'grass_block', 'sand', 'sandstone', 'gravel',
   'clay', 'clay_ball', 'stone', 'cobblestone', 'mossy_cobblestone', 'bedrock',
@@ -42,36 +55,87 @@ const OLD_WORLD_NATURAL_VANILLA_PATHS = [
   'gunpowder', 'slime_ball'
 ]
 
-const STONE_AGE_VANILLA_BASE_PATHS = [
-  // Basic crafting / utility / storage
-  'crafting_table', 'chest', 'barrel', 'ladder', 'torch', 'campfire', 'smoker',
-  'composter', 'lectern', 'loom', 'cartography_table', 'fletching_table', 'bowl',
-  'painting', 'item_frame', 'flower_pot', 'paper', 'book', 'bookshelf',
-  'writable_book', 'written_book', 'map', 'filled_map', 'lead', 'name_tag',
-  'saddle', 'leather_horse_armor', 'bone_meal', 'bone_block', 'sugar',
-  'charcoal', 'hay_block', 'carved_pumpkin', 'jack_o_lantern',
-  // Early tools / weapons (no wooden_sword; leather armor added via restrictArmorList)
+// Core Minecraft blocks/items required or produced by YTech primitive progression
+const PRIMITIVE_VANILLA_PATHS = [
+  'oak_planks', 'birch_planks', 'spruce_planks',
+  'oak_slab', 'birch_slab', 'spruce_slab',
+  'crafting_table', 'chest', 'barrel', 'furnace', 'campfire', 'torch', 'charcoal',
+  'composter', 'loom', 'smoker', 'grindstone', 'stonecutter',
+  'cartography_table', 'fletching_table',
+  'brick', 'bricks', 'terracotta', 'mud', 'packed_mud', 'mud_bricks',
+  'stone_bricks', 'smooth_stone', 'smooth_stone_slab', 'stone_slab', 'cobblestone_slab',
+  'glass', 'flower_pot', 'decorated_pot', 'bone_meal',
   'wooden_pickaxe', 'wooden_axe', 'wooden_shovel', 'wooden_hoe',
+  'leather_helmet', 'leather_chestplate', 'leather_leggings', 'leather_boots',
+  'bowl', 'bread', 'cooked_beef', 'cooked_porkchop', 'cooked_mutton',
+  'cooked_chicken', 'cooked_rabbit', 'cooked_cod', 'cooked_salmon',
+  'white_bed', 'light_gray_bed', 'gray_bed', 'black_bed', 'brown_bed', 'pink_bed',
+  'copper_ingot', 'raw_copper_block', 'honeycomb', 'nautilus_shell', 'map', 'target'
+]
+
+// Minecraft recipes exempted from stone_age recipe lock so they work in primitive
+const PRIMITIVE_MC_RECIPE_IDS = [
+  'minecraft:oak_planks', 'minecraft:birch_planks', 'minecraft:spruce_planks',
+  'minecraft:oak_slab', 'minecraft:birch_slab', 'minecraft:spruce_slab',
+  'minecraft:crafting_table', 'minecraft:chest', 'minecraft:barrel',
+  'minecraft:furnace', 'minecraft:campfire', 'minecraft:torch', 'minecraft:charcoal',
+  'minecraft:composter', 'minecraft:loom', 'minecraft:smoker',
+  'minecraft:grindstone', 'minecraft:stonecutter',
+  'minecraft:cartography_table', 'minecraft:fletching_table',
+  'minecraft:brick', 'minecraft:bricks', 'minecraft:terracotta',
+  'minecraft:mud', 'minecraft:packed_mud', 'minecraft:mud_bricks',
+  'minecraft:stone_bricks', 'minecraft:smooth_stone', 'minecraft:smooth_stone_slab',
+  'minecraft:stone_slab', 'minecraft:cobblestone_slab',
+  'minecraft:glass', 'minecraft:flower_pot', 'minecraft:decorated_pot',
+  'minecraft:bone_meal', 'minecraft:bone_meal_from_bone_block',
+  'minecraft:leather_helmet', 'minecraft:leather_chestplate',
+  'minecraft:leather_leggings', 'minecraft:leather_boots',
+  'minecraft:bowl', 'minecraft:bread',
+  'minecraft:cooked_beef', 'minecraft:cooked_beef_from_smoking', 'minecraft:cooked_beef_from_campfire_cooking',
+  'minecraft:cooked_porkchop', 'minecraft:cooked_porkchop_from_smoking', 'minecraft:cooked_porkchop_from_campfire_cooking',
+  'minecraft:cooked_mutton', 'minecraft:cooked_mutton_from_smoking', 'minecraft:cooked_mutton_from_campfire_cooking',
+  'minecraft:cooked_chicken', 'minecraft:cooked_chicken_from_smoking', 'minecraft:cooked_chicken_from_campfire_cooking',
+  'minecraft:cooked_rabbit', 'minecraft:cooked_rabbit_from_smoking', 'minecraft:cooked_rabbit_from_campfire_cooking',
+  'minecraft:cooked_cod', 'minecraft:cooked_cod_from_smoking', 'minecraft:cooked_cod_from_campfire_cooking',
+  'minecraft:cooked_salmon', 'minecraft:cooked_salmon_from_smoking', 'minecraft:cooked_salmon_from_campfire_cooking',
+  'minecraft:white_bed', 'minecraft:light_gray_bed', 'minecraft:gray_bed',
+  'minecraft:black_bed', 'minecraft:brown_bed', 'minecraft:pink_bed',
+  'minecraft:copper_ingot', 'minecraft:copper_ingot_from_smelting_raw_copper',
+  'minecraft:copper_ingot_from_smelting_copper_ore', 'minecraft:copper_ingot_from_waxed_copper_block',
+  'minecraft:raw_copper_block', 'minecraft:map', 'minecraft:target'
+]
+
+const PRIMITIVE_TTECH_RECIPE_IDS = [
+  'ttech:wooden_plate_from_chopping',
+  'ttech:wooden_pickaxe',
+  'ttech:wooden_axe',
+  'ttech:wooden_shovel',
+  'ttech:wooden_hoe'
+]
+
+const STONE_AGE_VANILLA_BASE_PATHS = [
+  // Remaining early utility / storage / crafting
+  'ladder', 'lectern', 'painting', 'item_frame', 'paper', 'book', 'bookshelf',
+  'writable_book', 'written_book', 'filled_map', 'lead', 'name_tag', 'saddle',
+  'leather_horse_armor', 'bone_block', 'sugar', 'hay_block',
+  'carved_pumpkin', 'jack_o_lantern',
+  // Stone tools & basic ranged/fishing
   'stone_pickaxe', 'stone_axe', 'stone_shovel', 'stone_hoe', 'stone_sword',
   'bow', 'arrow', 'fishing_rod',
-  // Early Old World foods
-  'bread', 'cooked_beef', 'cooked_porkchop', 'cooked_mutton', 'cooked_chicken',
-  'cooked_rabbit', 'cooked_cod', 'cooked_salmon', 'mushroom_stew', 'rabbit_stew',
-  'pumpkin_pie', 'cake', 'cookie',
-  // Stone / sandstone / clay / brick / glass / copper building blocks
-  'cobblestone_stairs', 'cobblestone_slab', 'cobblestone_wall',
+  // Remaining early foods
+  'mushroom_stew', 'rabbit_stew', 'pumpkin_pie', 'cake', 'cookie',
+  // Stone / sandstone / brick / glass / copper building blocks
+  'cobblestone_stairs', 'cobblestone_wall',
   'mossy_cobblestone_stairs', 'mossy_cobblestone_slab', 'mossy_cobblestone_wall',
-  'smooth_stone', 'smooth_stone_slab', 'stone_stairs', 'stone_slab',
-  'stone_bricks', 'cracked_stone_bricks', 'mossy_stone_bricks',
-  'chiseled_stone_bricks', 'stone_brick_stairs', 'stone_brick_slab',
-  'stone_brick_wall', 'stone_button', 'stone_pressure_plate',
+  'stone_stairs', 'cracked_stone_bricks', 'mossy_stone_bricks', 'chiseled_stone_bricks',
+  'stone_brick_stairs', 'stone_brick_slab', 'stone_brick_wall',
+  'stone_button', 'stone_pressure_plate',
   'sandstone_stairs', 'sandstone_slab', 'sandstone_wall', 'chiseled_sandstone',
   'cut_sandstone', 'cut_sandstone_slab', 'smooth_sandstone',
   'smooth_sandstone_stairs', 'smooth_sandstone_slab',
-  'brick', 'bricks', 'brick_stairs', 'brick_slab', 'brick_wall',
-  'terracotta', 'glass', 'glass_pane', 'glass_bottle',
-  'copper_ingot', 'raw_copper_block', 'copper_block',
-  'cut_copper', 'cut_copper_stairs', 'cut_copper_slab',
+  'brick_stairs', 'brick_slab', 'brick_wall',
+  'glass_pane', 'glass_bottle',
+  'copper_block', 'cut_copper', 'cut_copper_stairs', 'cut_copper_slab',
   'exposed_copper', 'exposed_cut_copper', 'exposed_cut_copper_stairs', 'exposed_cut_copper_slab',
   'weathered_copper', 'weathered_cut_copper', 'weathered_cut_copper_stairs', 'weathered_cut_copper_slab',
   'oxidized_copper', 'oxidized_cut_copper', 'oxidized_cut_copper_stairs', 'oxidized_cut_copper_slab',
@@ -81,9 +145,8 @@ const STONE_AGE_VANILLA_BASE_PATHS = [
 
 const STONE_AGE_WOOD_TYPES = ['oak', 'birch', 'spruce']
 const STONE_AGE_WOOD_SUFFIXES = [
-  '_planks', '_stairs', '_slab', '_fence', '_fence_gate', '_door', '_trapdoor',
-  '_button', '_pressure_plate', '_sign', '_hanging_sign', '_boat', '_chest_boat',
-  '_wood'
+  '_stairs', '_fence', '_fence_gate', '_door', '_trapdoor', '_button',
+  '_pressure_plate', '_sign', '_hanging_sign', '_boat', '_chest_boat', '_wood'
 ]
 const STONE_AGE_DYE_COLORS = [
   'white', 'yellow', 'red', 'orange', 'black', 'brown',
@@ -93,12 +156,28 @@ const STONE_AGE_COLOR_SUFFIXES = [
   '_dye', '_wool', '_carpet', '_bed', '_banner',
   '_terracotta', '_stained_glass', '_stained_glass_pane'
 ]
-const STONE_AGE_ARMOR_PATHS = [
-  'leather_helmet', 'leather_chestplate', 'leather_leggings', 'leather_boots'
-]
+
 const BRONZE_AGE_VANILLA_PATHS = [
   'iron_ore', 'deepslate_iron_ore', 'raw_iron', 'raw_iron_block'
 ]
+
+const IRON_AGE_VANILLA_PATHS = [
+  'iron_ingot', 'iron_nugget', 'iron_block',
+  'iron_pickaxe', 'iron_axe', 'iron_shovel', 'iron_hoe', 'iron_sword',
+  'iron_helmet', 'iron_chestplate', 'iron_leggings', 'iron_boots',
+  'bucket', 'water_bucket', 'lava_bucket', 'milk_bucket', 'powder_snow_bucket',
+  'cod_bucket', 'salmon_bucket',
+  'shears', 'flint_and_steel', 'shield', 'crossbow',
+  'iron_bars', 'iron_door', 'iron_trapdoor', 'heavy_weighted_pressure_plate',
+  'chain', 'lantern', 'cauldron', 'hopper',
+  'anvil', 'chipped_anvil', 'damaged_anvil', 'blast_furnace',
+  'rail', 'minecart', 'chest_minecart', 'furnace_minecart', 'hopper_minecart',
+  'iron_horse_armor', 'tripwire_hook', 'compass', 'piston', 'sticky_piston',
+  'gold_ore', 'deepslate_gold_ore', 'raw_gold', 'raw_gold_block',
+  'lapis_ore', 'deepslate_lapis_ore', 'lapis_lazuli', 'lapis_block',
+  'redstone_ore', 'deepslate_redstone_ore', 'redstone', 'redstone_block'
+]
+
 const DISABLED_VANILLA_PATHS = ['wooden_sword']
 
 function buildPathSet(arr) {
@@ -107,24 +186,36 @@ function buildPathSet(arr) {
   return set
 }
 
-function buildStoneAgeVanillaPathSet() {
-  var set = buildPathSet(STONE_AGE_VANILLA_BASE_PATHS)
+function buildStoneAgeVanillaPathSet(excludedSets) {
+  var set = {}
+  var i = 0
   var w = 0
   var s = 0
-  for (w = 0; w < STONE_AGE_WOOD_TYPES.length; w++) {
-    var wood = STONE_AGE_WOOD_TYPES[w]
-    set['stripped_' + wood + '_log'] = true
-    set['stripped_' + wood + '_wood'] = true
-    for (s = 0; s < STONE_AGE_WOOD_SUFFIXES.length; s++) {
-      set[wood + STONE_AGE_WOOD_SUFFIXES[s]] = true
-    }
-  }
   var c = 0
   var cs = 0
+
+  function addIfFree(path) {
+    for (var e = 0; e < excludedSets.length; e++) {
+      if (excludedSets[e][path]) return
+    }
+    set[path] = true
+  }
+
+  for (i = 0; i < STONE_AGE_VANILLA_BASE_PATHS.length; i++) {
+    addIfFree(STONE_AGE_VANILLA_BASE_PATHS[i])
+  }
+  for (w = 0; w < STONE_AGE_WOOD_TYPES.length; w++) {
+    var wood = STONE_AGE_WOOD_TYPES[w]
+    addIfFree('stripped_' + wood + '_log')
+    addIfFree('stripped_' + wood + '_wood')
+    for (s = 0; s < STONE_AGE_WOOD_SUFFIXES.length; s++) {
+      addIfFree(wood + STONE_AGE_WOOD_SUFFIXES[s])
+    }
+  }
   for (c = 0; c < STONE_AGE_DYE_COLORS.length; c++) {
     var col = STONE_AGE_DYE_COLORS[c]
     for (cs = 0; cs < STONE_AGE_COLOR_SUFFIXES.length; cs++) {
-      set[col + STONE_AGE_COLOR_SUFFIXES[cs]] = true
+      addIfFree(col + STONE_AGE_COLOR_SUFFIXES[cs])
     }
   }
   return set
@@ -134,6 +225,14 @@ function safeBlockState(id) {
   var block = _StageRegistries.BLOCKS.getValue(new _StageRL(id))
   if (!block) return null
   return block.defaultBlockState()
+}
+
+function hasAnySubstring(str, subs) {
+  var lower = str.toLowerCase()
+  for (var i = 0; i < subs.length; i++) {
+    if (lower.indexOf(subs[i]) !== -1) return true
+  }
+  return false
 }
 
 function collectItemsByPrefix(namespace, prefixes, excludes) {
@@ -155,6 +254,26 @@ function collectItemsByPrefix(namespace, prefixes, excludes) {
         if (item) out.push(item)
         break
       }
+    }
+  }
+  return out
+}
+
+function collectItemsBySubstrings(namespace, substrings, excludes) {
+  var excludedSet = {}
+  if (excludes) {
+    for (var i = 0; i < excludes.length; i++) excludedSet[excludes[i]] = true
+  }
+  var out = []
+  var it = _StageRegistries.ITEMS.getKeys().iterator()
+  while (it.hasNext()) {
+    var key = it.next()
+    if (key.getNamespace() !== namespace) continue
+    var full = key.toString()
+    if (excludedSet[full]) continue
+    if (hasAnySubstring(key.getPath(), substrings)) {
+      var item = _StageRegistries.ITEMS.getValue(key)
+      if (item) out.push(item)
     }
   }
   return out
@@ -193,6 +312,17 @@ function collectVanillaItemsFromPathSet(pathSet) {
   return out
 }
 
+function itemIdsOf(items) {
+  var ids = []
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i]
+    if (!item) continue
+    var key = _StageRegistries.ITEMS.getKey(item)
+    if (key) ids.push(key.toString())
+  }
+  return ids
+}
+
 function dedupeItems(items) {
   var out = []
   var seen = {}
@@ -212,12 +342,6 @@ function restrictItemList(restrictionId, stage, items) {
   var deduped = dedupeItems(items)
   if (deduped.length === 0) return
   AStages.addRestrictionForItem(restrictionId, stage, deduped)
-}
-
-function restrictArmorList(restrictionId, stage, items) {
-  var deduped = dedupeItems(items)
-  if (deduped.length === 0) return
-  AStages.addRestrictionForArmor(restrictionId, stage, deduped)
 }
 
 function restrictOre(restrictionId, stage, targetId, replacementId) {
@@ -241,11 +365,12 @@ function restrictDim(restrictionId, stage, dimId) {
 ServerEvents.loaded(() => {
   try {
     // ------------------------------------------------------------------
-    // 0. REGISTER STAGES (4 active stages + unobtainable disabled_items)
+    // 0. REGISTER STAGES (5 active stages + unobtainable disabled_items)
     // ------------------------------------------------------------------
     AStages.customizeStage('primitive')
     AStages.customizeStage('stone_age')
     AStages.customizeStage('bronze_age')
+    AStages.customizeStage('iron_age')
     AStages.customizeStage('wip_age')
 
     // ------------------------------------------------------------------
@@ -254,12 +379,13 @@ ServerEvents.loaded(() => {
     restrictOre('old_world_ore_iron', 'bronze_age', 'minecraft:iron_ore', 'minecraft:stone')
     restrictOre('old_world_ore_deepslate_iron', 'bronze_age', 'minecraft:deepslate_iron_ore', 'minecraft:deepslate')
 
-    restrictOre('old_world_ore_gold', 'wip_age', 'minecraft:gold_ore', 'minecraft:stone')
-    restrictOre('old_world_ore_deepslate_gold', 'wip_age', 'minecraft:deepslate_gold_ore', 'minecraft:deepslate')
-    restrictOre('old_world_ore_lapis', 'wip_age', 'minecraft:lapis_ore', 'minecraft:stone')
-    restrictOre('old_world_ore_deepslate_lapis', 'wip_age', 'minecraft:deepslate_lapis_ore', 'minecraft:deepslate')
-    restrictOre('old_world_ore_redstone', 'wip_age', 'minecraft:redstone_ore', 'minecraft:stone')
-    restrictOre('old_world_ore_deepslate_redstone', 'wip_age', 'minecraft:deepslate_redstone_ore', 'minecraft:deepslate')
+    restrictOre('old_world_ore_gold', 'iron_age', 'minecraft:gold_ore', 'minecraft:stone')
+    restrictOre('old_world_ore_deepslate_gold', 'iron_age', 'minecraft:deepslate_gold_ore', 'minecraft:deepslate')
+    restrictOre('old_world_ore_lapis', 'iron_age', 'minecraft:lapis_ore', 'minecraft:stone')
+    restrictOre('old_world_ore_deepslate_lapis', 'iron_age', 'minecraft:deepslate_lapis_ore', 'minecraft:deepslate')
+    restrictOre('old_world_ore_redstone', 'iron_age', 'minecraft:redstone_ore', 'minecraft:stone')
+    restrictOre('old_world_ore_deepslate_redstone', 'iron_age', 'minecraft:deepslate_redstone_ore', 'minecraft:deepslate')
+
     restrictOre('old_world_ore_diamond', 'wip_age', 'minecraft:diamond_ore', 'minecraft:stone')
     restrictOre('old_world_ore_deepslate_diamond', 'wip_age', 'minecraft:deepslate_diamond_ore', 'minecraft:deepslate')
     restrictOre('old_world_ore_emerald', 'wip_age', 'minecraft:emerald_ore', 'minecraft:stone')
@@ -267,117 +393,175 @@ ServerEvents.loaded(() => {
     restrictOre('old_world_ore_ancient_debris', 'wip_age', 'minecraft:ancient_debris', 'minecraft:netherrack')
 
     // ------------------------------------------------------------------
-    // 2. PARTITION VANILLA ITEMS (disjoint: natural / stone_age / bronze_age / disabled / wip_age)
+    // 2. DISJOINT VANILLA PARTITION
+    //    (natural / primitive / stone_age / bronze_age / iron_age / disabled / wip_age)
     // ------------------------------------------------------------------
     var naturalSet = buildPathSet(OLD_WORLD_NATURAL_VANILLA_PATHS)
-    var stoneSet = buildStoneAgeVanillaPathSet()
-    var stoneArmorSet = buildPathSet(STONE_AGE_ARMOR_PATHS)
+    var primitiveSet = buildPathSet(PRIMITIVE_VANILLA_PATHS)
     var bronzeSet = buildPathSet(BRONZE_AGE_VANILLA_PATHS)
+    var ironSet = buildPathSet(IRON_AGE_VANILLA_PATHS)
     var disabledSet = buildPathSet(DISABLED_VANILLA_PATHS)
+    var stoneSet = buildStoneAgeVanillaPathSet([naturalSet, primitiveSet, bronzeSet, ironSet, disabledSet])
 
     var wipVanillaItems = []
-    var it = _StageRegistries.ITEMS.getKeys().iterator()
-    while (it.hasNext()) {
-      var key = it.next()
-      if (key.getNamespace() !== 'minecraft') continue
-      var path = key.getPath()
-      if (naturalSet[path] || stoneSet[path] || stoneArmorSet[path] || bronzeSet[path] || disabledSet[path]) continue
-      var item = _StageRegistries.ITEMS.getValue(key)
-      if (item) wipVanillaItems.push(item)
+    var mcIt = _StageRegistries.ITEMS.getKeys().iterator()
+    while (mcIt.hasNext()) {
+      var mcKey = mcIt.next()
+      if (mcKey.getNamespace() !== 'minecraft') continue
+      var mcPath = mcKey.getPath()
+      if (naturalSet[mcPath] || primitiveSet[mcPath] || stoneSet[mcPath] || bronzeSet[mcPath] || ironSet[mcPath] || disabledSet[mcPath]) continue
+      var mcItem = _StageRegistries.ITEMS.getValue(mcKey)
+      if (mcItem) wipVanillaItems.push(mcItem)
     }
 
     // ------------------------------------------------------------------
-    // 3. PERMANENTLY DISABLED ITEMS (unobtainable stage)
+    // 3. UNIVERSAL NETHER / END / SPAWN-EGG FILTER ACROSS EARLY MODS
+    // ------------------------------------------------------------------
+    var ytechNetherEnd = collectItemsBySubstrings('ytech', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var spartanNetherEnd = collectItemsBySubstrings('spartanweaponry', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var fdNetherEnd = collectItemsBySubstrings('farmersdelight', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var butcheryNetherEnd = collectItemsBySubstrings('butchery', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var htNetherEnd = collectItemsBySubstrings('hardcore_torches', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var copperativeNetherEnd = collectItemsBySubstrings('copperative', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var hopperNetherEnd = collectItemsBySubstrings('larryscopperhopper', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var thirstNetherEnd = collectItemsBySubstrings('thirst', WIP_FORBIDDEN_SUBSTRINGS, [])
+    var survivalNetherEnd = dedupeItems([].concat(copperativeNetherEnd, hopperNetherEnd, thirstNetherEnd))
+
+    var earlyModsNetherEndItems = dedupeItems([].concat(
+      ytechNetherEnd, spartanNetherEnd, fdNetherEnd, butcheryNetherEnd, htNetherEnd, survivalNetherEnd
+    ))
+
+    // ------------------------------------------------------------------
+    // 4. PERMANENTLY DISABLED ITEMS (unobtainable stage)
     // ------------------------------------------------------------------
     var disabledSpartanItems = collectExplicitItems(global.removedSpartanWeapons)
-    var disabledItems = [].concat(
+    var disabledItems = dedupeItems([].concat(
       disabledSpartanItems,
       collectExplicitItems(['ytech:antler_pickaxe', 'minecraft:wooden_sword'])
-    )
+    ))
     restrictItemList('stage_disabled_progression_items', 'disabled_items', disabledItems)
 
     // ------------------------------------------------------------------
-    // 4. PRIMITIVE AGE (ALL YTech items except retired, Bronze gear, and WIP metals)
+    // 5. PRIMITIVE AGE (YTech primitive + core Minecraft blocks required/produced by YTech)
     // ------------------------------------------------------------------
-    var ytechBronzeItems = [].concat(
-      collectItemsByPrefix('ytech', ['bronze_'], ['ytech:bronze_ingot']),
-      collectExplicitItems(['ytech:reinforced_brick_chimney', 'ytech:iron_bloom'])
+    var ytechNetherIds = itemIdsOf(ytechNetherEnd)
+    var ytechStoneItems = dedupeItems([].concat(
+      collectItemsByPrefix('ytech', ['copper_'], ytechNetherIds),
+      collectItemsByPrefix('ytech', ['tin_'], ['ytech:tin_ingot', 'ytech:tin_block'].concat(ytechNetherIds))
+    ))
+    var ytechBronzeItems = dedupeItems([].concat(
+      collectItemsByPrefix('ytech', ['bronze_'], ytechNetherIds),
+      collectExplicitItems(['ytech:reinforced_brick_chimney', 'ytech:iron_bloom', 'ytech:crushed_iron'])
+    ))
+    var ytechIronItems = dedupeItems(
+      collectItemsByPrefix('ytech', ['iron_'], ['ytech:iron_bloom'].concat(ytechNetherIds))
     )
-    var ytechWipItems = collectItemsByPrefix('ytech', ['iron_', 'golden_', 'lead_'], ['ytech:iron_bloom'])
-    var ytechExcluded = dedupeItems([].concat(
+    var ytechWipItems = dedupeItems([].concat(
+      collectItemsByPrefix('ytech', [
+        'golden_', 'gold_', 'crushed_gold', 'lead_', 'galena_', 'crushed_galena',
+        'raw_galena', 'deepslate_galena_ore', 'deepslate_cassiterite_ore',
+        'acacia_', 'jungle_', 'dark_oak_', 'mangrove_', 'cherry_'
+      ], []),
+      ytechNetherEnd
+    ))
+
+    var ytechExcludedFromPrimitive = dedupeItems([].concat(
       collectExplicitItems(['ytech:antler_pickaxe']),
+      ytechStoneItems,
       ytechBronzeItems,
+      ytechIronItems,
       ytechWipItems
     ))
     var primitiveYtechMod = AStages.addRestrictionForMod('stage_primitive_ytech_items', 'primitive', ['ytech'])
-    if (ytechExcluded.length > 0) primitiveYtechMod.ignoreItems(ytechExcluded)
+    if (ytechExcludedFromPrimitive.length > 0) primitiveYtechMod.ignoreItems(ytechExcludedFromPrimitive)
+
+    restrictItemList('stage_primitive_vanilla_items', 'primitive', collectVanillaItemsFromPathSet(primitiveSet))
 
     // ------------------------------------------------------------------
-    // 5. STONE AGE (early vanilla + early survival mods)
+    // 6. STONE AGE (early vanilla + YTech Copper/Tin gear + early survival mods)
     // ------------------------------------------------------------------
     restrictItemList('stage_stone_age_vanilla_items', 'stone_age', collectVanillaItemsFromPathSet(stoneSet))
-    restrictArmorList('stage_stone_age_leather_armor', 'stone_age', collectExplicitItems([
-      'minecraft:leather_helmet', 'minecraft:leather_chestplate',
-      'minecraft:leather_leggings', 'minecraft:leather_boots'
-    ]))
+    restrictItemList('stage_stone_age_ytech_items', 'stone_age', ytechStoneItems)
 
-    var spartanBronzeItems = collectItemsByPrefix('spartanweaponry', ['bronze_'], [])
-    var spartanWipItems = collectItemsByPrefix('spartanweaponry', WIP_SPARTAN_PREFIXES, [])
-    var spartanExcluded = dedupeItems([].concat(disabledSpartanItems, spartanBronzeItems, spartanWipItems))
+    var spartanNetherIds = itemIdsOf(spartanNetherEnd)
+    var spartanBronzeItems = dedupeItems(collectItemsByPrefix('spartanweaponry', ['bronze_'], spartanNetherIds))
+    var spartanIronItems = dedupeItems(collectItemsByPrefix('spartanweaponry', ['iron_'], spartanNetherIds))
+    var spartanWipItems = dedupeItems([].concat(
+      collectItemsByPrefix('spartanweaponry', WIP_SPARTAN_PREFIXES, spartanNetherIds),
+      spartanNetherEnd
+    ))
+    var spartanExcludedFromStone = dedupeItems([].concat(
+      disabledSpartanItems, spartanBronzeItems, spartanIronItems, spartanWipItems
+    ))
     var stoneSpartanMod = AStages.addRestrictionForMod('stage_stone_age_spartan', 'stone_age', ['spartanweaponry'])
-    if (spartanExcluded.length > 0) stoneSpartanMod.ignoreItems(spartanExcluded)
+    if (spartanExcludedFromStone.length > 0) stoneSpartanMod.ignoreItems(spartanExcludedFromStone)
 
-    var fdWipItems = collectExplicitItems([
-      'farmersdelight:iron_knife', 'farmersdelight:golden_knife',
-      'farmersdelight:diamond_knife', 'farmersdelight:netherite_knife'
+    var fdIronItems = collectExplicitItems([
+      'farmersdelight:iron_knife', 'farmersdelight:skillet',
+      'farmersdelight:cooking_pot', 'farmersdelight:stove'
     ])
+    var fdWipItems = dedupeItems([].concat(
+      collectExplicitItems([
+        'farmersdelight:golden_knife', 'farmersdelight:diamond_knife', 'farmersdelight:netherite_knife'
+      ]),
+      fdNetherEnd
+    ))
+    var fdExcludedFromStone = dedupeItems([].concat(fdIronItems, fdWipItems))
     var stoneFdMod = AStages.addRestrictionForMod('stage_stone_age_farmersdelight', 'stone_age', ['farmersdelight'])
-    if (fdWipItems.length > 0) stoneFdMod.ignoreItems(fdWipItems)
+    if (fdExcludedFromStone.length > 0) stoneFdMod.ignoreItems(fdExcludedFromStone)
 
-    var butcheryWipItems = [].concat(
-      collectItemsByPrefix('butchery', ['iron_', 'gold_', 'diamond_', 'netherite_'], []),
-      collectExplicitItems(['butchery:cash_register', 'butchery:cash_register_block'])
-    )
+    var butcheryNetherIds = itemIdsOf(butcheryNetherEnd)
+    var butcheryIronItems = dedupeItems(collectItemsByPrefix('butchery', ['iron_'], butcheryNetherIds))
+    var butcheryWipItems = dedupeItems([].concat(
+      collectItemsByPrefix('butchery', ['gold_', 'diamond_', 'netherite_'], butcheryNetherIds),
+      collectExplicitItems(['butchery:cash_register', 'butchery:cash_register_block']),
+      butcheryNetherEnd
+    ))
+    var butcheryExcludedFromStone = dedupeItems([].concat(butcheryIronItems, butcheryWipItems))
     var stoneButcheryMod = AStages.addRestrictionForMod('stage_stone_age_butchery', 'stone_age', ['butchery'])
-    if (butcheryWipItems.length > 0) stoneButcheryMod.ignoreItems(butcheryWipItems)
+    if (butcheryExcludedFromStone.length > 0) stoneButcheryMod.ignoreItems(butcheryExcludedFromStone)
 
-    AStages.addRestrictionForMod(
+    var stoneHtMod = AStages.addRestrictionForMod('stage_stone_age_hardcore_torches', 'stone_age', ['hardcore_torches'])
+    if (htNetherEnd.length > 0) stoneHtMod.ignoreItems(htNetherEnd)
+
+    var stoneSurvivalMod = AStages.addRestrictionForMod(
       'stage_stone_age_survival_mods',
       'stone_age',
-      ['hardcore_torches', 'copperative', 'larryscopperhopper', 'thirst']
+      ['copperative', 'larryscopperhopper', 'thirst']
     )
+    if (survivalNetherEnd.length > 0) stoneSurvivalMod.ignoreItems(survivalNetherEnd)
 
     // ------------------------------------------------------------------
-    // 6. BRONZE AGE (Bronze gear + Iron Bloom + Iron Ore reveal)
+    // 7. BRONZE AGE (ALL Bronze gear & ingot + Iron Bloom + Crushed Iron + Iron Ore reveal)
     // ------------------------------------------------------------------
-    var bronzeVanillaItems = collectVanillaItemsFromPathSet(bronzeSet)
     restrictItemList('stage_bronze_age_items', 'bronze_age', [].concat(
       ytechBronzeItems,
       spartanBronzeItems,
-      bronzeVanillaItems
+      collectVanillaItemsFromPathSet(bronzeSet)
     ))
-    restrictArmorList('stage_bronze_age_armor', 'bronze_age', collectExplicitItems([
-      'ytech:bronze_helmet', 'ytech:bronze_chestplate',
-      'ytech:bronze_leggings', 'ytech:bronze_boots'
-    ]))
 
     // ------------------------------------------------------------------
-    // 7. WIP AGE (Iron+, Nether, End, and all other mod namespaces)
+    // 8. IRON AGE (Vanilla/YTech/Spartan/FD/Butchery Iron + Gold/Lapis/Redstone ores)
     // ------------------------------------------------------------------
-    var wipArmorItems = collectExplicitItems([
-      'minecraft:iron_helmet', 'minecraft:iron_chestplate', 'minecraft:iron_leggings', 'minecraft:iron_boots',
-      'minecraft:golden_helmet', 'minecraft:golden_chestplate', 'minecraft:golden_leggings', 'minecraft:golden_boots',
-      'minecraft:diamond_helmet', 'minecraft:diamond_chestplate', 'minecraft:diamond_leggings', 'minecraft:diamond_boots',
-      'minecraft:netherite_helmet', 'minecraft:netherite_chestplate', 'minecraft:netherite_leggings', 'minecraft:netherite_boots'
-    ])
+    restrictItemList('stage_iron_age_items', 'iron_age', [].concat(
+      collectVanillaItemsFromPathSet(ironSet),
+      ytechIronItems,
+      spartanIronItems,
+      fdIronItems,
+      butcheryIronItems
+    ))
+
+    // ------------------------------------------------------------------
+    // 9. WIP AGE (Nether, End, Gold/Diamond/Netherite, Lead, and all other mods)
+    // ------------------------------------------------------------------
     restrictItemList('stage_wip_age_items', 'wip_age', [].concat(
       wipVanillaItems,
       ytechWipItems,
       spartanWipItems,
       fdWipItems,
-      butcheryWipItems
+      butcheryWipItems,
+      earlyModsNetherEndItems
     ))
-    restrictArmorList('stage_wip_age_armor', 'wip_age', wipArmorItems)
 
     var wipNamespaceSet = {}
     var nsIt = _StageRegistries.ITEMS.getKeys().iterator()
@@ -406,7 +590,7 @@ ServerEvents.loaded(() => {
     }
 
     // ------------------------------------------------------------------
-    // 8. DIMENSION RESTRICTIONS (WIP Age)
+    // 10. DIMENSION RESTRICTIONS (WIP Age)
     // ------------------------------------------------------------------
     restrictDim('stage_dim_nether', 'wip_age', 'minecraft:the_nether')
     restrictDim('stage_dim_end', 'wip_age', 'minecraft:the_end')
@@ -415,11 +599,14 @@ ServerEvents.loaded(() => {
     restrictDim('stage_dim_lostcity', 'wip_age', 'lostcities:lostcity')
 
     // ------------------------------------------------------------------
-    // 9. SERVER-SIDE RECIPE RESTRICTIONS
+    // 11. SERVER-SIDE RECIPE RESTRICTIONS
     // ------------------------------------------------------------------
     AStages.addRestrictionForModRecipe('stage_recipe_primitive_ytech', 'primitive', 'ytech')
 
     AStages.addRestrictionForModRecipe('stage_recipe_stone_minecraft', 'stone_age', 'minecraft')
+      .ignoreItems(PRIMITIVE_MC_RECIPE_IDS)
+    AStages.addRestrictionForModRecipe('stage_recipe_stone_ttech', 'stone_age', 'ttech')
+      .ignoreItems(PRIMITIVE_TTECH_RECIPE_IDS)
     AStages.addRestrictionForModRecipe('stage_recipe_stone_spartan', 'stone_age', 'spartanweaponry')
     AStages.addRestrictionForModRecipe('stage_recipe_stone_fd', 'stone_age', 'farmersdelight')
     AStages.addRestrictionForModRecipe('stage_recipe_stone_butchery', 'stone_age', 'butchery')
@@ -427,8 +614,6 @@ ServerEvents.loaded(() => {
     AStages.addRestrictionForModRecipe('stage_recipe_stone_copperative', 'stone_age', 'copperative')
     AStages.addRestrictionForModRecipe('stage_recipe_stone_hopper', 'stone_age', 'larryscopperhopper')
     AStages.addRestrictionForModRecipe('stage_recipe_stone_thirst', 'stone_age', 'thirst')
-    AStages.addRestrictionForModRecipe('stage_recipe_stone_ttech', 'stone_age', 'ttech')
-      .ignoreItems(['ttech:wooden_plate_from_chopping'])
 
     for (var w = 0; w < wipNamespaces.length; w++) {
       var wipNs = wipNamespaces[w]
@@ -436,8 +621,9 @@ ServerEvents.loaded(() => {
     }
 
     console.info(
-      '[stages] Registered 4-stage progression (primitive -> stone_age -> bronze_age -> wip_age) | ' +
+      '[stages] Registered 5-stage progression (primitive -> stone_age -> bronze_age -> iron_age -> wip_age) | ' +
       wipVanillaItems.length + ' WIP vanilla items | ' +
+      earlyModsNetherEndItems.length + ' early-mod Nether/End/spawn-egg items forced to WIP | ' +
       wipNamespaces.length + ' WIP mod namespaces'
     )
   } catch (err) {
@@ -446,7 +632,7 @@ ServerEvents.loaded(() => {
 })
 
 // ----------------------------------------------------------------------
-// 10. RECIPE CLEANUP & ITEM UNIFICATION
+// 12. RECIPE CLEANUP & ITEM UNIFICATION
 // ----------------------------------------------------------------------
 ServerEvents.recipes(event => {
   // Vanilla wooden & stone tool recipes are managed by:

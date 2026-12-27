@@ -46,7 +46,7 @@ Registered for pickaxes only (preserving all original pickaxe stats) in [pickaxe
 | Iron | `minecraft:iron_pickaxe` | `#minecraft:needs_iron_tool` | Gold (`minecraft:gold_ore`, `minecraft:deepslate_gold_ore`, `minecraft:nether_gold_ore`) |
 | Gold | `minecraft:golden_pickaxe` | `#ttech:needs_gold_tool` | *(Reserved for future Gold-tier ores)* |
 
-- **Recursive Bronze Pickaxe Base Tag:** `ytech:bronze_pickaxe` requires `#ttech:bronze_pickaxe_bases` (`ytech:copper_pickaxe` or `ytech:tin_pickaxe`), accepting damaged inputs and preserving enchantments/coatings/name. `ytech:tin_pickaxe` is gated to `primitive` (with all YTech items except Bronze gear & WIP metals) and upgrades from `minecraft:stone_pickaxe`.
+- **Recursive Bronze Pickaxe Base Tag:** `ytech:bronze_pickaxe` requires `#ttech:bronze_pickaxe_bases` (`ytech:copper_pickaxe` or `ytech:tin_pickaxe`), accepting damaged inputs and preserving enchantments/coatings/name. `ytech:tin_pickaxe` is gated to `stone_age` (alongside Copper tools/armor and Stone tools) and upgrades from `minecraft:stone_pickaxe`.
 
 ## Upgrade Recipe Invariants
 - **Standard 2-Stick Tools (Pickaxe, Axe, Hoe, Shovel):** Full vanilla material counts with the middle stick replaced by the previous tier's tool (1 stick remaining).

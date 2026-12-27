@@ -1,9 +1,11 @@
 // Dynamic client-side JEI recipe & category visibility filter tied to the
-// 4-stage progression system: primitive -> stone_age -> bronze_age -> wip_age.
+// 5-stage progression system: primitive -> stone_age -> bronze_age -> iron_age -> wip_age.
 //
 // - No age: ALL JEI recipe categories are hidden.
-// - Primitive only: ONLY YTech categories and ytech:* recipes (+ ttech:wooden_plate_from_chopping).
-// - Stone Age / Bronze Age: Early vanilla + survival mod recipes (excluding WIP/Nether/End/tech/magic).
+// - Primitive only: YTech categories + ytech:* recipes + core primitive Minecraft/TTech recipes
+//   (all restricted outputs like Bronze, Copper/Tin gear, Iron, Gold, Lead, Nether stay hidden).
+// - Stone Age / Bronze Age: Early vanilla + survival mod recipes (anvil/blasting/brewing/smithing/info hidden).
+// - Iron Age: Same as Stone/Bronze, PLUS minecraft:anvil (except disabled recipes) and minecraft:blasting.
 // - WIP Age: All categories and recipes visible except permanently disabled items/anvil recipes.
 
 const _JeiAClientRestrictionManager = Java.loadClass('com.alessandro.astages.engine.AClientRestrictionManager')
@@ -16,10 +18,44 @@ const SHARED_VANILLA_RECIPE_CATEGORIES = {
   'minecraft:furnace': true,
   'minecraft:smelting': true,
   'minecraft:campfire': true,
-  'minecraft:blasting': true,
   'minecraft:smoking': true,
-  'minecraft:stonecutting': true,
-  'minecraft:smithing': true
+  'minecraft:stonecutting': true
+}
+
+const PRIMITIVE_ALLOWED_EXTRA_RECIPES = {
+  'ttech:wooden_plate_from_chopping': true,
+  'ttech:wooden_pickaxe': true,
+  'ttech:wooden_axe': true,
+  'ttech:wooden_shovel': true,
+  'ttech:wooden_hoe': true,
+  'minecraft:oak_planks': true, 'minecraft:birch_planks': true, 'minecraft:spruce_planks': true,
+  'minecraft:oak_slab': true, 'minecraft:birch_slab': true, 'minecraft:spruce_slab': true,
+  'minecraft:crafting_table': true, 'minecraft:chest': true, 'minecraft:barrel': true,
+  'minecraft:furnace': true, 'minecraft:campfire': true, 'minecraft:torch': true, 'minecraft:charcoal': true,
+  'minecraft:composter': true, 'minecraft:loom': true, 'minecraft:smoker': true,
+  'minecraft:grindstone': true, 'minecraft:stonecutter': true,
+  'minecraft:cartography_table': true, 'minecraft:fletching_table': true,
+  'minecraft:brick': true, 'minecraft:bricks': true, 'minecraft:terracotta': true,
+  'minecraft:mud': true, 'minecraft:packed_mud': true, 'minecraft:mud_bricks': true,
+  'minecraft:stone_bricks': true, 'minecraft:smooth_stone': true, 'minecraft:smooth_stone_slab': true,
+  'minecraft:stone_slab': true, 'minecraft:cobblestone_slab': true,
+  'minecraft:glass': true, 'minecraft:flower_pot': true, 'minecraft:decorated_pot': true,
+  'minecraft:bone_meal': true, 'minecraft:bone_meal_from_bone_block': true,
+  'minecraft:leather_helmet': true, 'minecraft:leather_chestplate': true,
+  'minecraft:leather_leggings': true, 'minecraft:leather_boots': true,
+  'minecraft:bowl': true, 'minecraft:bread': true,
+  'minecraft:cooked_beef': true, 'minecraft:cooked_beef_from_smoking': true, 'minecraft:cooked_beef_from_campfire_cooking': true,
+  'minecraft:cooked_porkchop': true, 'minecraft:cooked_porkchop_from_smoking': true, 'minecraft:cooked_porkchop_from_campfire_cooking': true,
+  'minecraft:cooked_mutton': true, 'minecraft:cooked_mutton_from_smoking': true, 'minecraft:cooked_mutton_from_campfire_cooking': true,
+  'minecraft:cooked_chicken': true, 'minecraft:cooked_chicken_from_smoking': true, 'minecraft:cooked_chicken_from_campfire_cooking': true,
+  'minecraft:cooked_rabbit': true, 'minecraft:cooked_rabbit_from_smoking': true, 'minecraft:cooked_rabbit_from_campfire_cooking': true,
+  'minecraft:cooked_cod': true, 'minecraft:cooked_cod_from_smoking': true, 'minecraft:cooked_cod_from_campfire_cooking': true,
+  'minecraft:cooked_salmon': true, 'minecraft:cooked_salmon_from_smoking': true, 'minecraft:cooked_salmon_from_campfire_cooking': true,
+  'minecraft:white_bed': true, 'minecraft:light_gray_bed': true, 'minecraft:gray_bed': true,
+  'minecraft:black_bed': true, 'minecraft:brown_bed': true, 'minecraft:pink_bed': true,
+  'minecraft:copper_ingot': true, 'minecraft:copper_ingot_from_smelting_raw_copper': true,
+  'minecraft:copper_ingot_from_smelting_copper_ore': true, 'minecraft:copper_ingot_from_waxed_copper_block': true,
+  'minecraft:raw_copper_block': true, 'minecraft:map': true, 'minecraft:target': true
 }
 
 const STONE_HIDDEN_CATEGORIES = {
@@ -27,6 +63,13 @@ const STONE_HIDDEN_CATEGORIES = {
   'minecraft:brewing': true,
   'minecraft:smithing': true,
   'minecraft:blasting': true,
+  'minecraft:information': true,
+  'jei:information': true
+}
+
+const IRON_HIDDEN_CATEGORIES = {
+  'minecraft:brewing': true,
+  'minecraft:smithing': true,
   'minecraft:information': true,
   'jei:information': true
 }
@@ -117,11 +160,14 @@ function _applyJeiStageFilter() {
   var hasPrimitive = _jeiHasStage('primitive')
   var hasStone = _jeiHasStage('stone_age')
   var hasBronze = _jeiHasStage('bronze_age')
+  var hasIron = _jeiHasStage('iron_age')
   var hasWip = _jeiHasStage('wip_age')
 
   var mode = 'none'
   if (hasWip) {
     mode = 'wip'
+  } else if (hasIron) {
+    mode = 'iron'
   } else if (hasStone || hasBronze) {
     mode = 'stone'
   } else if (hasPrimitive) {
@@ -149,7 +195,7 @@ function _applyJeiStageFilter() {
         continue
       }
 
-      // Case 1: Primitive only -> ONLY YTech categories and ytech:* recipes (+ wooden_plate_from_chopping).
+      // Case 1: Primitive only -> YTech categories + ytech:* recipes + core primitive MC/TTech recipes.
       if (mode === 'primitive') {
         if (catNs === 'ytech') {
           var primYtechIt = manager.createRecipeLookup(recipeType).includeHidden().get().iterator()
@@ -178,7 +224,7 @@ function _applyJeiStageFilter() {
           while (primShIt.hasNext()) {
             var psRec = primShIt.next()
             var psId = _jeiGetRecipeId(category, psRec)
-            var isPrimAllowed = (psId != null && (psId.indexOf('ytech:') === 0 || psId === 'ttech:wooden_plate_from_chopping'))
+            var isPrimAllowed = (psId != null && (psId.indexOf('ytech:') === 0 || !!PRIMITIVE_ALLOWED_EXTRA_RECIPES[psId]))
             if (isPrimAllowed && !_jeiIsOutputRestricted(psRec, regAccess, holder)) {
               primShVisible.add(psRec)
             } else {
@@ -200,9 +246,10 @@ function _applyJeiStageFilter() {
         continue
       }
 
-      // Case 2: Stone Age / Bronze Age -> early survival namespaces & unlocked outputs only.
-      if (mode === 'stone') {
-        if (STONE_HIDDEN_CATEGORIES[catUid] || !allowedNs[catNs]) {
+      // Case 2: Stone / Bronze / Iron -> early survival namespaces & unlocked outputs only.
+      if (mode === 'stone' || mode === 'iron') {
+        var hiddenCatSet = (mode === 'iron') ? IRON_HIDDEN_CATEGORIES : STONE_HIDDEN_CATEGORIES
+        if (hiddenCatSet[catUid] || !allowedNs[catNs]) {
           manager.hideRecipeCategory(recipeType)
           hiddenCatCount++
           continue
@@ -212,9 +259,10 @@ function _applyJeiStageFilter() {
         var stVisible = new _JeiFilterArrayList()
         while (stIt.hasNext()) {
           var stRec = stIt.next()
+          var stAnvilBlocked = (catUid === 'minecraft:anvil' && global.isPermanentlyHiddenAnvilRecipe && global.isPermanentlyHiddenAnvilRecipe(stRec))
           var stId = _jeiGetRecipeId(category, stRec)
           var stNsOk = (stId == null) || !!allowedNs[_jeiNamespaceOf(stId)]
-          if (stNsOk && !_jeiIsOutputRestricted(stRec, regAccess, holder)) {
+          if (!stAnvilBlocked && stNsOk && !_jeiIsOutputRestricted(stRec, regAccess, holder)) {
             stVisible.add(stRec)
           } else {
             stHidden.add(stRec)
