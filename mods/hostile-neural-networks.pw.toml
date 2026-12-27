@@ -1,0 +1,13 @@
+name = "Hostile Neural Networks"
+filename = "HostileNeuralNetworks-1.20.1-5.3.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6bLUlbZn/versions/6ByGTKSc/HostileNeuralNetworks-1.20.1-5.3.3.jar"
+hash-format = "sha512"
+hash = "b9d2ae44efd361eb91822f51f50644820f908425953e5b4d4f2a9c3c55e7f43275e1e3dbc8d8f40ca2d3b6a078ff6aa45127372874aaef4bd3d91c5cc25e285a"
+
+[update]
+[update.modrinth]
+mod-id = "6bLUlbZn"
+version = "6ByGTKSc"

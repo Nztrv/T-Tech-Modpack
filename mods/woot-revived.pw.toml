@@ -1,0 +1,13 @@
+name = "Woot Revived"
+filename = "woot-revived-20.1.1.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yfsFNaza/versions/lnItIxze/woot-revived-20.1.1.11.jar"
+hash-format = "sha512"
+hash = "90407686567281fd4ee889633c185e12f8779031748f260662b8d6e3d0eaa3fdf90a7a78e62bb98d327b3193083c4d1e00a571e257a06e78a1c4184ef65d423c"
+
+[update]
+[update.modrinth]
+mod-id = "yfsFNaza"
+version = "lnItIxze"

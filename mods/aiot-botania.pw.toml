@@ -1,0 +1,13 @@
+name = "AIOT Botania"
+filename = "aiotbotania-1.20.1-4.0.8.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TFFWPTSD/versions/NIprzMla/aiotbotania-1.20.1-4.0.8.jar"
+hash-format = "sha512"
+hash = "1cb9b1fd99c498b2fe136e5b0c526913cfa53add9e43965f01d7f870d60300cb9259f8ff62d027f58492d323ac8dad8dea7dd2a4ff106302ba63491a865fb918"
+
+[update]
+[update.modrinth]
+mod-id = "TFFWPTSD"
+version = "NIprzMla"

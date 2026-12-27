@@ -1,0 +1,13 @@
+name = "Botania"
+filename = "Botania-1.20.1-457-FORGE.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pfjLUfGv/versions/LzFW92ei/Botania-1.20.1-457-FORGE.jar"
+hash-format = "sha512"
+hash = "cf65c550bde01a73291b5b532e7436b77fb30a68c1b726c59418851c221592d0966f612c781d84c034c407678b31be9d77e309adb233b8fb99ddaf3d15de4b06"
+
+[update]
+[update.modrinth]
+mod-id = "pfjLUfGv"
+version = "LzFW92ei"

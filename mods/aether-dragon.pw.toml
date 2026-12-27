@@ -1,0 +1,13 @@
+name = "Aether Dragon"
+filename = "aether_dragon-1.4.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3fdaaa552602413571667133a0b94a7d8507e8ee"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9750017
+project-id = 1740349

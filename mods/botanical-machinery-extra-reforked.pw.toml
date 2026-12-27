@@ -1,0 +1,13 @@
+name = "Botanical Machinery Extra Reforked"
+filename = "botanicalextramachinery-1.3.0.7.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5c54a2c9f21935806e2c5432cf9a2c159cd3f9be"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10086839
+project-id = 1415795

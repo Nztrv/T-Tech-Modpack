@@ -253,8 +253,33 @@ file = "kubejs/startup_scripts/progression_anvil_block.js"
 hash = "e83b532e087802d01b8db9320ca5c924e094a05e9a257bacc4a41b78c75436c5"
 
 [[files]]
+file = "mods/ae2.pw.toml"
+hash = "327ae6465d0d39a9286dbc4cd267ccdf9c761290dca4f19d16b1e48b32dfa175"
+metafile = true
+
+[[files]]
+file = "mods/aether-dragon.pw.toml"
+hash = "03a371cd92e5ed559b7e937f009d47ba1837ee2f3b2353717ed732f2ce27c221"
+metafile = true
+
+[[files]]
+file = "mods/aether-lost-content.pw.toml"
+hash = "93dbcd5448e94be7bf618788f380773a1dd95fff06c802b52d7bf85163a66e44"
+metafile = true
+
+[[files]]
+file = "mods/aether.pw.toml"
+hash = "1aaba088a650cc1499e1871cfa92f97e3d10a9d8c612fbd784b36c12382196de"
+metafile = true
+
+[[files]]
 file = "mods/ai-improvements.pw.toml"
 hash = "a624c17be58a19cca8a8e3e61b8060e43a3c77b44efdaafd3a1826642aafa3da"
+metafile = true
+
+[[files]]
+file = "mods/aiot-botania.pw.toml"
+hash = "9f0a330785c4babd57729e1deb727f8e9a6b245c88a798e39a7869e767256837"
 metafile = true
 
 [[files]]
@@ -268,8 +293,18 @@ hash = "bc9bc4dc5e09b5213fb158a83d63d5def7bb016c3cef65405f8f2f6c0c62b158"
 metafile = true
 
 [[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "1dc9e1a184ade4918dad17ef20de026053c841bd5a50f122fb783bb3f9185b89"
+metafile = true
+
+[[files]]
 file = "mods/appleskin.pw.toml"
 hash = "793693a85f3c87d4e899ee0c58deabc53690bf5a70f17343f28fd5063ce8a1e1"
+metafile = true
+
+[[files]]
+file = "mods/applied-botanics-fork.pw.toml"
+hash = "c1cbf412d6a8446c3516e10207a527c8139a42db15b57f0379539605c193e0e3"
 metafile = true
 
 [[files]]
@@ -315,6 +350,61 @@ metafile = true
 [[files]]
 file = "mods/betterf3.pw.toml"
 hash = "28358fe53c22695b3bf1f93ac2225c46fe3525918b7b993ac36e68a7f0a16fe8"
+metafile = true
+
+[[files]]
+file = "mods/blood-magic.pw.toml"
+hash = "63aab7e879e8608e55706524f0928fe9c65b431d78ce513e6077405af2c3c8b7"
+metafile = true
+
+[[files]]
+file = "mods/bloodmagicwootaddon.pw.toml"
+hash = "e4a146413356730594f80f0125380eec65c59101482e7ade7e3bc84c490b8db1"
+metafile = true
+
+[[files]]
+file = "mods/bmaddon.pw.toml"
+hash = "33187b218e989d0e99238d4030916c20669622cf8358625132d05235d76a420a"
+metafile = true
+
+[[files]]
+file = "mods/bookshelf-lib.pw.toml"
+hash = "ba71bdea2bb0e65eb53646a70e710a23bd711743aba3bc8ba1f2e1034f1cbc50"
+metafile = true
+
+[[files]]
+file = "mods/botania.pw.toml"
+hash = "dc441d91e6e538313d4aed2f46f2b2cde4324ff8ebda989358cd0afd8ccf4d23"
+metafile = true
+
+[[files]]
+file = "mods/botaniawootaddon.pw.toml"
+hash = "2ff1adea8ecdef9e6f2e4f8c82fad985c764d1ce727007758f5544e5fa866202"
+metafile = true
+
+[[files]]
+file = "mods/botanical-machinery-extra-reforked.pw.toml"
+hash = "d444a399073ed78c579a27eb7d0b18725f0e28c146abd4740b0191e6a8fc2c19"
+metafile = true
+
+[[files]]
+file = "mods/botanical-machinery.pw.toml"
+hash = "91b5d4c4cd34cb30aed655eb88b23623ce40fb9609b0ff1338c1dc6b03b908d6"
+metafile = true
+
+[[files]]
+file = "mods/botany-pots-fps-fix.pw.toml"
+hash = "6ba5d268aebde6f30ba38e5e9ded9af9feedd4458a2a45300bb337eaab8f5293"
+metafile = true
+
+[[files]]
+file = "mods/botany-pots-tiers.pw.toml"
+hash = "d79c8dd776a0e316c6508b619a5b2a241d6efe191b24255fa205d7b054575759"
+metafile = true
+
+[[files]]
+file = "mods/botany-trees.pw.toml"
+hash = "990031344dcb54b2ba187b26adc12f9988e8fb8c9fe0d6f9a6285ebb07c0d61d"
 metafile = true
 
 [[files]]
@@ -398,6 +488,11 @@ hash = "768aa833acade5229fe4efbf1fbfd4d691c9f17e1eb59271e8cb10b53c479521"
 metafile = true
 
 [[files]]
+file = "mods/cyclops-core.pw.toml"
+hash = "8460f4054fcef61c761527ce7ec1986f1a8fba9a0a96723e565912c8e99adead"
+metafile = true
+
+[[files]]
 file = "mods/dark-mode-everywhere.pw.toml"
 hash = "6ce209c1fb04329eb79b5782b6655f5ae6800b4d0be3d412fff5cd75ae973166"
 metafile = true
@@ -425,6 +520,11 @@ metafile = true
 [[files]]
 file = "mods/entityculling.pw.toml"
 hash = "0b1fe390c21461432aa4fbd4a7f861b6d7c9c53d5f1797aec3b6ed31c9c58472"
+metafile = true
+
+[[files]]
+file = "mods/evilcraft.pw.toml"
+hash = "527c21e196c5f50c008ec096b256790c9ed737ee9daaf87ad9ac5ea4940d10fc"
 metafile = true
 
 [[files]]
@@ -533,8 +633,33 @@ hash = "cd76307917fa6de9c42dfb7a4991988bd0e3dd44ce59f47af6f6974afc0db345"
 metafile = true
 
 [[files]]
+file = "mods/gateways-to-eternity-more-gateways.pw.toml"
+hash = "96b55f1f43962f5146e651045643110467da0e978456c399315686082822a29d"
+metafile = true
+
+[[files]]
+file = "mods/gateways-to-eternity.pw.toml"
+hash = "7080af459bc242400750fbd611f29b0a644cba59ca81fb57976e042491ff3ac0"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
+metafile = true
+
+[[files]]
 file = "mods/get-it-together-drops.pw.toml"
 hash = "1f72f53e155c1b3b927ed3ed5c5747447e7713202a96c0d8255f98fe1d0ec94d"
+metafile = true
+
+[[files]]
+file = "mods/gregtechceu-modern.pw.toml"
+hash = "ff1c3dcdb25810de419ea4f9f78ee9e142820a05b7ad1efe9a27745dfe9e0af9"
+metafile = true
+
+[[files]]
+file = "mods/guideme.pw.toml"
+hash = "7cbc557e23729a2ab1a0dfa8832359edb640a9c4b2f1919e7c43cd5c7ccfdf3c"
 metafile = true
 
 [[files]]
@@ -545,6 +670,11 @@ metafile = true
 [[files]]
 file = "mods/harvest-with-ease.pw.toml"
 hash = "3d5d71177f4b6fe0615e638dbbbbfae2b41cd44c128c65e0a2139eb5e9236165"
+metafile = true
+
+[[files]]
+file = "mods/hostile-neural-networks.pw.toml"
+hash = "409b8f0923e700f4903a768f6691fed0984ae1beeb2a4f255b8dce357261aeb6"
 metafile = true
 
 [[files]]
@@ -608,6 +738,11 @@ hash = "d0db57e820d627b70ae28acb1508eecfa74c216d40ae5687c8634fd91e20b1c6"
 metafile = true
 
 [[files]]
+file = "mods/ldlib.pw.toml"
+hash = "b0f99bc4ca4ce2ac576686733d6b0cce013c184ece6d932284a749b6762977a8"
+metafile = true
+
+[[files]]
 file = "mods/libx.pw.toml"
 hash = "5f92ea3a89a013d4a004e1a391ee00dad45715d46e002210a5692b87ef324815"
 metafile = true
@@ -625,6 +760,11 @@ metafile = true
 [[files]]
 file = "mods/lootjs.pw.toml"
 hash = "3e33e0b6b8e3344678161758972264b069d8dbed72ae2ac3791843aa661bde5b"
+metafile = true
+
+[[files]]
+file = "mods/mahou-tsukai.pw.toml"
+hash = "c01e4f873d0c5deb69686ad4583b8c052408256f3641a4d6c277b865fc341634"
 metafile = true
 
 [[files]]
@@ -688,6 +828,11 @@ hash = "679fa8f3b49b9ed3fbcb29d6ccdb99bce465faa01f9cec000464ac8d4fbe134f"
 metafile = true
 
 [[files]]
+file = "mods/mythicbotany.pw.toml"
+hash = "5a73062be3919a4efa0f8386c8b9f08f0fbcccc035070a01949007beb5bdc83b"
+metafile = true
+
+[[files]]
 file = "mods/netherportalfix.pw.toml"
 hash = "311e6ff7804f35deac9b3bd48bba8708590f1d8b6648048e7a021b4c5583d3fc"
 metafile = true
@@ -713,8 +858,18 @@ hash = "6a94342cf499f76ae6d809e718ba533376055adfafaf45d0eaccb25ea18e2a9d"
 metafile = true
 
 [[files]]
+file = "mods/occultism.pw.toml"
+hash = "2b4193156e0322eb82ce6dd168530cdcc77c64c186e277eec788f5bb30a22271"
+metafile = true
+
+[[files]]
 file = "mods/packet-fixer.pw.toml"
 hash = "ef0c8813eef47e8ffdce023dfee08152a5099817960dce86623b9a21e8b14be2"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "2242b76f7c4ee6d7f396a2d1380bee615d78408d00bff5cca38e4df777b18dc5"
 metafile = true
 
 [[files]]
@@ -768,6 +923,11 @@ hash = "5b92406160d9ea8a61ddf111caaecb7f6283678e2c40b08b72dce3eeaf20dc96"
 metafile = true
 
 [[files]]
+file = "mods/sanguine-neural-networks.pw.toml"
+hash = "9ea623cb4605525605e6b5324be88662fc550db3d074d07220a8cafdb3cd4514"
+metafile = true
+
+[[files]]
 file = "mods/searchables.pw.toml"
 hash = "b8c7497acbf4890b4609b6b20de7affdd3482fc99af975d9ff6b29c075e1d8a7"
 metafile = true
@@ -778,8 +938,18 @@ hash = "a7274f8f942cbebe4d145bb63d417b89f2c4905f2b2ca6611586a059976e2e71"
 metafile = true
 
 [[files]]
+file = "mods/sgjourney.pw.toml"
+hash = "ab8854515e7283affb4efae4a81c55262efc76469231f4787213606f679c0fb6"
+metafile = true
+
+[[files]]
 file = "mods/shatterbyte-lib.pw.toml"
 hash = "cf7a74f1dc2b92c23430582584f52ed813e989ca924df89b7c80e47abed59fbc"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "b592adf84840a655afc338c00be282ebe451a295a3ef73ec9d6c54e84a7803c2"
 metafile = true
 
 [[files]]
@@ -798,8 +968,18 @@ hash = "f70e922fa4005a3f843ede114486acf3c735617c803e8efd6373cfbc9b0ed563"
 metafile = true
 
 [[files]]
+file = "mods/structure-gel-api.pw.toml"
+hash = "0a1893b4abfd0e7243095240b329552c082dd3fa7874b43e9b43c94812875472"
+metafile = true
+
+[[files]]
 file = "mods/supermartijn642s-config-lib.pw.toml"
 hash = "f898da9960ec845c7bfe54420254e77d85f9c05bf39402e97978583c83c8b6b1"
+metafile = true
+
+[[files]]
+file = "mods/the-lost-cities.pw.toml"
+hash = "3850af5f5921bf9fa1d657ea672bb848aa55c06dc3eaf8a9a3bf1050893e1cd0"
 metafile = true
 
 [[files]]
@@ -825,6 +1005,11 @@ metafile = true
 [[files]]
 file = "mods/utilitix.pw.toml"
 hash = "0f95075464c8d55dc8c1b6c4d2caf919d3e3b5d7b81eb4567852c8f863981947"
+metafile = true
+
+[[files]]
+file = "mods/woot-revived.pw.toml"
+hash = "2eb7e1d6a59a05c93d414360fd69b6ef7890d539b78f6e2976d9c9c483dad863"
 metafile = true
 
 [[files]]

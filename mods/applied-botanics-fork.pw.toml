@@ -1,0 +1,13 @@
+name = "Applied Botanics (Fork)"
+filename = "applied-botanics-forge-1.5.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cf8882da1f4d8f6af0b201245d1a6d609b2f2881"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8408688
+project-id = 1605404

@@ -1,0 +1,13 @@
+name = "Blood Magic: Woot Addon"
+filename = "bloodmagicwootaddon-20.1.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/SvUZJ1PR/versions/q1Ry8FyA/bloodmagicwootaddon-20.1.1.1.jar"
+hash-format = "sha512"
+hash = "28edac26d73522bb1a9b61c03eed3a9a3507473b2d6d81d4e1b02087d23bd8f337019ef8cd1e8f878cd819718dc427cd1620c14609504429981a650e8b7f6938"
+
+[update]
+[update.modrinth]
+mod-id = "SvUZJ1PR"
+version = "q1Ry8FyA"

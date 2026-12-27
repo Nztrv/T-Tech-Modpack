@@ -1,0 +1,13 @@
+name = "Botany Pots + FPS FIX"
+filename = "BotanyPots-Forge-1.20.1-13.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7a97f348c041cdf5fb63efd68252e2398dbe33d7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7719961
+project-id = 1479180

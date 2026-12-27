@@ -1,0 +1,13 @@
+name = "BloodMagic AE2 Addition"
+filename = "bmaddon-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qPydPwtX/versions/oTrjvD49/bmaddon-1.0.4.jar"
+hash-format = "sha512"
+hash = "86e1185c299b44b2da508ebb5fd25e9942e5d56280f8449314b9bc46dc3f43cf447af07b42adb695a79414c1830cf424b58310d8e35efe9b92bdbcd1b67ca049"
+
+[update]
+[update.modrinth]
+mod-id = "qPydPwtX"
+version = "oTrjvD49"

@@ -1,0 +1,13 @@
+name = "Botania: Woot Addon"
+filename = "botaniawootaddon-20.1.1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/M2ya0A9E/versions/gPhF9hcI/botaniawootaddon-20.1.1.2.jar"
+hash-format = "sha512"
+hash = "c2a275bbfe438bf91635c1a03f6f5703a789ce0686d4a7b50f8d45bd35e9f8f5caddbc79385712cd453fe69132ec99922a2bf4e49964c756d469acccde6f4e37"
+
+[update]
+[update.modrinth]
+mod-id = "M2ya0A9E"
+version = "gPhF9hcI"
