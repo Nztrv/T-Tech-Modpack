@@ -218,7 +218,7 @@ hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
 
 [[files]]
 file = "kubejs/server_scripts/progression/armor_tier_progression.js"
-hash = "01496583117386cc2879aa714ac70d26aa23c9282597c2bbdbf2469b50ef13fa"
+hash = "904113c97034cd73f4fa8845e65bda1afa9626071cb8db93c671a83ead43cdf3"
 
 [[files]]
 file = "kubejs/server_scripts/progression/ore_harvest_tags.js"

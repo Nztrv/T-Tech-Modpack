@@ -46,14 +46,11 @@ const ARMOR_UPGRADE_PATTERNS = {
 function attachArmorUpgradeDataCarryover(recipe, prevItemId) {
   return recipe.modifyResult(function (grid, result) {
     var prevStack = grid.find(prevItemId)
-    if (prevStack && !prevStack.isEmpty() && prevStack.hasNBT()) {
-      var nbt = prevStack.nbt.copy()
-      nbt.remove('Damage')
-      if (!nbt.isEmpty()) {
-        return result.withNBT(nbt)
-      }
-    }
-    return result
+    if (!prevStack || !prevStack.hasTag()) return result
+
+    var nbt = prevStack.getTag().copy()
+    nbt.remove('Damage')
+    return nbt.isEmpty() ? result : result.withNBT(nbt)
   })
 }
 
