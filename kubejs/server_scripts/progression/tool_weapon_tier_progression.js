@@ -59,34 +59,35 @@ const PLANNED_UNIMPLEMENTED_TIERS = [
 
 // Upgrade patterns for standard tools (M = curr material, P = prev tool, S = stick)
 const TOOL_UPGRADE_PATTERNS = {
-  pickaxe: ['MPM', ' S ', ' S '], // Rule A: top-center replaced
-  axe:     ['PM ', 'MS ', ' S '], // Rule A: top-left replaced
-  hoe:     ['PM ', ' S ', ' S '], // Rule A: top-left replaced
-  sword:   [' M ', ' P ', ' S '], // Rule A: middle material replaced (keeps top M)
-  shovel:  [' M ', ' P ', ' S ']  // Rule B: 1-material keeps M, puts P in middle
+  pickaxe: ['MMM', ' P ', ' S '], // Full vanilla materials, middle stick replaced by P
+  axe:     ['MM ', 'MP ', ' S '], // Full vanilla materials, middle stick replaced by P
+  hoe:     ['MM ', ' P ', ' S '], // Full vanilla materials, middle stick replaced by P
+  sword:   [' M ', ' P ', ' S '], // Kept as-is (1 material + P + 1 stick)
+  shovel:  [' M ', ' P ', ' S ']  // Full vanilla materials, middle stick replaced by P
 }
 
 // Upgrade patterns for Spartan Weaponry (verified from SpartanWeaponry 3.2.1 JAR).
-// Every pattern preserves >= 1 curr material (#) AND 1 prev weapon (U).
+// Standard native recipe + prev weapon (U) in an empty slot, except stick/multi-pole
+// weapons (battleaxe, flanged_mace, longbow, pike) which replace 1 stick/pole with U.
 const SPARTAN_MELEE_PATTERNS = {
-  // Multi-material (Rule A)
-  battle_hammer:   { pattern: ['#U#', '###', ' | '], keys: { '|': 'spartanweaponry:handle' } },
-  battleaxe:       { pattern: ['#U#', '#/#', ' | '], keys: { '/': '#forge:rods/wooden', '|': 'spartanweaponry:handle' } },
-  flanged_mace:    { pattern: [' U#', ' /#', '|  '], keys: { '/': '#forge:rods/wooden', '|': 'spartanweaponry:handle' } },
-  glaive:          { pattern: [' U', ' #', ' /'],    keys: { '/': 'spartanweaponry:pole' } },
-  greatsword:      { pattern: [' U ', '###', '#|#'], keys: { '|': 'spartanweaponry:handle' } },
-  halberd:         { pattern: [' U', '##', '#/'],    keys: { '/': 'spartanweaponry:pole' } },
-  katana:          { pattern: ['  U', ' # ', '|  '], keys: { '|': 'spartanweaponry:handle' } },
-  lance:           { pattern: ['  U', '#/ ', '|# '], keys: { '/': 'spartanweaponry:pole', '|': 'spartanweaponry:handle' } },
-  longsword:       { pattern: [' U ', ' # ', '#|#'], keys: { '|': 'spartanweaponry:handle' } },
-  parrying_dagger: { pattern: [' U', '#|'],          keys: { '|': 'spartanweaponry:handle' } },
-  quarterstaff:    { pattern: ['  U', ' / ', '#  '], keys: { '/': 'spartanweaponry:pole' } },
-  rapier:          { pattern: ['  U', '## ', '|# '], keys: { '|': 'spartanweaponry:handle' } },
-  saber:           { pattern: [' U', ' #', '#|'],    keys: { '|': 'spartanweaponry:handle' } },
-  scythe:          { pattern: ['U# ', '  #', ' / '], keys: { '/': 'spartanweaponry:pole' } },
-  tomahawk:        { pattern: ['|U', ' #'],          keys: { '|': 'spartanweaponry:handle' } },
-  warhammer:       { pattern: [' U', '##', ' |'],    keys: { '|': 'spartanweaponry:handle' } },
-  // Single-material (Rule B: never drop sole material slot)
+  // Multi-material (standard native recipe + U in empty slot, or stick replaced by U)
+  battle_hammer:   { pattern: ['###', '###', 'U| '], keys: { '|': 'spartanweaponry:handle' } },
+  battleaxe:       { pattern: ['###', '#U#', ' | '], keys: { '|': 'spartanweaponry:handle' } },
+  flanged_mace:    { pattern: [' ##', ' U#', '|  '], keys: { '|': 'spartanweaponry:handle' } },
+  glaive:          { pattern: ['U#', ' #', ' /'],    keys: { '/': 'spartanweaponry:pole' } },
+  greatsword:      { pattern: ['U# ', '###', '#|#'], keys: { '|': 'spartanweaponry:handle' } },
+  halberd:         { pattern: ['U#', '##', '#/'],    keys: { '/': 'spartanweaponry:pole' } },
+  katana:          { pattern: ['  #', ' # ', '|U '], keys: { '|': 'spartanweaponry:handle' } },
+  lance:           { pattern: ['  #', '#/U', '|# '], keys: { '/': 'spartanweaponry:pole', '|': 'spartanweaponry:handle' } },
+  longsword:       { pattern: [' # ', 'U# ', '#|#'], keys: { '|': 'spartanweaponry:handle' } },
+  parrying_dagger: { pattern: ['U#', '#|'],          keys: { '|': 'spartanweaponry:handle' } },
+  quarterstaff:    { pattern: ['  #', 'U/ ', '#  '], keys: { '/': 'spartanweaponry:pole' } },
+  rapier:          { pattern: ['  #', '##U', '|# '], keys: { '|': 'spartanweaponry:handle' } },
+  saber:           { pattern: ['U#', ' #', '#|'],    keys: { '|': 'spartanweaponry:handle' } },
+  scythe:          { pattern: ['## ', ' U#', ' / '], keys: { '/': 'spartanweaponry:pole' } },
+  tomahawk:        { pattern: ['|#', 'U#'],          keys: { '|': 'spartanweaponry:handle' } },
+  warhammer:       { pattern: ['U#', '##', ' |'],    keys: { '|': 'spartanweaponry:handle' } },
+  // Single-material (full native material + U in empty/replaced-pole slot)
   boomerang:       { pattern: ['#WW', 'WU ', 'W  '], keys: { 'W': '#minecraft:planks' } },
   dagger:          { pattern: ['#', 'U', '|'],       keys: { '|': '#spartanweaponry:handles' } },
   javelin:         { pattern: ['/U#'],               keys: { '/': 'spartanweaponry:pole' } },
@@ -96,13 +97,27 @@ const SPARTAN_MELEE_PATTERNS = {
 }
 
 const SPARTAN_RANGED_PATTERNS = {
-  longbow:        { pattern: ['|/U', '/ ~', '#~~'], keys: { '/': '#forge:rods/wooden', '|': 'spartanweaponry:handle', '~': '#forge:string' } },
-  heavy_crossbow: { pattern: ['UD#', 'PHP', ' | '], keys: { 'D': 'minecraft:bow', 'H': 'minecraft:tripwire_hook', 'P': '#minecraft:planks', '|': 'spartanweaponry:handle' } }
+  longbow:        { pattern: ['|U#', '/ ~', '#~~'], keys: { '/': '#forge:rods/wooden', '|': 'spartanweaponry:handle', '~': '#forge:string' } },
+  heavy_crossbow: { pattern: ['#D#', 'PHP', 'U| '], keys: { 'D': 'minecraft:bow', 'H': 'minecraft:tripwire_hook', 'P': '#minecraft:planks', '|': 'spartanweaponry:handle' } }
 }
 
-const ALL_SPARTAN_WOODEN_WEAPONS = Object.keys(SPARTAN_MELEE_PATTERNS)
-  .concat(Object.keys(SPARTAN_RANGED_PATTERNS))
-  .concat(['club'])
+// Ignore input durability (output is always fresh/full durability), while preserving
+// enchantments, Spartan Weaponry oil/potion coatings, custom name, and other NBT.
+function attachUpgradeDataCarryover(recipe, prevItemId) {
+  return recipe.modifyResult(function (grid, result) {
+    var prevStack = grid.find(prevItemId)
+    if (prevStack && !prevStack.isEmpty() && prevStack.hasNBT()) {
+      var nbt = prevStack.nbt.copy()
+      nbt.remove('Damage')
+      nbt.remove('AmmoUsed')
+      nbt.remove('Original')
+      if (!nbt.isEmpty()) {
+        return result.withNBT(nbt)
+      }
+    }
+    return result
+  })
+}
 
 // ======================================================================
 // RECIPE REWRITES
@@ -135,9 +150,10 @@ ServerEvents.recipes(event => {
 
   // Rhino 2001.2.3 redeclares block-scoped variables on repeated loop iterations.
   // --- Phase 2: Remove ALL Wooden Spartan Weaponry weapons ---
-  for (var i = 0; i < ALL_SPARTAN_WOODEN_WEAPONS.length; i++) {
-    var id = 'spartanweaponry:wooden_' + ALL_SPARTAN_WOODEN_WEAPONS[i]
+  for (var i = 0; i < global.removedSpartanWeapons.length; i++) {
+    var id = global.removedSpartanWeapons[i]
     event.remove({ output: id })
+    event.remove({ input: id })
   }
 
   // --- Phase 3a: Linear Vanilla/YTech Tool Progression ---
@@ -162,14 +178,38 @@ ServerEvents.recipes(event => {
         continue
       }
 
+      var prevIngredient = (currId === 'ytech:bronze_pickaxe') ? '#ttech:bronze_pickaxe_bases' : prevId
+
+      event.remove({ id: currId })
       event.remove({ output: currId })
-      event.shaped(currId, pattern, {
-        M: curr.material,
-        P: prevId,
-        S: '#forge:rods/wooden'
-      }).id('ttech:tool_upgrade_' + curr.name + '_' + toolType)
+      attachUpgradeDataCarryover(
+        event.shaped(currId, pattern, {
+          M: curr.material,
+          P: prevIngredient,
+          S: '#forge:rods/wooden'
+        }),
+        prevIngredient
+      ).id('ttech:tool_upgrade_' + curr.name + '_' + toolType)
       toolUpdates++
     }
+  }
+
+  // Parallel early-game branch: Stone Pickaxe -> Tin Pickaxe (Copper-equivalent tier)
+  if (Item.exists('minecraft:stone_pickaxe') && Item.exists('ytech:tin_pickaxe')) {
+    event.remove({ id: 'ytech:tin_pickaxe' })
+    event.remove({ output: 'ytech:tin_pickaxe' })
+    attachUpgradeDataCarryover(
+      event.shaped('ytech:tin_pickaxe', TOOL_UPGRADE_PATTERNS.pickaxe, {
+        M: '#forge:ingots/tin',
+        P: 'minecraft:stone_pickaxe',
+        S: '#forge:rods/wooden'
+      }),
+      'minecraft:stone_pickaxe'
+    ).id('ttech:tool_upgrade_tin_pickaxe')
+    toolUpdates++
+  } else {
+    console.warn('[progression] Missing tool item(s): minecraft:stone_pickaxe -> ytech:tin_pickaxe')
+    missingCount++
   }
 
   // --- Phase 3b: Linear Spartan Weaponry Progression ---
@@ -203,7 +243,10 @@ ServerEvents.recipes(event => {
           keys[sym] = spec.keys[sym]
         }
 
-        event.shaped(currId, spec.pattern, keys).id('ttech:sw_upgrade_' + curr.name + '_' + weaponType)
+        attachUpgradeDataCarryover(
+          event.shaped(currId, spec.pattern, keys),
+          prevId
+        ).id('ttech:sw_upgrade_' + curr.name + '_' + weaponType)
         spartanUpdates++
       }
     }
@@ -233,5 +276,23 @@ ServerEvents.loaded(() => {
     }
   } catch (err) {
     console.warn('[PROGRESSION REMINDER] Failed to check future material tags: ' + err)
+  }
+})
+
+// Remove weapons from existing saves and from items transferred into player inventories.
+function removeRetiredWeapons(player) {
+  const inventory = player.inventory
+  for (var slot = 0; slot < inventory.slots; slot++) {
+    var stack = inventory.getStackInSlot(slot)
+    if (global.removedSpartanWeapons.indexOf(stack.id) !== -1) {
+      inventory.extractItem(slot, stack.count, false)
+    }
+  }
+}
+
+PlayerEvents.loggedIn(event => removeRetiredWeapons(event.player))
+PlayerEvents.inventoryChanged(event => {
+  if (global.removedSpartanWeapons.indexOf(event.item.id) !== -1) {
+    removeRetiredWeapons(event.player)
   }
 })

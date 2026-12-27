@@ -17,12 +17,16 @@ file = "config/spartanweaponry-common.toml"
 hash = "d4c82c8d668fb2afc1cc2c334c4834c79feb65501a888326d785496f9511087b"
 
 [[files]]
+file = "config/ytech-common.toml"
+hash = "4248e8b3fa603c727f85a868ed681f6ee6312c27389cdbc4a230167cbf9ebac7"
+
+[[files]]
 file = "defaultconfigs/respawn-server.toml"
 hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
 
 [[files]]
 file = "docs/TOOL_WEAPON_PROGRESSION.md"
-hash = "1257ff51805ba39f0d954966b522f7b1052d4802293ca202b19ce0ddf4d1a278"
+hash = "c0f5c576ef9fe3d5de417646d28d7b1ea87c633f13963c6f00d6df95e400e011"
 
 [[files]]
 file = "kubejs/assets/emi/index/stacks/hidden_progression_items.json"
@@ -34,7 +38,7 @@ hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
 file = "kubejs/client_scripts/hide_removed_progression_items.js"
-hash = "a4ae4db1047b81975971a621a8373c1ca48520e563e69cf00e51c4f22dfdbf11"
+hash = "454d1649e55f03dd82d4bfc399ddefb89b4d8e12990b16eb9232090358bc2063"
 
 [[files]]
 file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
@@ -213,12 +217,20 @@ file = "kubejs/server_scripts/old_world_rules.js"
 hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
 
 [[files]]
+file = "kubejs/server_scripts/progression/armor_tier_progression.js"
+hash = "01496583117386cc2879aa714ac70d26aa23c9282597c2bbdbf2469b50ef13fa"
+
+[[files]]
+file = "kubejs/server_scripts/progression/ore_harvest_tags.js"
+hash = "addb274ae89f0ee101bf295983b63504d2cfec39808b8630f26d6de8cd80d87b"
+
+[[files]]
 file = "kubejs/server_scripts/progression/tool_weapon_tier_progression.js"
-hash = "7eb0ed2bb3b6662c12d434d0534d81927f3b9317de8d9069e710b4256f3febe9"
+hash = "11c59e9261c85fe7a58a076aca0e9c1ea28599b4b9f1e36a46cb4a92ba2388cc"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "99cd7690f4dad4d291264eebd67ecbb1ef2de1dbc83005f736a656bf30d645ef"
+hash = "22f6308e335b78f1551f0ce59b44d15f2ffd838196f811f4979f2169939a24ae"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
@@ -233,8 +245,12 @@ file = "kubejs/startup_scripts/old_world_portal.js"
 hash = "aad906b3444c416f06b8f59314c22f7dc954027e19fe9fa0a9dfaf4af9cc5c91"
 
 [[files]]
+file = "kubejs/startup_scripts/pickaxe_harvest_tiers.js"
+hash = "85e1c3272162199ab1df2a0cdd2d7dafe33517d0b13dd7bdc214c7f5e48fb492"
+
+[[files]]
 file = "kubejs/startup_scripts/progression_anvil_block.js"
-hash = "97c4045703b35e08b0239b10e199b0de0a7f42ff8583532f62a476ab6428b25a"
+hash = "e83b532e087802d01b8db9320ca5c924e094a05e9a257bacc4a41b78c75436c5"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"

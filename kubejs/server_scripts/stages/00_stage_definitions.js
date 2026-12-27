@@ -104,6 +104,7 @@ ServerEvents.loaded(() => {
       collectItemsByPrefix('spartanweaponry', ['copper_'], []),
       collectItemsByPrefix('larryscopperhopper', [''], []),
       collectExplicitItems([
+        'ytech:tin_pickaxe',
         'farmersdelight:cooking_pot',
         'hardcore_torches:oil_can',
         'hardcore_torches:unlit_lantern',
@@ -200,8 +201,8 @@ ServerEvents.loaded(() => {
     //    also hides removed wooden Spartan weapons, Antler Pickaxe, and
     //    Wooden Sword from JEI and prevents use/pickup)
     // ------------------------------------------------------------------
-    const disabledItems = [].concat(
-      collectItemsByPrefix('spartanweaponry', ['wooden_'], ['spartanweaponry:wooden_arrow']),
+    var disabledItems = [].concat(
+      collectExplicitItems(global.removedSpartanWeapons),
       collectExplicitItems(['ytech:antler_pickaxe', 'minecraft:wooden_sword'])
     )
     restrictItemList('stage_disabled_progression_items', 'disabled_items', disabledItems)

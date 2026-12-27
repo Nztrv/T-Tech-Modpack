@@ -18,7 +18,7 @@ This document is the master roadmap for the **Primitive Wooden Tools & Linear Ma
 | 1 | `wooden` | `minecraft:wooden_*` (base, no sword) | *Removed* | *Removed* | **[ACTIVE]** |
 | 2 | `stone` / `leather` | `minecraft:stone_*` | `spartanweaponry:stone_*` (base) | `spartanweaponry:leather_*` (base) | **[ACTIVE]** |
 | 3 | `copper` | `ytech:copper_*` | `spartanweaponry:copper_*` | `spartanweaponry:copper_*` | **[ACTIVE]** |
-| 4 | `tin` | `ytech:tin_*` | `spartanweaponry:tin_*` | `spartanweaponry:tin_*` | **[DEFERRED / LATE_AGES]** |
+| 4 | `tin` | `ytech:tin_pickaxe` (Copper-equivalent); other `ytech:tin_*` deferred | `spartanweaponry:tin_*` | `spartanweaponry:tin_*` | **`tin_pickaxe` [ACTIVE] / rest [DEFERRED / LATE_AGES]** |
 | 5 | `bronze` | `ytech:bronze_*` | `spartanweaponry:bronze_*` | `spartanweaponry:bronze_*` | **[ACTIVE]** |
 | 6 | `iron` | `minecraft:iron_*` | `spartanweaponry:iron_*` | `spartanweaponry:iron_*` | **[ACTIVE]** |
 | 7 | `lead` | `ytech:lead_*` | `spartanweaponry:lead_*` | `spartanweaponry:lead_*` | **[DEFERRED / LATE_AGES]** |
@@ -33,13 +33,52 @@ This document is the master roadmap for the **Primitive Wooden Tools & Linear Ma
 | 16 | `platinum` | — | `spartanweaponry:platinum_*` | `spartanweaponry:platinum_*` | **[NOT YET IMPLEMENTED]** |
 | 17 | `netherite` | `minecraft:netherite_*` (smithing) | `spartanweaponry:netherite_*` (smithing) | `spartanweaponry:netherite_*` (smithing) | **[ACTIVE]** |
 
+## Pickaxe Harvest Tier Hierarchy
+Registered for pickaxes only (preserving all original pickaxe stats) in [pickaxe_harvest_tiers.js](file:///Users/nztrv/Documents/GitHub/T-Tech-Modpack/kubejs/startup_scripts/pickaxe_harvest_tiers.js), with block and item tags managed in [ore_harvest_tags.js](file:///Users/nztrv/Documents/GitHub/T-Tech-Modpack/kubejs/server_scripts/progression/ore_harvest_tags.js).
+
+`Wood < Stone < Copper / Tin < Bronze < Iron < Gold < Diamond < Netherite`
+
+| Tier | Pickaxe(s) | Block Tag | Target Ores |
+|---|---|---|---|
+| Stone | `minecraft:stone_pickaxe` | `#minecraft:needs_stone_tool` | Copper (`minecraft:copper_ore`, `minecraft:deepslate_copper_ore`, `ytech:nether_copper_ore`), Cassiterite/Tin (`ytech:cassiterite_ore`, `ytech:deepslate_cassiterite_ore`, `ytech:nether_cassiterite_ore`) |
+| Copper / Tin | `ytech:copper_pickaxe`, `ytech:tin_pickaxe` | `#ttech:needs_copper_tool` (`#ttech:needs_tin_tool` kept empty) | *(Reserved for future Copper/Tin-tier ores)* |
+| Bronze | `ytech:bronze_pickaxe` | `#ttech:needs_bronze_tool` | Iron (`minecraft:iron_ore`, `minecraft:deepslate_iron_ore`, `ytech:nether_iron_ore`) |
+| Iron | `minecraft:iron_pickaxe` | `#minecraft:needs_iron_tool` | Gold (`minecraft:gold_ore`, `minecraft:deepslate_gold_ore`, `minecraft:nether_gold_ore`) |
+| Gold | `minecraft:golden_pickaxe` | `#ttech:needs_gold_tool` | *(Reserved for future Gold-tier ores)* |
+
+- **Recursive Bronze Pickaxe Base Tag:** `ytech:bronze_pickaxe` requires `#ttech:bronze_pickaxe_bases` (`ytech:copper_pickaxe` or `ytech:tin_pickaxe`), accepting damaged inputs and preserving enchantments/coatings/name. `ytech:tin_pickaxe` is gated to `copper_age` and upgrades from `minecraft:stone_pickaxe`.
+
 ## Upgrade Recipe Invariants
-- **Rule A (Multi-Material Shaped):** Replaces one material slot (top-center preferred, else top-left/primary) with the previous tier's matching item.
-- **Rule B (Single-Material Shaped — Shovel, Dagger, Spear, Pike, Javelin, Throwing Knife, Boomerang):** Preserves the new tier's material slot AND inserts the previous tier's matching item so no upgrade ever costs zero of the new material.
-- **Rule C (Smithing Transform):** `netherite` retains its native `minecraft:smithing_transform` recipe from `diamond`.
+- **Standard 2-Stick Tools (Pickaxe, Axe, Hoe, Shovel):** Full vanilla material counts with the middle stick replaced by the previous tier's tool (1 stick remaining).
+- **Standard Sword:** Kept as `[' M ', ' P ', ' S ']` (1 material + previous sword + 1 stick).
+- **Spartan Weaponry:** Keeps the full native recipe and places the previous tier's weapon in an empty crafting-grid slot, except multi-stick/pole or stick+handle weapons (`battleaxe`, `flanged_mace`, `longbow`, `pike`), which replace one stick/pole with the previous weapon.
+- **Smithing Transform:** `netherite` retains its native `minecraft:smithing_transform` recipe from `diamond`.
+- **Durability & NBT Carryover:** Crafting-table upgrades ignore input durability (producing a fresh, full-durability tool/weapon with throwing `AmmoUsed`/`Original` cleared) while preserving enchantments, oil/potion coatings, custom name, and other non-durability NBT via `.modifyResult(...)`.
 
 ## Automatic Reminder System
 On `ServerEvents.loaded`, `tool_weapon_tier_progression.js` checks `#forge:ingots/<mat>` for every material in `PLANNED_UNIMPLEMENTED_TIERS`. When a new mod introduces one of those ingots, a `[PROGRESSION REMINDER]` warning is logged to the server console.
+
+## Armor Progression
+Managed in [armor_tier_progression.js](file:///Users/nztrv/Documents/GitHub/T-Tech-Modpack/kubejs/server_scripts/progression/armor_tier_progression.js) using the same material tier order and Rhino conventions as tools and weapons.
+
+| Order | Tier | Armor Set | Status |
+|---:|---|---|---|
+| 1 | `leather` | `minecraft:leather_*` (native base recipes) | **[ACTIVE / BASE]** |
+| 2 | `copper` | `ytech:copper_*` | **[ACTIVE]** |
+| 3 | `bronze` | `ytech:bronze_*` | **[ACTIVE]** |
+| 4 | `iron` | `minecraft:iron_*` | **[ACTIVE]** |
+| 5 | `golden` | `minecraft:golden_*` | **[ACTIVE]** |
+| 6 | `diamond` | `minecraft:diamond_*` | **[ACTIVE]** |
+| 7 | `netherite` | `minecraft:netherite_*` (native smithing) | **[ACTIVE / SMITHING]** |
+| — | `silver`, `nickel`, `constantan`, `invar`, `electrum`, `steel`, `platinum`, `aluminum` | — | **[NOT YET IMPLEMENTED]** |
+
+- **Excluded:** `minecraft:chainmail_*` (uncraftable in vanilla/pack), `minecraft:turtle_helmet`, and `minecraft:elytra`. YTech does not add `tin` or `lead` armor sets.
+- **Upgrade Layouts** (`M` = new material, `P` = previous tier's matching piece):
+  - **Helmet:** `MPM` / `M M` (4 `M` + 1 `P`)
+  - **Chestplate:** `M M` / `MPM` / `MMM` (7 `M` + 1 `P`)
+  - **Leggings:** `MPM` / `M M` / `M M` (6 `M` + 1 `P`)
+  - **Boots:** `M M` / `MPM` (4 `M` + 1 `P`)
+- **Durability & NBT Carryover:** Armor upgrades ignore input durability (stripping `Damage` to produce a fresh piece) while preserving enchantments, custom names, armor trims, and other non-durability NBT via `.modifyResult(...)`.
 
 ## How to Activate a New Material Tier (3 Steps)
 1. **Remove** the material name from `PLANNED_UNIMPLEMENTED_TIERS` in `kubejs/server_scripts/progression/tool_weapon_tier_progression.js`.

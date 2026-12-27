@@ -1,0 +1,3 @@
+[wildAnimalsBreeding]
+    # Allow vanilla sheep, cows, chickens and pigs to spawn alongside YTech wildlife.
+    removeVanillaMobs = false
