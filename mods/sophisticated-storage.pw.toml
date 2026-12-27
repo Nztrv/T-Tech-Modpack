@@ -1,0 +1,13 @@
+name = "Sophisticated Storage"
+filename = "sophisticatedstorage-1.20.1-1.5.33.2294.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hMlaZH8f/versions/LM4yhUKS/sophisticatedstorage-1.20.1-1.5.33.2294.jar"
+hash-format = "sha512"
+hash = "52c74fd69ce9d4c9b7bbb42f75ee4a112e0b6afe3bb01304a2066638cd6eea341254bc55d06035a9ab6500a717dbe79e65bbbe70ef984050cf8fd63e3022720b"
+
+[update]
+[update.modrinth]
+mod-id = "hMlaZH8f"
+version = "LM4yhUKS"
