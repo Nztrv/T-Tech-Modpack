@@ -63,7 +63,7 @@ Managed in [armor_tier_progression.js](file:///Users/nztrv/Documents/GitHub/T-Te
 
 | Order | Tier | Armor Set | Status |
 |---:|---|---|---|
-| 1 | `leather` | `minecraft:leather_*` (native base recipes) | **[ACTIVE / BASE]** |
+| 1 | `leather` | `minecraft:leather_*` (vanilla shapes) | **[ACTIVE / BASE]** |
 | 2 | `copper` | `ytech:copper_*` | **[ACTIVE]** |
 | 3 | `bronze` | `ytech:bronze_*` | **[ACTIVE]** |
 | 4 | `iron` | `minecraft:iron_*` | **[ACTIVE]** |
@@ -73,10 +73,11 @@ Managed in [armor_tier_progression.js](file:///Users/nztrv/Documents/GitHub/T-Te
 | — | `silver`, `nickel`, `constantan`, `invar`, `electrum`, `steel`, `platinum`, `aluminum` | — | **[NOT YET IMPLEMENTED]** |
 
 - **Excluded:** `minecraft:chainmail_*` (uncraftable in vanilla/pack), `minecraft:turtle_helmet`, and `minecraft:elytra`. YTech does not add `tin` or `lead` armor sets.
-- **Upgrade Layouts** (`M` = new material, `P` = previous tier's matching piece):
-  - **Helmet:** `MPM` / `M M` (4 `M` + 1 `P`)
-  - **Chestplate:** `M M` / `MPM` / `MMM` (7 `M` + 1 `P`)
-  - **Leggings:** `MPM` / `M M` / `M M` (6 `M` + 1 `P`)
+- **Plate production:** Hammer copper, bronze, iron, gold, tin, and lead ingots using YTech's hammering recipes. Chop a wooden slab with an axe on the chopping block for a wooden plate. The crafting grid has no plate recipes.
+- **Upgrade Layouts** (`M` = YTech plate for copper, bronze, iron, or gold, or a diamond for diamond armor. `P` = previous tier's matching piece. For the leather base, use leather and leave `P` empty.)
+  - **Helmet:** `MMM` / `MPM` (5 `M` + 1 `P`)
+  - **Chestplate:** `MPM` / `MMM` / `MMM` (8 `M` + 1 `P`)
+  - **Leggings:** `MMM` / `MPM` / `M M` (7 `M` + 1 `P`)
   - **Boots:** `M M` / `MPM` (4 `M` + 1 `P`)
 - **Durability & NBT Carryover:** Armor upgrades ignore input durability (stripping `Damage` to produce a fresh piece) while preserving enchantments, custom names, armor trims, and other non-durability NBT via `.modifyResult(...)`.
 

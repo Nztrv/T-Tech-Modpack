@@ -11,11 +11,11 @@
 // Excluded intentionally: minecraft:chainmail_* (uncraftable), minecraft:turtle_helmet,
 // and minecraft:elytra. YTech does not register tin or lead armor sets.
 const ACTIVE_ARMOR_TIERS = [
-  { name: 'leather',   ns: 'minecraft', material: '#forge:leather' },
-  { name: 'copper',    ns: 'ytech',     material: '#forge:ingots/copper' },
-  { name: 'bronze',    ns: 'ytech',     material: '#forge:ingots/bronze' },
-  { name: 'iron',      ns: 'minecraft', material: '#forge:ingots/iron' },
-  { name: 'golden',    ns: 'minecraft', material: '#forge:ingots/gold' },
+  { name: 'leather',   ns: 'minecraft', material: 'minecraft:leather' },
+  { name: 'copper',    ns: 'ytech',     material: 'ytech:copper_plate' },
+  { name: 'bronze',    ns: 'ytech',     material: 'ytech:bronze_plate' },
+  { name: 'iron',      ns: 'minecraft', material: 'ytech:iron_plate' },
+  { name: 'golden',    ns: 'minecraft', material: 'ytech:golden_plate' },
   { name: 'diamond',   ns: 'minecraft', material: '#forge:gems/diamond' },
   { name: 'netherite', ns: 'minecraft', material: '#forge:ingots/netherite', smithing: true }
 ]
@@ -32,11 +32,11 @@ const PLANNED_UNIMPLEMENTED_ARMOR_TIERS = [
   'aluminum'
 ]
 
-// Upgrade patterns (M = curr material, P = prev tier matching armor piece)
+// P fills an empty slot in the vanilla layout. Leather leaves that slot empty.
 const ARMOR_UPGRADE_PATTERNS = {
-  helmet:     ['MPM', 'M M'],
-  chestplate: ['M M', 'MPM', 'MMM'],
-  leggings:   ['MPM', 'M M', 'M M'],
+  helmet:     ['MMM', 'MPM'],
+  chestplate: ['MPM', 'MMM', 'MMM'],
+  leggings:   ['MMM', 'MPM', 'M M'],
   boots:      ['M M', 'MPM']
 }
 
@@ -58,6 +58,22 @@ function attachArmorUpgradeDataCarryover(recipe, prevItemId) {
 // RECIPE REWRITES
 // ======================================================================
 ServerEvents.recipes(event => {
+  // Remove only grid recipes, keeping YTech's separate *_from_hammering recipes.
+  for (var metal of ['copper', 'bronze', 'iron', 'golden', 'tin', 'lead']) {
+    event.remove({ id: 'ytech:' + metal + '_plate' })
+  }
+  event.remove({ id: 'ytech:wooden_plate_using_axe' })
+  event.remove({ id: 'ytech:wooden_plate_using_saw' })
+
+  // The brick mold needs wooden plates, which have no hammering recipe.
+  event.custom({
+    type: 'ytech:chopping',
+    ingredient: { tag: 'minecraft:wooden_slabs' },
+    tool: { tag: 'minecraft:axes' },
+    hitCount: 1,
+    result: { item: 'ytech:wooden_plate' }
+  }).id('ttech:wooden_plate_from_chopping')
+
   var armorUpdates = 0
   var missingCount = 0
   var slots = Object.keys(ARMOR_UPGRADE_PATTERNS)
@@ -66,6 +82,13 @@ ServerEvents.recipes(event => {
   for (var s = 0; s < slots.length; s++) {
     var slot = slots[s]
     var pattern = ARMOR_UPGRADE_PATTERNS[slot]
+
+    var base = ACTIVE_ARMOR_TIERS[0]
+    var baseId = base.ns + ':' + base.name + '_' + slot
+    event.remove({ output: baseId })
+    event.shaped(baseId, pattern.map(row => row.replace('P', ' ')), {
+      M: base.material
+    }).id('ttech:' + base.name + '_' + slot)
 
     for (var i = 1; i < ACTIVE_ARMOR_TIERS.length; i++) {
       var prev = ACTIVE_ARMOR_TIERS[i - 1]

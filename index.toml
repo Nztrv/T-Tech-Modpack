@@ -26,7 +26,7 @@ hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
 
 [[files]]
 file = "docs/TOOL_WEAPON_PROGRESSION.md"
-hash = "c0f5c576ef9fe3d5de417646d28d7b1ea87c633f13963c6f00d6df95e400e011"
+hash = "8b66be12913669cab8c742a7efb5f3be887cf450f72e9edda16566e7868f9656"
 
 [[files]]
 file = "kubejs/assets/emi/index/stacks/hidden_progression_items.json"
@@ -218,7 +218,7 @@ hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
 
 [[files]]
 file = "kubejs/server_scripts/progression/armor_tier_progression.js"
-hash = "904113c97034cd73f4fa8845e65bda1afa9626071cb8db93c671a83ead43cdf3"
+hash = "5ed35bf01c3a256fd5204b4e01f565bc05df8119f7c1d975bda448b43fe91ca2"
 
 [[files]]
 file = "kubejs/server_scripts/progression/ore_harvest_tags.js"
