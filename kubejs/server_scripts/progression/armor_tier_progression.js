@@ -11,7 +11,7 @@
 // Excluded intentionally: minecraft:chainmail_* (uncraftable), minecraft:turtle_helmet,
 // and minecraft:elytra. YTech does not register tin or lead armor sets.
 const ACTIVE_ARMOR_TIERS = [
-  { name: 'leather',   ns: 'minecraft', material: 'minecraft:leather' },
+  { name: 'leather',   ns: 'minecraft' }, // Base set crafted with YTech's native recipes.
   { name: 'copper',    ns: 'ytech',     material: 'ytech:copper_plate' },
   { name: 'bronze',    ns: 'ytech',     material: 'ytech:bronze_plate' },
   { name: 'iron',      ns: 'minecraft', material: 'ytech:iron_plate' },
@@ -32,7 +32,7 @@ const PLANNED_UNIMPLEMENTED_ARMOR_TIERS = [
   'aluminum'
 ]
 
-// P fills an empty slot in the vanilla layout. Leather leaves that slot empty.
+// P fills an empty slot in the vanilla layout with the previous tier's matching piece.
 const ARMOR_UPGRADE_PATTERNS = {
   helmet:     ['MMM', 'MPM'],
   chestplate: ['MPM', 'MMM', 'MMM'],
@@ -82,13 +82,6 @@ ServerEvents.recipes(event => {
   for (var s = 0; s < slots.length; s++) {
     var slot = slots[s]
     var pattern = ARMOR_UPGRADE_PATTERNS[slot]
-
-    var base = ACTIVE_ARMOR_TIERS[0]
-    var baseId = base.ns + ':' + base.name + '_' + slot
-    event.remove({ output: baseId })
-    event.shaped(baseId, pattern.map(row => row.replace('P', ' ')), {
-      M: base.material
-    }).id('ttech:' + base.name + '_' + slot)
 
     for (var i = 1; i < ACTIVE_ARMOR_TIERS.length; i++) {
       var prev = ACTIVE_ARMOR_TIERS[i - 1]
