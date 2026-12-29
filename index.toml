@@ -1533,6 +1533,10 @@ file = "kubejs/startup_scripts/dimension_mob_quarantine_hook.js"
 hash = "ebbcefd1f1ebdf26884b9b11d8837ddd38254829a8444e5c3428536216c1a9ed"
 
 [[files]]
+file = "kubejs/startup_scripts/gtceu_jei_tooltips.js"
+hash = "60d1f9ba5761c32e1c483208403b4cb229aa096c48777a2effe277be3a7d0d89"
+
+[[files]]
 file = "kubejs/startup_scripts/jei_stage_sync_hook.js"
 hash = "146c8ba4245e85e007f57fc2627f8b9955fb842b3b7f1e337f9741693e75e7bb"
 
