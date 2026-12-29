@@ -706,13 +706,13 @@ BlockEvents.rightClicked('minecraft:stone_button', event => {
     return
   }
 
-  // A failed dial from an earlier version can leave all seven symbols saved.
-  // Allow the next press to reset that completed address and retry.
-  if (gate.isRotating() || (gate.isDialing() && !gate.getAddress().hasPointOfOrigin())) {
+  if (gate.isRotating()) {
     _whisper(player, 'The inner ring is already turning.')
     return
   }
 
+  // SGJourney persists partial and completed addresses after interrupted dials.
+  // The active and connected checks above protect a dial that's still running.
   if (gate.getChevronsEngaged() > 0) {
     gate.resetStargate(_SG_StargateInfo.Feedback.NONE)
   }
