@@ -1,10 +1,11 @@
-// Overworld Terrain-Fitting Ancient Stargate Dais & "Auto-Dial Abydos" Pedestal
+// Old World (Beta 1.7.3) Terrain-Fitting Ancient Stargate Dais & "Auto-Dial Abydos" Pedestal
 // Minecraft 1.20.1 / Forge 47.4.32 / SGJourney 0.6.56 / KubeJS 2001.6.5 (Rhino 2001.2.3)
 //
 // - Runs strictly once per new world (persisted in server.persistentData.ancient_relic_gate).
-// - Searches near Overworld (0, 0) for a realistic, relatively flat natural site on solid ground,
-//   picks the gentlest open approach facing, feathers uphill edges, and drops deep stone pilings
-//   down to solid terrain so nothing floats or cuts jarring cliffs into nearby hills.
+// - Searches near Old World spawn (old_world_spawn) for a realistic, relatively flat natural site
+//   on solid ground (respecting Beta 1.7.3 height limit 128), picks the gentlest open approach
+//   facing, feathers uphill edges, and drops deep stone pilings down to solid terrain so nothing
+//   floats or cuts jarring cliffs into nearby hills.
 // - Hides all dialing/energy logic inside this server script: the player sees only a weathered
 //   13x13 overgrown stone dais, a dormant Milky Way Stargate, and a lone pedestal 4 blocks in
 //   front bearing an unmarked stone button.
@@ -31,7 +32,7 @@ const _SG_Galaxy = Java.loadClass('net.povstalec.sgjourney.common.sgjourney.Gala
 const _SG_StargateInfo = Java.loadClass('net.povstalec.sgjourney.common.sgjourney.StargateInfo')
 
 const RELIC_NBT_KEY = 'ancient_relic_gate'
-const OVERWORLD_ID = 'minecraft:overworld'
+const RELIC_DIM_ID = 'old_world:old_world'
 const ABYDOS_DIM_KEY = _SG_ResourceKey.create(_SG_Registries.DIMENSION, new _SG_RL('sgjourney', 'abydos'))
 const MILKY_WAY_KEY = _SG_ResourceKey.create(_SG_Galaxy.REGISTRY_KEY, new _SG_RL('sgjourney', 'milky_way'))
 
@@ -40,8 +41,10 @@ const FALLBACK_ABYDOS_SYMBOLS = [26, 6, 14, 31, 11, 29, 0]
 const DIAL_ENERGY_BUFFER = 300000 // Covers 100k interstellar connect + sustain margin
 const WATCHDOG_MAX_TICKS = 900    // 45s safety abort if interrupted
 
-const RELIC_SEARCH_RADIUS_NEAR = 96
+const RELIC_SEARCH_MIN_NEAR = 20
+const RELIC_SEARCH_RADIUS_NEAR = 84
 const RELIC_SEARCH_STEP_NEAR = 8
+const RELIC_SEARCH_MIN_FAR = 96
 const RELIC_SEARCH_RADIUS_FAR = 160
 const RELIC_SEARCH_STEP_FAR = 12
 const RELIC_SAMPLE_OFFSETS = [-6, -3, 0, 3, 6]
@@ -141,7 +144,7 @@ function _whisper(player, text) {
 
 function _spawnRelicParticles(server, pos, count) {
   server.runCommandSilent(
-    'execute in ' + OVERWORLD_ID + ' run particle minecraft:enchant ' +
+    'execute in ' + RELIC_DIM_ID + ' run particle minecraft:enchant ' +
     (pos.x + 0.5) + ' ' + (pos.y + 1.1) + ' ' + (pos.z + 0.5) +
     ' 0.35 0.4 0.35 0.02 ' + count + ' normal'
   )
@@ -149,7 +152,7 @@ function _spawnRelicParticles(server, pos, count) {
 
 function _playRelicSound(level, pos, soundId, volume, pitch) {
   level.server.runCommandSilent(
-    'execute in ' + OVERWORLD_ID + ' run playsound ' + soundId + ' block @a ' +
+    'execute in ' + RELIC_DIM_ID + ' run playsound ' + soundId + ' block @a ' +
     (pos.x + 0.5) + ' ' + (pos.y + 0.5) + ' ' + (pos.z + 0.5) + ' ' + volume + ' ' + pitch
   )
 }
@@ -162,7 +165,7 @@ function _sortNumbers(arr) {
 // ======================================================================
 // PART 1: TERRAIN-FITTING ONE-TIME SITE SELECTION & DAIS GENERATION
 // ======================================================================
-function _evaluateCandidateSite(level, cx, cz, maxSpread) {
+function _evaluateCandidateSite(level, cx, cz, originX, originZ, maxSpread) {
   var minY = 9999
   var maxY = -9999
   var i = 0
@@ -173,7 +176,8 @@ function _evaluateCandidateSite(level, cx, cz, maxSpread) {
       var sx = cx + RELIC_SAMPLE_OFFSETS[i]
       var sz = cz + RELIC_SAMPLE_OFFSETS[j]
       var sy = _getSurfaceY(level, sx, sz)
-      if (sy < 63 || sy > 135) return null
+      // Old World Beta 1.7.3 height limit is 128 — keep ring well below Y=127
+      if (sy < 63 || sy > 112) return null
       var below = level.getBlockState(new _SG_BlockPos(sx, sy - 1, sz))
       if (!_isSolidNaturalGround(below)) return null
       if (sy < minY) minY = sy
@@ -184,50 +188,52 @@ function _evaluateCandidateSite(level, cx, cz, maxSpread) {
   var spread = maxY - minY
   if (spread > maxSpread) return null
 
-  var dist = Math.sqrt(cx * cx + cz * cz)
+  var ox = cx - originX
+  var oz = cz - originZ
+  var dist = Math.sqrt(ox * ox + oz * oz)
   var score = spread * 12 + dist * 0.12
   return { cx: cx, cz: cz, spread: spread, score: score }
 }
 
-function _searchRing(level, minR, maxR, step, maxSpread) {
+function _searchRing(level, originX, originZ, minR, maxR, step, maxSpread) {
   var best = null
   var r = minR
   for (r = minR; r <= maxR; r += step) {
     if (r === 0) {
-      var c0 = _evaluateCandidateSite(level, 0, 0, maxSpread)
+      var c0 = _evaluateCandidateSite(level, originX, originZ, originX, originZ, maxSpread)
       if (c0 && (!best || c0.score < best.score)) best = c0
       continue
     }
     var d = 0
     for (d = -r; d <= r; d += step) {
       var pts = [
-        [d, -r], [d, r],
-        [-r, d], [r, d]
+        [originX + d, originZ - r], [originX + d, originZ + r],
+        [originX - r, originZ + d], [originX + r, originZ + d]
       ]
       var k = 0
       for (k = 0; k < pts.length; k++) {
-        var cand = _evaluateCandidateSite(level, pts[k][0], pts[k][1], maxSpread)
+        var cand = _evaluateCandidateSite(level, pts[k][0], pts[k][1], originX, originZ, maxSpread)
         if (cand && (!best || cand.score < best.score)) best = cand
       }
     }
-    if (best && best.spread <= 2 && r >= 32) return best
+    if (best && best.spread <= 2 && r >= 44) return best
   }
   return best
 }
 
-function _findBestRelicSite(level) {
+function _findBestRelicSite(level, originX, originZ) {
   var passes = [5, 8, 12]
   var p = 0
   var best = null
 
   for (p = 0; p < passes.length; p++) {
-    best = _searchRing(level, 0, RELIC_SEARCH_RADIUS_NEAR, RELIC_SEARCH_STEP_NEAR, passes[p])
+    best = _searchRing(level, originX, originZ, RELIC_SEARCH_MIN_NEAR, RELIC_SEARCH_RADIUS_NEAR, RELIC_SEARCH_STEP_NEAR, passes[p])
     if (best) return best
-    best = _searchRing(level, RELIC_SEARCH_RADIUS_NEAR + RELIC_SEARCH_STEP_FAR, RELIC_SEARCH_RADIUS_FAR, RELIC_SEARCH_STEP_FAR, passes[p])
+    best = _searchRing(level, originX, originZ, RELIC_SEARCH_MIN_FAR, RELIC_SEARCH_RADIUS_FAR, RELIC_SEARCH_STEP_FAR, passes[p])
     if (best) return best
   }
 
-  return { cx: 0, cz: 0, spread: 99, score: 9999 }
+  return { cx: originX + 24, cz: originZ, spread: 99, score: 9999 }
 }
 
 function _chooseBestFacing(level, cx, cz, baseY) {
@@ -327,14 +333,24 @@ function _featherOuterEdge(level, x, baseY, z) {
   }
 }
 
+function _getOldWorldOrigin(server) {
+  var data = server ? server.persistentData : null
+  if (data && data.contains('old_world_spawn')) {
+    var sp = data.getCompound('old_world_spawn')
+    return { x: Math.floor(sp.getDouble('x')), z: Math.floor(sp.getDouble('z')) }
+  }
+  return { x: 0, z: 0 }
+}
+
 function _buildAncientRelic(server) {
-  var overworld = server.getLevel(OVERWORLD_ID)
-  if (!overworld) {
-    console.error('[ancient_relic] Overworld level not found')
+  var oldWorld = server.getLevel(RELIC_DIM_ID)
+  if (!oldWorld) {
+    console.error('[ancient_relic] Dimension ' + RELIC_DIM_ID + ' not found')
     return false
   }
 
-  var site = _findBestRelicSite(overworld)
+  var origin = _getOldWorldOrigin(server)
+  var site = _findBestRelicSite(oldWorld, origin.x, origin.z)
   var cx = site.cx
   var cz = site.cz
 
@@ -344,12 +360,12 @@ function _buildAncientRelic(server) {
   var sz = -3
   for (sx = -3; sx <= 3; sx += 2) {
     for (sz = -3; sz <= 3; sz += 2) {
-      sampleHeights.push(_getSurfaceY(overworld, cx + sx, cz + sz) - 1)
+      sampleHeights.push(_getSurfaceY(oldWorld, cx + sx, cz + sz) - 1)
     }
   }
   _sortNumbers(sampleHeights)
-  var baseY = Math.max(62, sampleHeights[Math.floor(sampleHeights.length / 2)])
-  var facing = _chooseBestFacing(overworld, cx, cz, baseY)
+  var baseY = Math.max(62, Math.min(112, sampleHeights[Math.floor(sampleHeights.length / 2)]))
+  var facing = _chooseBestFacing(oldWorld, cx, cz, baseY)
   var fx = facing.stepX
   var fz = facing.stepZ
   var rx = -fz // Perpendicular right vector
@@ -360,7 +376,7 @@ function _buildAncientRelic(server) {
   var lz = -9
   for (lx = -9; lx <= 9; lx += 8) {
     for (lz = -9; lz <= 9; lz += 8) {
-      overworld.getChunk((cx + lx) >> 4, (cz + lz) >> 4)
+      oldWorld.getChunk((cx + lx) >> 4, (cz + lz) >> 4)
     }
   }
 
@@ -384,7 +400,7 @@ function _buildAncientRelic(server) {
       // Outer halo (1 block past dais): feather uphill edges softly
       if (cheb === 7 || manhattan === 10) {
         if (manhattan <= 10) {
-          _featherOuterEdge(overworld, wx, baseY, wz)
+          _featherOuterEdge(oldWorld, wx, baseY, wz)
         }
         continue
       }
@@ -396,28 +412,28 @@ function _buildAncientRelic(server) {
 
       // Erode sparse outer rim stones for a realistic ruin silhouette
       if (isOuterRim && h < 28) {
-        _featherOuterEdge(overworld, wx, baseY, wz)
+        _featherOuterEdge(oldWorld, wx, baseY, wz)
         continue
       }
 
       // Clear canopy/terrain directly above the dais
-      _clearRelicColumn(overworld, wx, baseY + 1, baseY + 9, wz)
+      _clearRelicColumn(oldWorld, wx, baseY + 1, baseY + 9, wz)
 
       if (isOuterRim && h < 66) {
         // Low slab step-down along outer edge
-        _buildPilings(overworld, wx, baseY, wz)
-        _setBlockIfValid(overworld, wx, baseY, wz, _pickRimSlab(wx, baseY, wz))
+        _buildPilings(oldWorld, wx, baseY, wz)
+        _setBlockIfValid(oldWorld, wx, baseY, wz, _pickRimSlab(wx, baseY, wz))
       } else {
-        _buildPilings(overworld, wx, baseY, wz)
-        _setBlockIfValid(overworld, wx, baseY, wz, _pickWeatheredStone(wx, baseY, wz))
+        _buildPilings(oldWorld, wx, baseY, wz)
+        _setBlockIfValid(oldWorld, wx, baseY, wz, _pickWeatheredStone(wx, baseY, wz))
 
         // Subtle moss/fern overgrowth away from center walkway
         if (manhattan > 2 && h >= 82 && h < 91) {
-          _setBlockIfValid(overworld, wx, baseY + 1, wz, mossCarpet)
+          _setBlockIfValid(oldWorld, wx, baseY + 1, wz, mossCarpet)
         } else if (isOuterRim && h >= 91 && h < 96) {
-          _setBlockIfValid(overworld, wx, baseY + 1, wz, fern)
+          _setBlockIfValid(oldWorld, wx, baseY + 1, wz, fern)
         } else if (isOuterRim && h >= 96) {
-          _setBlockIfValid(overworld, wx, baseY + 1, wz, grass)
+          _setBlockIfValid(oldWorld, wx, baseY + 1, wz, grass)
         }
       }
     }
@@ -433,11 +449,11 @@ function _buildAncientRelic(server) {
     for (pfOff = -1; pfOff <= 1; pfOff++) {
       var gx = gateX + rx * pxOff + fx * pfOff
       var gz = gateZ + rz * pxOff + fz * pfOff
-      _buildPilings(overworld, gx, baseY, gz)
+      _buildPilings(oldWorld, gx, baseY, gz)
       var plinthBlock = (Math.abs(pxOff) <= 1 && pfOff === 0) ? chiseled : _pickWeatheredStone(gx, baseY, gz)
-      _setBlockIfValid(overworld, gx, baseY, gz, plinthBlock)
+      _setBlockIfValid(oldWorld, gx, baseY, gz, plinthBlock)
       // Ensure gate plane & approach immediately clear
-      _clearRelicColumn(overworld, gx, baseY + 1, baseY + 9, gz)
+      _clearRelicColumn(oldWorld, gx, baseY + 1, baseY + 9, gz)
     }
   }
 
@@ -446,8 +462,8 @@ function _buildAncientRelic(server) {
   for (sDist = 1; sDist <= 3; sDist++) {
     var lxS = gateX + fx * sDist
     var lzS = gateZ + fz * sDist
-    _setBlockIfValid(overworld, lxS, baseY, lzS, (sDist % 2 === 0) ? chiseled : _blockState('minecraft:mossy_stone_bricks'))
-    _setBlockIfValid(overworld, lxS, baseY + 1, lzS, air)
+    _setBlockIfValid(oldWorld, lxS, baseY, lzS, (sDist % 2 === 0) ? chiseled : _blockState('minecraft:mossy_stone_bricks'))
+    _setBlockIfValid(oldWorld, lxS, baseY + 1, lzS, air)
   }
 
   // Broken low flank pillars (left & right of the gate for ancient framing)
@@ -457,12 +473,12 @@ function _buildAncientRelic(server) {
     var sign = sideSigns[si]
     var flx = gateX + rx * (sign * 4) + fx
     var flz = gateZ + rz * (sign * 4) + fz
-    _buildPilings(overworld, flx, baseY, flz)
-    _setBlockIfValid(overworld, flx, baseY, flz, _blockState('minecraft:mossy_stone_bricks'))
-    _setBlockIfValid(overworld, flx, baseY + 1, flz, chiseled)
-    _setBlockIfValid(overworld, flx, baseY + 2, flz, wallState)
+    _buildPilings(oldWorld, flx, baseY, flz)
+    _setBlockIfValid(oldWorld, flx, baseY, flz, _blockState('minecraft:mossy_stone_bricks'))
+    _setBlockIfValid(oldWorld, flx, baseY + 1, flz, chiseled)
+    _setBlockIfValid(oldWorld, flx, baseY + 2, flz, wallState)
     if (sign === 1) {
-      _setBlockIfValid(overworld, flx, baseY + 3, flz, wallState)
+      _setBlockIfValid(oldWorld, flx, baseY + 3, flz, wallState)
     }
   }
 
@@ -470,17 +486,17 @@ function _buildAncientRelic(server) {
   var btnX = gateX + fx * 4
   var btnZ = gateZ + fz * 4
   var btnY = baseY + 2
-  _buildPilings(overworld, btnX, baseY, btnZ)
-  _setBlockIfValid(overworld, btnX, baseY, btnZ, _blockState('minecraft:mossy_stone_bricks'))
-  _setBlockIfValid(overworld, btnX, baseY + 1, btnZ, chiseled)
-  _clearRelicColumn(overworld, btnX, baseY + 2, baseY + 5, btnZ)
+  _buildPilings(oldWorld, btnX, baseY, btnZ)
+  _setBlockIfValid(oldWorld, btnX, baseY, btnZ, _blockState('minecraft:mossy_stone_bricks'))
+  _setBlockIfValid(oldWorld, btnX, baseY + 1, btnZ, chiseled)
+  _clearRelicColumn(oldWorld, btnX, baseY + 2, baseY + 5, btnZ)
 
   var buttonBase = _blockState('minecraft:stone_button')
   if (buttonBase) {
     var btnState = buttonBase
       .setValue(_SG_BlockStateProps.ATTACH_FACE, _SG_AttachFace.FLOOR)
       .setValue(_SG_BlockStateProps.HORIZONTAL_FACING, facing.getOpposite())
-    _setBlockIfValid(overworld, btnX, btnY, btnZ, btnState)
+    _setBlockIfValid(oldWorld, btnX, btnY, btnZ, btnState)
   }
 
   // 5. Place the Milky Way Stargate & initialize its ring parts + network registration
@@ -491,16 +507,16 @@ function _buildAncientRelic(server) {
     return false
   }
   var gateState = gateBlock.defaultBlockState().setValue(_SG_BlockStateProps.HORIZONTAL_FACING, facing)
-  overworld.setBlock(gatePos, gateState, 3)
+  oldWorld.setBlock(gatePos, gateState, 3)
 
   // Invoke native setPlacedBy so SGJourney spawns all ring multiblock parts automatically
   try {
-    gateState.getBlock().setPlacedBy(overworld, gatePos, gateState, null, _SG_ItemStack.EMPTY)
+    gateState.getBlock().setPlacedBy(oldWorld, gatePos, gateState, null, _SG_ItemStack.EMPTY)
   } catch (err) {
     console.warn('[ancient_relic] setPlacedBy warning (verifying BE): ' + err)
   }
 
-  var gateBE = _getGateBE(overworld, gatePos)
+  var gateBE = _getGateBE(oldWorld, gatePos)
   if (gateBE) {
     try {
       gateBE.generate()
@@ -529,7 +545,8 @@ function _buildAncientRelic(server) {
   server.persistentData.put(RELIC_NBT_KEY, tag)
 
   console.info(
-    '[ancient_relic] Placed weathered Milky Way Stargate dais at (' + gateX + ', ' + gateY + ', ' + gateZ +
+    '[ancient_relic] Placed weathered Milky Way Stargate dais in ' + RELIC_DIM_ID +
+    ' at (' + gateX + ', ' + gateY + ', ' + gateZ +
     ') facing=' + facing.getName() + ' (spread=' + site.spread + ') | pedestal button at (' +
     btnX + ', ' + btnY + ', ' + btnZ + ')'
   )
@@ -542,7 +559,7 @@ ServerEvents.loaded(event => {
   var existing = _getRelicCoords(server)
   if (existing != null) {
     console.info(
-      '[ancient_relic] Existing Overworld relic gate at (' +
+      '[ancient_relic] Existing old_world relic gate at (' +
       existing.gatePos.x + ', ' + existing.gatePos.y + ', ' + existing.gatePos.z +
       ') facing=' + existing.facing + ' | button at (' +
       existing.buttonPos.x + ', ' + existing.buttonPos.y + ', ' + existing.buttonPos.z + ')'
@@ -550,7 +567,8 @@ ServerEvents.loaded(event => {
     return
   }
 
-  server.scheduleInTicks(40, function () {
+  // Delay 60 ticks so old_world_rules.js computes old_world_spawn first
+  server.scheduleInTicks(60, function () {
     try {
       if (_getRelicCoords(server) != null) return
       _buildAncientRelic(server)
@@ -578,7 +596,7 @@ ServerEvents.commandRegistry(event => {
         }
         ctx.source.sendSuccess(function () {
           return Component.literal(
-            'Ancient Gate (overworld): ' + coords.gatePos.x + ' ' + coords.gatePos.y + ' ' + coords.gatePos.z +
+            'Ancient Gate (old_world): ' + coords.gatePos.x + ' ' + coords.gatePos.y + ' ' + coords.gatePos.z +
             ' (facing ' + coords.facing + ') | Button: ' +
             coords.buttonPos.x + ' ' + coords.buttonPos.y + ' ' + coords.buttonPos.z
           )
@@ -643,7 +661,7 @@ function _abortDial(gate) {
 BlockEvents.rightClicked('minecraft:stone_button', event => {
   var level = event.level
   if (level.isClientSide()) return
-  if (level.dimension.toString() !== OVERWORLD_ID) return
+  if (level.dimension.toString() !== RELIC_DIM_ID) return
 
   var server = level.server
   var coords = _getRelicCoords(server)
@@ -709,11 +727,11 @@ ServerEvents.tick(event => {
   if (!_relicDial.active) return
 
   var server = event.server
-  var overworld = server.getLevel(OVERWORLD_ID)
-  if (!overworld) return
+  var oldWorld = server.getLevel(RELIC_DIM_ID)
+  if (!oldWorld) return
   _relicDial.elapsedTicks++
 
-  var gate = _getGateBE(overworld, _relicDial.gatePos)
+  var gate = _getGateBE(oldWorld, _relicDial.gatePos)
   if (!gate || _relicDial.elapsedTicks > WATCHDOG_MAX_TICKS) {
     _abortDial(gate)
     return

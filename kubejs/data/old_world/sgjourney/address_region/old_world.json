@@ -1,0 +1,18 @@
+{
+  "name": "solar_system.sgjourney.terra",
+  "point_of_origin": "sgjourney:terra",
+  "symbols": "sgjourney:terra",
+  "symbol_prefix": 1,
+  "extragalactic_address": {
+    "symbols": [1, 14, 7, 22, 30, 12, 5],
+    "randomizable": true
+  },
+  "galactic_addresses": {
+    "sgjourney:milky_way": {
+      "address": {
+        "symbols": [19, 8, 24, 3, 16, 32],
+        "randomizable": true
+      }
+    }
+  }
+}
