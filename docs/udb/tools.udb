@@ -18,3 +18,4 @@ sword|#forge:tools/swords|C|CHAIN:tool_weapon_tier_progression.js|-|m:wooden_swo
 spartan|#spartanweaponry:weapons|C|CHAIN:tool_weapon_tier_progression.js|-|sp:wooden_*|base=stone_melee,leather_ranged;all_gt_metals_active;netherite_from_platinum;25_wood_erased
 armor|#forge:armors|C|CHAIN:armor_tier_progression.js|m:turtle_helmet,m:elytra|-|base=leather;forge_plates_gtceu;no_chainmail
 cleaver|#butchery:cleaver|K|T1+:bu:*_cleaver|-|-|ytech_butchery_loot.js
+cataclysm_gear|#forge:tools/pickaxes,#forge:tools/swords,#forge:armors|K|wip_age:ca:*|ca:desert_eye,ca:necklace_of_the_desert|ca:*_eye(7_non_desert_5layer_erased)|bone_reptile_*,black_steel_*,cursium_*,ignitium_*,sturdy_boots_gated_wip_age

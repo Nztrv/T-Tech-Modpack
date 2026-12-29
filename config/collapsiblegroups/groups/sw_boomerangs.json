@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sw_boomerangs",
+  "name": {
+    "translate": "collapsible_groups.group.sw_boomerangs",
+    "fallback": "Spartan Boomerangs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "item_path_ends_with": "_boomerang"
+      }
+    ]
+  }
+}

@@ -29,3 +29,5 @@ naquadria|T6|NW:gt,EN:gt|-|g:naquadria|AU|sg:naquadria_ore,sg:deepslate_naquadri
 trinium|T6|NW:gt,EN:gt|-|g:trinium|AU|sg:trinium_ore,sg:deepslate_trinium_ore,sg:nether_trinium_ore,sg:raw_trinium,sg:trinium_ingot,sg:trinium_nugget,sg:trinium_block,sg:trinium_rod
 salt|T3|NW:gt|-|g:salt|AU|bu:salt(wip_age;wg=off)
 sulfur|T3|NW:gt|-|g:sulfur|AU|bu:sulfur_ore(wg=off),bu:deepslate_sulfur_ore(wg=off)
+ancient_metal|T1|NO|i,n,b=ca|-|KJS|-
+remnant_sigil|T1|NO|token=kubejs:remnant_sigil|-|KJS|gate:ancient_remnant(1x_killedByPlayer)

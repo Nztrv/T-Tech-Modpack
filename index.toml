@@ -17,6 +17,274 @@ file = "config/almostunified/unify.json"
 hash = "a2fac3f72345caed119ec8d73a02907275520c3537eb7be41961b9c6d656a215"
 
 [[files]]
+file = "config/cataclysm-common.toml"
+hash = "7886a5bb41f40bdfa4ba0e1bfc1d9d41a4852ddb2e0c3a30db09447caf522388"
+
+[[files]]
+file = "config/collapsiblegroups/collapsiblegroups.toml"
+hash = "bf5f22fa18ba6fcdaaca216662db97c59adc3356282b1503d299d8649c79981b"
+
+[[files]]
+file = "config/collapsiblegroups/groups/botania_double_flowers.json"
+hash = "a44da07d1b7fc802db7e56059b7728abb2cabb2770074e65c53486daec903880"
+
+[[files]]
+file = "config/collapsiblegroups/groups/botania_floating_flowers.json"
+hash = "e016fcefb74c4fce0db0a618b2dfb23ab45ab86dfbcf6aec1b6f310f2cb01294"
+
+[[files]]
+file = "config/collapsiblegroups/groups/botania_mushrooms.json"
+hash = "e605d440e12d3ef995839fe36ec8028075a0f6c106879838d4c8d20b1577ac95"
+
+[[files]]
+file = "config/collapsiblegroups/groups/botania_mystical_flowers.json"
+hash = "8520faf56dd5f6439c8a46625d164b77d7f66fa512fd228b7c1a7002f11b96af"
+
+[[files]]
+file = "config/collapsiblegroups/groups/botania_petal_blocks.json"
+hash = "13ae03fe72de901b31ccc12645d6c234b90b62045d0a62fa501520359b4d9df4"
+
+[[files]]
+file = "config/collapsiblegroups/groups/botania_petals.json"
+hash = "12d267d494a67f72ac90ff7e634196f60c6e5823d73a7f1ebaa3f400e70fb3a2"
+
+[[files]]
+file = "config/collapsiblegroups/groups/cataclysm_pyramid_blocks.json"
+hash = "ce112021f87b02a77ad85213ab195e486431a01b319050265c84cbd6f4a1b842"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fd_cabinets.json"
+hash = "17ab6e28136f35f565d0690f36ba889d769555136e7296372adff73a7fd7207c"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fd_canvas_signs.json"
+hash = "16abd45016e4cc2338a1b00ee55ace825a2590dbcc865a2cb9479b1821c95f5d"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fd_crates.json"
+hash = "e4d5dedefe02dc8987cf950dc3aa15e228d6565517d3ca3b71df34f9640992ab"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fd_hanging_canvas_signs.json"
+hash = "12849cd88c7ea7200992104b572bb5e71ad4b2f02e2cb2299af6431c9428da01"
+
+[[files]]
+file = "config/collapsiblegroups/groups/gt_fluids.json"
+hash = "1ebd465a2fda6dcb97012de039a01cf062c4043c4f9d1fbd785cf06295e56d46"
+
+[[files]]
+file = "config/collapsiblegroups/groups/gt_gases.json"
+hash = "3573012f51c90572e5fe4c44b23bd8e5e7cf68940b59afb985d083e4d2259125"
+
+[[files]]
+file = "config/collapsiblegroups/groups/gt_plasmas.json"
+hash = "f798a1b8658877506637b7d4a4a21e1394b6a138a6de3097fbefdd1dec515d70"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgjourney_dhds.json"
+hash = "761949576702f663ccbaa8fb007ed3ea516447870bfd3fa1a8c4dab74e074a67"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgjourney_naquadah_blocks.json"
+hash = "6a4d98f610f081381338720e990a8ede0487f5df70db65b2e0bd9581bd64f1f5"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgjourney_sandstone_decor.json"
+hash = "1351dca51cf5b7ce7633043571b99abaf1aa29b1ff11fce98046b3cd0c0922cf"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgjourney_stargate_blocks.json"
+hash = "40fb5f7e3f0d7b8de36e375cb869c76afc7b7eb8ffbb85c06204733a0c50df6f"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ss_basic_barrels.json"
+hash = "fd101a28fb9fb491b3a0abb9072a493569008e6777ba46cb89de82054beaaacb"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ss_basic_chests.json"
+hash = "aee114053af436b40f3bdc47928c20557031f60230638190a2dc55631a9c0450"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ss_copper_barrels.json"
+hash = "9e972bacf49f79996002cb30c7e57230e9e505e9857d395ef12b916d4198f878"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ss_copper_chests.json"
+hash = "684cb1f467de0f7af1313c30d312a798d69099f2df9fd10302bbf8ccc19bf5f6"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ss_iron_barrels.json"
+hash = "ae598c8ea8211e3f37a4ce68d324556f277a055b0ebec62cd53e8d5cd1955a7f"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ss_iron_chests.json"
+hash = "ae379fb10a81936708c51c354718c026e88a017764e86f8fa96ad6fbf7fccf40"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_ammo.json"
+hash = "f050fc9060b4ff038fa45141f1e4d89f4722b004578081ac82a924978f4b772b"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_battle_hammers.json"
+hash = "0899d2917ba9e31872cd6310c225a2dab90513b3da78485ca20cbcac04fce903"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_battleaxes.json"
+hash = "5202c597f5ae2cb5af30a1d1fff0238fc81418c6939cbd884bb13a3749144dd0"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_boomerangs.json"
+hash = "5acdac23c853a82274ca371330f39403b227c3b57bdde069f32587c1d9be52cf"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_daggers.json"
+hash = "c3714585c2c1dea0231714f459c26201dc12e17434bb3bb49f41b79d5d246dc4"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_flanged_maces.json"
+hash = "ca895c8d135db6facf0d8145e272bc36c40ec098c5d2bc14b7243d3759093cc4"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_glaives.json"
+hash = "8144ae31502e70bd5733ea726db8eae0f24b29d1725d93e29f75c1860e482354"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_greatswords.json"
+hash = "28e03231a1d49aacd8204869c32bb55d186f9a11503d5945bf00eb9190fd70e3"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_halberds.json"
+hash = "699de4e04d65a7cd7e6241323f24ddea2b00536e0def1ab595158857f78a00cf"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_heavy_crossbows.json"
+hash = "752fd69813fec501cc55606a1be1b88ec4e781a091ab009712c8b82b7cd65296"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_javelins.json"
+hash = "2276899f7319f2f4a5388d782d08fb1c3ad72d2513307403f81c13595db0fe8c"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_katanas.json"
+hash = "43aab0c6a96d6e1fda13e7ba8a5f986b99f036d6bf93b32b1631c18e3cc3fc41"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_lances.json"
+hash = "85121126c66c35758bc5d4e61a031aeb0ee4383deb560da45224b33bfcbeb9d6"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_longbows.json"
+hash = "c13eae98844ffce1e8dc266d3bf77b94ce696ee78a65b7cc5756754a02ed3037"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_longswords.json"
+hash = "b8805a85d4b02376f254b0be55983a3c59409755bb92cd444554e39ff620f290"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_parrying_daggers.json"
+hash = "873d296e42bcdb101f0d8e9a3aa444bbcfa76e0e26f067b426c5c59a4ae34cf3"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_pikes.json"
+hash = "f5928f4d45a3487d22404fc65d5fcedf5bf447be11e2e6d0f479898a47e19e7c"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_quarterstaffs.json"
+hash = "b9077ee8c843226311ccdf0a8d889022c91fa6c2d7c67fd0e23d7668f1766e9d"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_rapiers.json"
+hash = "a8f386007e9872f583649c80c8e024fc6327dfd18a36567effeee8066ec9bd6a"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_sabers.json"
+hash = "8f5a4497bedde528f70e497395d7befa40c190252b3e135f23784fd9ffeab825"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_scythes.json"
+hash = "9eadefd8dd1b83f5e45bc6899e69c8334bdce74b1bf07fc31e5f5fdfc928fbef"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_spears.json"
+hash = "e4dae1efbf39dae3a76f3e3e834592f7c6d036e45dc7bedca57d3070483642da"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_throwing_knives.json"
+hash = "a3b5ccd8bcb06332625c84d2f2ef22a41771bd32fa777e8237355fdfc6d12090"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_tomahawks.json"
+hash = "db3ccf79e7b5327d932b56a63f886d8c4080fd1df9fdde3359b02ed3b5a7910c"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sw_warhammers.json"
+hash = "3581c958fd4f29acdbde9d802444c5ef26e06bde47afec8bde55afe0cb061099"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_boats.json"
+hash = "bbce3da01f85f2df25f739cd3552d77b30dde80b86bb64ffe5bc77f6bfbdb8c8"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_copper_blocks.json"
+hash = "b515d684539b85fb7a048ddd15b0028467ea68dbd68076b5b7c7301646d47270"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_doors.json"
+hash = "fddffc41571b7af5e99ee58b8ee816b37b0c63676ffa41e8922488b482283cd5"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_dyes.json"
+hash = "628ed695daea1270a4aabb575e67d3d805f8f97f80c7c6a63bebc2579212c141"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_fence_gates.json"
+hash = "d0ef4ad8cc96e7927a5be8ef14f948ccf90d34c2ab1e37dd69fbb17d9947f177"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_fences.json"
+hash = "dfe35f63afa61cb799e858ebac524023dfd2968c637dc6b237ce61c86bbb9429"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_hanging_signs.json"
+hash = "04ec80bb23c7d6c82fe652c20d2a31429a9ddb7826fb6ea41277555453522769"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_signs.json"
+hash = "d004a15f9649acfd28806ea80e623230591b9e77db2d53f949c19bde51c93d3b"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_slabs.json"
+hash = "ec1c6a1911911ded86317bcd03c6f27af307917a5bd2f6b5a99a88a14d2ac313"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_spawn_eggs.json"
+hash = "2bbfc8c56bfbcb65d11d38bdb86e53d562b784b70388d19ca01cf72000dea2c0"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_stairs.json"
+hash = "cbe99efbd13a1af439a6a607e9ca661845c05325b3d517131ec55591523effbf"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_trapdoors.json"
+hash = "e94f65f85c4b50218b5f5a9ba6bacc12ae89c92fd702fe87af52a9ad464b1bdf"
+
+[[files]]
+file = "config/collapsiblegroups/groups/vanilla_walls.json"
+hash = "2c3473c5eb002bb9431e4ca9cc210d1728114f6cbfead49115b7a6b51031ae67"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ytech_drying_racks.json"
+hash = "fdc85f2afe747c055367d1173c995875df756fd2ecb2cda9a7ecaf6e9d5b75eb"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ytech_spawn_eggs.json"
+hash = "0364de6ca322ad498b13b9557dad5ff44562ad727cc1c47bbf0fdd576325f429"
+
+[[files]]
+file = "config/collapsiblegroups/groups/ytech_tanning_racks.json"
+hash = "07fda0a1efd7b37948c574bbf6ff30d977cdb92f9fe4290ab8b4fd59aeed288d"
+
+[[files]]
 file = "config/hardcore_torches-common.toml"
 hash = "2ca6d9a21ac4715e3be7e3da6796e00b4be945374a33603c7a546c0dea470957"
 
@@ -45,6 +313,10 @@ file = "defaultconfigs/sophisticatedbackpacks-server.toml"
 hash = "f3975effe78b0f395f67ceae0abedd59c8ebe3f85f007e782d5ae20a1cf468c4"
 
 [[files]]
+file = "docs/CATACLYSM_BALANCE.md"
+hash = "ec62223195f2b8b2a893efe6b542d608b10e4330e1d5aa07c19f64d9e0812473"
+
+[[files]]
 file = "docs/STORAGE_PROGRESSION.md"
 hash = "aca471aab23bbc79f8722039d4c5b491ab19ac7e2cd43401779efb1e83789336"
 
@@ -54,7 +326,11 @@ hash = "51773249d9e9484545100aecb6a208191be6e62c9663830c67d4da174184696f"
 
 [[files]]
 file = "kubejs/assets/emi/index/stacks/hidden_progression_items.json"
-hash = "96b3f7e6281dadb2896b50dfef078a1a607f0ac87087f8e03611743194c73bc8"
+hash = "d2b62439058b874cdef2753b042ca96b650c3f1dfec404cc9041349f3f8af16a"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/remnant_sigil.png"
+hash = "a5fb29217ca2a550966ad81b6da1bbb0fff0b7bce98a7e15978add7df97f8dbd"
 
 [[files]]
 file = "kubejs/client_scripts/ftbchunks_spawn_fix.js"
@@ -62,7 +338,7 @@ hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
 file = "kubejs/client_scripts/hide_removed_progression_items.js"
-hash = "347ab5aa951e96a6af45b869b1d873d34b7f65bb182fce32d2a71fc4ed063262"
+hash = "6c09b72db79be01584310c301bf16e6eb072416bbb3a62a87e5e7c0954d3a7ef"
 
 [[files]]
 file = "kubejs/client_scripts/jei_stage_recipe_filter.js"
@@ -79,6 +355,114 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/butchery/forge/biome_modifier/sulfuroregeneration_biome_modifier.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/amethyst_crab_spawn.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/deeplings_spawn.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ancient_factory_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/burning_arena_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json"
+hash = "0545e316aeb4629a8e031eb183b482388edf438fd7686aedadd03df88b2bec30"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/soul_black_smith_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/sunken_city_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/koboleton_spawn.json"
+hash = "0545e316aeb4629a8e031eb183b482388edf438fd7686aedadd03df88b2bec30"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/structure/berserker_spawn.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/structure_set/cursed_pyramid_avoid.json"
+hash = "9793b2012bb357c8510b41fad8de0044c8ca5b8e536e424f0ab258d992f4fb2e"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure/amethyst_nest.json"
+hash = "2c1c5b65e0090dbe5d6a026269454d9a6141e120f65527837b3c6f0b8c60f7a3"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure/desert_occupied_village.json"
+hash = "83eec1e98a996919091ac5b3428027dbed34da237f2f84ec1e4f9a2ba2e238a9"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure/desert_site.json"
+hash = "17ba0f893d995f1c4f6e61bc8c14109597a04c76346a3aead6cb99df8811a3fa"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/abandoned_structures.json"
+hash = "b7109f0c4b7cad293be89c40c1a337f199350d9526bdcf164130b6bd8ac52590"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/acropolis.json"
+hash = "338623caf9c80bc68c26e69a5cc984b0606087830a554c81b60dff1fa26438e2"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/amethyst_nest.json"
+hash = "44c74bc2c913558ce3988d3dc2149582054dcda4b2a0c26e316a20f5ad6e49c3"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/ancient_factory.json"
+hash = "9999026987502e5a6f6fcb50d5877f4e494df257bd4af6e65603c4ad6452625d"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/burning_arena.json"
+hash = "4133a45ab5b69385c6585a70bbe367ed539cf1d5dceb922899a349b9438f118d"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/cursed_pyramid.json"
+hash = "46e99ed6aacd292fd622c44f7f77828f591ea54ccfa8541021fa1183d37e335e"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/desert_structures.json"
+hash = "79fd7f96e8920bd5f1a4b22fc48c06f2e115cc53b32116b7831096a76eb31e8f"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/frosted_prison.json"
+hash = "172f4746079b407ff9441dfa424e403333e52ce6eddbb933c011b4a3c58d5264"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/ruined_citadel.json"
+hash = "ed3b8420309f391e16523bfeedb9b2610805df3595f10c380ca06ce11820a3e8"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/soul_black_smith.json"
+hash = "ecce4b489e28235bd59fc3c78158239660e81f2a7ccf5a63612291e5ce579c52"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/sunken_city.json"
+hash = "60c7de74e3653f46a79ca4a8a8c4be97065a87f7912a407e13e10476876aec6a"
 
 [[files]]
 file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
@@ -257,8 +641,16 @@ file = "kubejs/data/old_world/worldgen/placed_feature/ore_redstone_beta.json"
 hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
 
 [[files]]
+file = "kubejs/server_scripts/balance/cataclysm_copper_scaling.js"
+hash = "0443304d8f19c36e3d384ba2cc2a52c657246b329f6ed792d732b1a60d2d32d9"
+
+[[files]]
 file = "kubejs/server_scripts/compat/ytech_butchery_loot.js"
 hash = "975ed74eb2a4138b2f516a38fabb9b8747e78c8a79090a836f4204ef03191637"
+
+[[files]]
+file = "kubejs/server_scripts/loot/cataclysm_boss_drops.js"
+hash = "05f2624078eeb09d9c99cb71b224f71a384a0805e815afe06348d3df5b62e449"
 
 [[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
@@ -282,7 +674,7 @@ hash = "01e801038414d2bd60e6da0fda88e64888b103798d651af2ebe13630da153b56"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "b90f4775bb3323101f2c04fb1880015aa0aa65aa2d0e2e5255e3ad34c71e5531"
+hash = "6aa3b0ce80c5afedbe91710338db30a6c826de30c59068ef8510c43978dc3f1b"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
@@ -315,6 +707,10 @@ hash = "85e1c3272162199ab1df2a0cdd2d7dafe33517d0b13dd7bdc214c7f5e48fb492"
 [[files]]
 file = "kubejs/startup_scripts/progression_anvil_block.js"
 hash = "e83b532e087802d01b8db9320ca5c924e094a05e9a257bacc4a41b78c75436c5"
+
+[[files]]
+file = "kubejs/startup_scripts/progression_items.js"
+hash = "111c057fbf00ce2ecaf314a9641ece1092ce6c533a4543311975f24c29edbba6"
 
 [[files]]
 file = "kubejs/startup_scripts/storage_progression_items.js"
@@ -507,6 +903,11 @@ metafile = true
 [[files]]
 file = "mods/cobweb.pw.toml"
 hash = "dc051a5b15f851b06f913b2522d327b1ebd5b0421275f19950529b4bac89c62a"
+metafile = true
+
+[[files]]
+file = "mods/collapsible-groups.pw.toml"
+hash = "d3f0b9b8f386e289e50a8caf2d113bb3af0c8210bfee0d8aea483909d740bd2e"
 metafile = true
 
 [[files]]
@@ -805,6 +1206,11 @@ hash = "9ec37ad87c0c174bdafe7d52fc98f96b83aaef0ad42ae59e196655d3d784f31f"
 metafile = true
 
 [[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "dfdd246954f9bcfbff66668558b17ba5b3e75a12ba6031c441750a472670fbd8"
+metafile = true
+
+[[files]]
 file = "mods/larrys-copper-hopper.pw.toml"
 hash = "d0db57e820d627b70ae28acb1508eecfa74c216d40ae5687c8634fd91e20b1c6"
 metafile = true
@@ -817,6 +1223,11 @@ metafile = true
 [[files]]
 file = "mods/libx.pw.toml"
 hash = "5f92ea3a89a013d4a004e1a391ee00dad45715d46e002210a5692b87ef324815"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "f3b6b7cd660a91a34a4e18010c9eaacaeb7ff306cadfee14431fa25a15b041ec"
 metafile = true
 
 [[files]]

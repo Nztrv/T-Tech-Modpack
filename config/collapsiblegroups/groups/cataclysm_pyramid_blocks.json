@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "cataclysm_pyramid_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.cataclysm_pyramid_blocks",
+    "fallback": "Cursed Pyramid Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "any": [
+      {
+        "type": "item",
+        "id": "cataclysm:polished_sandstone"
+      },
+      {
+        "type": "item",
+        "id": "cataclysm:stone_pillar"
+      },
+      {
+        "type": "item",
+        "id": "cataclysm:chiseled_stone_brick_pillar"
+      },
+      {
+        "type": "item",
+        "id": "cataclysm:sandstone_falling_trap"
+      },
+      {
+        "type": "item",
+        "id": "cataclysm:sandstone_ignite_trap"
+      },
+      {
+        "type": "item",
+        "id": "cataclysm:sandstone_poison_dart_trap"
+      },
+      {
+        "type": "item",
+        "id": "cataclysm:cursed_tombstone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_copper_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_copper_blocks",
+    "fallback": "Copper Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "item_path_contains": "copper"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "id": "minecraft:copper_ore"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:deepslate_copper_ore"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:raw_copper"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:copper_ingot"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

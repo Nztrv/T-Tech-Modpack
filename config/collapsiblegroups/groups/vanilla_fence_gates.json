@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_fence_gates",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_fence_gates",
+    "fallback": "Fence Gates"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "type": "item",
+        "tag": "minecraft:fence_gates"
+      }
+    ]
+  }
+}

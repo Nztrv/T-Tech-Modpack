@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sgjourney_stargate_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.sgjourney_stargate_blocks",
+    "fallback": "Stargate Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sgjourney"
+      },
+      {
+        "item_path_contains": "stargate"
+      }
+    ]
+  }
+}

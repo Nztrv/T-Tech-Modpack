@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "sw_daggers",
+  "name": {
+    "translate": "collapsible_groups.group.sw_daggers",
+    "fallback": "Spartan Daggers"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "item_path_ends_with": "_dagger"
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_parrying_dagger"
+        }
+      }
+    ]
+  }
+}

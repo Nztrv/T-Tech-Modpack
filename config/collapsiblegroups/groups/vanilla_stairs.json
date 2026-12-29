@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_stairs",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_stairs",
+    "fallback": "Stairs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "type": "item",
+        "tag": "minecraft:stairs"
+      }
+    ]
+  }
+}

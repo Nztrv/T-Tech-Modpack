@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "sgjourney_naquadah_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.sgjourney_naquadah_blocks",
+    "fallback": "SG Naquadah Decor"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sgjourney"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "cut_naquadah"
+          },
+          {
+            "item_path_starts_with": "chiseled_naquadah"
+          }
+        ]
+      }
+    ]
+  }
+}

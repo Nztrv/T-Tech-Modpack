@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_boats",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_boats",
+    "fallback": "Boats"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "type": "item",
+        "tag": "minecraft:boats"
+      }
+    ]
+  }
+}

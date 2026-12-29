@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_spawn_eggs",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_spawn_eggs",
+    "fallback": "Spawn Eggs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "item_path_ends_with": "_spawn_egg"
+      }
+    ]
+  }
+}

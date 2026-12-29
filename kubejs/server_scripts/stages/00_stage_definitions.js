@@ -81,6 +81,30 @@ const YTECH_STONE_TIN_IDS = [
   'ytech:tin_mortar_and_pestle', 'ytech:tin_shears'
 ]
 
+// Copper-Age / Abydos Cursed Pyramid carve-outs (unlocked in stone_age; excluded from wip_age)
+const STONE_AGE_ABYDOS_CATACLYSM_IDS = [
+  'kubejs:remnant_sigil',
+  'cataclysm:desert_eye',
+  'cataclysm:necklace_of_the_desert',
+  'cataclysm:koboleton_bone',
+  'cataclysm:kobolediator_skull',
+  'cataclysm:remnant_skull',
+  'cataclysm:music_disc_ancient_remnant',
+  'cataclysm:sandstorm_in_a_bottle',
+  'cataclysm:ancient_metal_ingot',
+  'cataclysm:ancient_metal_nugget',
+  'cataclysm:ancient_metal_block',
+  'cataclysm:unbreakable_skull',
+  'cataclysm:vitality_ankh',
+  'cataclysm:polished_sandstone',
+  'cataclysm:stone_pillar',
+  'cataclysm:chiseled_stone_brick_pillar',
+  'cataclysm:sandstone_falling_trap',
+  'cataclysm:sandstone_ignite_trap',
+  'cataclysm:sandstone_poison_dart_trap',
+  'cataclysm:cursed_tombstone'
+]
+
 const BUTCHERY_WIP_SALT_SULFUR_IDS = [
   'butchery:salt', 'butchery:salt_block',
   'butchery:salt_formation_base', 'butchery:salt_formation_frustum',
@@ -497,10 +521,12 @@ ServerEvents.loaded(() => {
     var disabledSophisticatedSkipUpgrades = collectExplicitItems(global.removedSophisticatedSkipUpgrades)
     var erasedUnificationList = global.erasedUnificationItems || []
     var disabledUnificationItems = collectExplicitItems(erasedUnificationList)
+    var disabledCataclysmEyeItems = collectExplicitItems(global.erasedCataclysmEyes || [])
     var disabledItems = dedupeItems([].concat(
       disabledSpartanItems,
       disabledSophisticatedSkipUpgrades,
       disabledUnificationItems,
+      disabledCataclysmEyeItems,
       collectExplicitItems(['ytech:antler_pickaxe', 'minecraft:wooden_sword'])
     ))
     restrictItemList('stage_disabled_progression_items', 'disabled_items', disabledItems)
@@ -699,13 +725,18 @@ ServerEvents.loaded(() => {
     }
     var wipNamespaces = Object.keys(wipNamespaceSet).sort()
 
+    var stoneAgeAbydosCataclysmItems = collectExplicitItems(STONE_AGE_ABYDOS_CATACLYSM_IDS)
+    restrictItemList('stage_stone_age_abydos_cataclysm', 'stone_age', stoneAgeAbydosCataclysmItems)
+
     var questBookList = collectExplicitItems(['ftbquests:book'])
     var wipExcludedItems = dedupeItems([].concat(
       questBookList,
       gtceuPrimitiveItems,
       gtceuStoneItems,
       gtceuBronzeItems,
-      gtceuIronItems
+      gtceuIronItems,
+      stoneAgeAbydosCataclysmItems,
+      disabledCataclysmEyeItems
     ))
     if (wipNamespaces.length > 0) {
       var wipModsRestriction = AStages.addRestrictionForMod('stage_wip_age_mods', 'wip_age', wipNamespaces)
@@ -735,7 +766,7 @@ ServerEvents.loaded(() => {
     restrictDim('stage_dim_bloodmagic_dungeon', 'wip_age', 'bloodmagic:dungeon')
     restrictDim('stage_dim_mahoutsukai_marble', 'wip_age', 'mahoutsukai:reality_marble')
     restrictDim('stage_dim_woot_drop_sim', 'wip_age', 'woot_revived:drop_simulator')
-    restrictDim('stage_dim_sg_abydos', 'wip_age', 'sgjourney:abydos')
+    restrictDim('stage_dim_sg_abydos', 'stone_age', 'sgjourney:abydos')
     restrictDim('stage_dim_sg_athos', 'wip_age', 'sgjourney:athos')
     restrictDim('stage_dim_sg_cavum_tenebrae', 'wip_age', 'sgjourney:cavum_tenebrae')
     restrictDim('stage_dim_sg_chulak', 'wip_age', 'sgjourney:chulak')

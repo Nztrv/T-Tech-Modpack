@@ -20,6 +20,9 @@ polymorph|0.49.11|INF|no|no|-
 ftbquests|2001.4.22|INF|no|no|00_stage_definitions.js
 respawn|1.0.0.1|INF|no|no|defaultconfigs/respawn-server.toml,old_world_rules.js
 cpapireforged|1.0.2|INF|no|no|old_world_portal.js
+lionfishapi|3.0|INF|no|no|-
+collapsible_groups|2.1.1|INF|no|no|config/collapsiblegroups/collapsiblegroups.toml,config/collapsiblegroups/groups/*.json
+cataclysm|3.31|ONB|off:tags+spawns|abydos:cursed_pyramid_only|config/cataclysm-common.toml,kubejs/data/cataclysm/*,cataclysm_copper_scaling.js,cataclysm_boss_drops.js,progression_items.js,00_stage_definitions.js
 gtceu|7.5.3|AUD|ow_risk:oil,stone_blob|vein_canon|wip_age;early_carveouts_in_00_stage_definitions.js,early_material_and_tool_unification.js
 ae2|15.4.12|AUD|no_bm|meteorite|wip_age;priorityOverrides:certus,fluix
 appbot|1.5.2|AUD|no|no|wip_age
@@ -50,4 +53,4 @@ gateways_to_eternity_mg|1.1.0|AUD|no|no|wip_age
 lostcities|7.5.13|AUD|ow_risk:lostcities,spheres|dim:lostcity|wip_age;dim_gated
 utilitarian|0.9.1|AUD|no|no|wip_age
 utilitix|0.8.29|AUD|no|no|wip_age
-@LIB_SKIP count=107 total_manifests=158 scope=libs,perf,ui,qol,client_addons
+@LIB_SKIP count=107 total_manifests=161 scope=libs,perf,ui,qol,client_addons

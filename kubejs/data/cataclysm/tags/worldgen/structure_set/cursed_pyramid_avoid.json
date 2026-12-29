@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "sgjourney:stargate_temple",
+    "sgjourney:cartouche",
+    "sgjourney:city",
+    "sgjourney:goauld_temple",
+    "minecraft:villages"
+  ]
+}

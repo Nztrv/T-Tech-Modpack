@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_copper_barrels",
+  "name": {
+    "translate": "collapsible_groups.group.ss_copper_barrels",
+    "fallback": "Copper Barrels"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:copper_barrel"
+  }
+}

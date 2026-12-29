@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sw_greatswords",
+  "name": {
+    "translate": "collapsible_groups.group.sw_greatswords",
+    "fallback": "Spartan Greatswords"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "item_path_ends_with": "_greatsword"
+      }
+    ]
+  }
+}

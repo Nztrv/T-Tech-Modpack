@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "gt_plasmas",
+  "name": {
+    "translate": "collapsible_groups.group.gt_plasmas",
+    "fallback": "GT Plasmas"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "fluid",
+        "namespace": "gtceu"
+      },
+      {
+        "type": "fluid",
+        "tag": "forge:plasma"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "sw_ammo",
+  "name": {
+    "translate": "collapsible_groups.group.sw_ammo",
+    "fallback": "Spartan Arrows & Bolts"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_arrow"
+          },
+          {
+            "item_path_ends_with": "_bolt"
+          }
+        ]
+      }
+    ]
+  }
+}

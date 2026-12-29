@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sw_heavy_crossbows",
+  "name": {
+    "translate": "collapsible_groups.group.sw_heavy_crossbows",
+    "fallback": "Spartan Heavy Crossbows"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "item_path_ends_with": "_heavy_crossbow"
+      }
+    ]
+  }
+}

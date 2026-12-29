@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_basic_chests",
+  "name": {
+    "translate": "collapsible_groups.group.ss_basic_chests",
+    "fallback": "Basic Chests"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:chest"
+  }
+}

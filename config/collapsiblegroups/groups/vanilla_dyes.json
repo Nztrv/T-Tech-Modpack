@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_dyes",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_dyes",
+    "fallback": "Dyes"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "type": "item",
+        "tag": "forge:dyes"
+      }
+    ]
+  }
+}

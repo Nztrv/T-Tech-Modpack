@@ -1,0 +1,13 @@
+name = "Collapsible Groups (JEI/EMI)"
+filename = "collapsible_groups-forge-1.20.1-2.1.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "6c651034219de2e1efd75cfbd2ef214208a70711"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10464186
+project-id = 1495382

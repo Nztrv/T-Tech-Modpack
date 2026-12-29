@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sgjourney_sandstone_decor",
+  "name": {
+    "translate": "collapsible_groups.group.sgjourney_sandstone_decor",
+    "fallback": "SG Sandstone Decor"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sgjourney"
+      },
+      {
+        "item_path_contains": "sandstone"
+      }
+    ]
+  }
+}

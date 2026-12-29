@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_signs",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_signs",
+    "fallback": "Signs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "type": "item",
+        "tag": "minecraft:signs"
+      }
+    ]
+  }
+}

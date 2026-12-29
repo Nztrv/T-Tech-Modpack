@@ -1,0 +1,20 @@
+[defaultGroups]
+	# Master switch for all built-in default groups (vanilla colors, generic, AE2, GTCEu, etc.).
+	enabled = true
+	disabledCategories = []
+
+[ui]
+	showCategorySidebar = true
+	showManagerButton = true
+	showGroupBackgrounds = true
+	searchUngroupSmallGroups = true
+	searchUngroupThreshold = 5
+	collapsedGroupBackgroundColor = "#24FFFFFF"
+	expandedGroupBackgroundColor = "#24FFFFFF"
+	groupNameColor = "#FFAA00"
+	expandedGroupBorderColor = "#66FFFFFF"
+
+[debug]
+	enableTimingLogs = false
+	verifyStartupIndex = false
+	verifyEditorPreviewIndex = false

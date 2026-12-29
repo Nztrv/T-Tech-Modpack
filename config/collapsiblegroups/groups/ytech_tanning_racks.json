@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ytech_tanning_racks",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_tanning_racks",
+    "fallback": "YTech Tanning Racks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "item_path_ends_with": "_tanning_rack"
+      }
+    ]
+  }
+}

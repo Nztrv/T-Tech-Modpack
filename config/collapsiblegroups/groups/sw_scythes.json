@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sw_scythes",
+  "name": {
+    "translate": "collapsible_groups.group.sw_scythes",
+    "fallback": "Spartan Scythes"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "item_path_ends_with": "_scythe"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_basic_barrels",
+  "name": {
+    "translate": "collapsible_groups.group.ss_basic_barrels",
+    "fallback": "Basic Barrels"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:barrel"
+  }
+}

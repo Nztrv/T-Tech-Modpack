@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_walls",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_walls",
+    "fallback": "Walls"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "type": "item",
+        "tag": "minecraft:walls"
+      }
+    ]
+  }
+}

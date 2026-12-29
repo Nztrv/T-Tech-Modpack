@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "sw_warhammers",
+  "name": {
+    "translate": "collapsible_groups.group.sw_warhammers",
+    "fallback": "Spartan Warhammers"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "spartanweaponry"
+      },
+      {
+        "item_path_ends_with": "_warhammer"
+      }
+    ]
+  }
+}
