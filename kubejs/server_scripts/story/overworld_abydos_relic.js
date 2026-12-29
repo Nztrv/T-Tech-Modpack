@@ -40,8 +40,10 @@ const FALLBACK_ABYDOS_SYMBOLS = [26, 6, 14, 31, 11, 29, 0]
 const DIAL_ENERGY_BUFFER = 300000 // Covers 100k interstellar connect + sustain margin
 const WATCHDOG_MAX_TICKS = 900    // 45s safety abort if interrupted
 
-const RELIC_SEARCH_RADIUS = 160
-const RELIC_SEARCH_STEP = 12
+const RELIC_SEARCH_RADIUS_NEAR = 96
+const RELIC_SEARCH_STEP_NEAR = 8
+const RELIC_SEARCH_RADIUS_FAR = 160
+const RELIC_SEARCH_STEP_FAR = 12
 const RELIC_SAMPLE_OFFSETS = [-6, -3, 0, 3, 6]
 const RELIC_CARDINAL_DIRS = [
   _SG_Direction.NORTH,
@@ -83,11 +85,17 @@ function _setBlockIfValid(level, x, y, z, state) {
   level.setBlock(new _SG_BlockPos(x, y, z), state, 3)
 }
 
+function _blockIdOf(state) {
+  if (!state) return ''
+  var key = _SG_ForgeRegistries.BLOCKS.getKey(state.block)
+  return key ? String(key) : ''
+}
+
 function _isSolidNaturalGround(state) {
   if (!state || state.isAir()) return false
   if (!state.blocksMotion()) return false
   if (!state.fluidState.isEmpty()) return false
-  var id = state.block.id
+  var id = _blockIdOf(state)
   if (
     id === 'minecraft:ice' ||
     id === 'minecraft:packed_ice' ||
@@ -107,10 +115,10 @@ function _getSurfaceY(level, x, z) {
 }
 
 function _getRelicCoords(server) {
-  var data = server.persistentData
-  if (!data.contains(RELIC_NBT_KEY)) return null
+  var data = server ? server.persistentData : null
+  if (!data || !data.contains(RELIC_NBT_KEY)) return null
   var tag = data.getCompound(RELIC_NBT_KEY)
-  if (!tag.getBoolean('initialized')) return null
+  if (!tag || !tag.getBoolean('initialized')) return null
   return {
     gatePos: new _SG_BlockPos(tag.getInt('gateX'), tag.getInt('gateY'), tag.getInt('gateZ')),
     buttonPos: new _SG_BlockPos(tag.getInt('btnX'), tag.getInt('btnY'), tag.getInt('btnZ')),
@@ -181,39 +189,44 @@ function _evaluateCandidateSite(level, cx, cz, maxSpread) {
   return { cx: cx, cz: cz, spread: spread, score: score }
 }
 
+function _searchRing(level, minR, maxR, step, maxSpread) {
+  var best = null
+  var r = minR
+  for (r = minR; r <= maxR; r += step) {
+    if (r === 0) {
+      var c0 = _evaluateCandidateSite(level, 0, 0, maxSpread)
+      if (c0 && (!best || c0.score < best.score)) best = c0
+      continue
+    }
+    var d = 0
+    for (d = -r; d <= r; d += step) {
+      var pts = [
+        [d, -r], [d, r],
+        [-r, d], [r, d]
+      ]
+      var k = 0
+      for (k = 0; k < pts.length; k++) {
+        var cand = _evaluateCandidateSite(level, pts[k][0], pts[k][1], maxSpread)
+        if (cand && (!best || cand.score < best.score)) best = cand
+      }
+    }
+    if (best && best.spread <= 2 && r >= 32) return best
+  }
+  return best
+}
+
 function _findBestRelicSite(level) {
   var passes = [5, 8, 12]
   var p = 0
   var best = null
 
   for (p = 0; p < passes.length; p++) {
-    var maxSpread = passes[p]
-    var r = 0
-    for (r = 0; r <= RELIC_SEARCH_RADIUS; r += RELIC_SEARCH_STEP) {
-      if (r === 0) {
-        var c0 = _evaluateCandidateSite(level, 0, 0, maxSpread)
-        if (c0 && (!best || c0.score < best.score)) best = c0
-        continue
-      }
-      var d = 0
-      for (d = -r; d <= r; d += RELIC_SEARCH_STEP) {
-        var pts = [
-          [d, -r], [d, r],
-          [-r, d], [r, d]
-        ]
-        var k = 0
-        for (k = 0; k < pts.length; k++) {
-          var cand = _evaluateCandidateSite(level, pts[k][0], pts[k][1], maxSpread)
-          if (cand && (!best || cand.score < best.score)) best = cand
-        }
-      }
-      // Early exit once we find a very flat clearing close to origin
-      if (best && best.spread <= 2 && r >= 48) return best
-    }
+    best = _searchRing(level, 0, RELIC_SEARCH_RADIUS_NEAR, RELIC_SEARCH_STEP_NEAR, passes[p])
+    if (best) return best
+    best = _searchRing(level, RELIC_SEARCH_RADIUS_NEAR + RELIC_SEARCH_STEP_FAR, RELIC_SEARCH_RADIUS_FAR, RELIC_SEARCH_STEP_FAR, passes[p])
     if (best) return best
   }
 
-  // Absolute fallback near origin
   return { cx: 0, cz: 0, spread: 99, score: 9999 }
 }
 
@@ -301,7 +314,7 @@ function _featherOuterEdge(level, x, baseY, z) {
     var cy = targetY + 1
     for (cy = targetY + 1; cy <= surfY + 3; cy++) {
       var st = level.getBlockState(new _SG_BlockPos(x, cy, z))
-      if (!st.isAir() && st.block.id.indexOf('stargate') === -1) {
+      if (!st.isAir() && _blockIdOf(st).indexOf('stargate') === -1) {
         _setBlockIfValid(level, x, cy, z, air)
       }
     }
@@ -315,7 +328,7 @@ function _featherOuterEdge(level, x, baseY, z) {
 }
 
 function _buildAncientRelic(server) {
-  var overworld = server.overworld
+  var overworld = server.getLevel(OVERWORLD_ID)
   if (!overworld) {
     console.error('[ancient_relic] Overworld level not found')
     return false
@@ -526,7 +539,16 @@ function _buildAncientRelic(server) {
 ServerEvents.loaded(event => {
   var server = event.server
   if (!server) return
-  if (_getRelicCoords(server) != null) return
+  var existing = _getRelicCoords(server)
+  if (existing != null) {
+    console.info(
+      '[ancient_relic] Existing Overworld relic gate at (' +
+      existing.gatePos.x + ', ' + existing.gatePos.y + ', ' + existing.gatePos.z +
+      ') facing=' + existing.facing + ' | button at (' +
+      existing.buttonPos.x + ', ' + existing.buttonPos.y + ', ' + existing.buttonPos.z + ')'
+    )
+    return
+  }
 
   server.scheduleInTicks(40, function () {
     try {
@@ -536,6 +558,34 @@ ServerEvents.loaded(event => {
       console.error('[ancient_relic] Generation error: ' + err)
     }
   })
+})
+
+ServerEvents.commandRegistry(event => {
+  var Commands = event.commands
+  event.register(
+    Commands.literal('relic_locate')
+      .requires(function (src) { return src.hasPermission(2) })
+      .executes(function (ctx) {
+        var server = ctx.source.server
+        var coords = _getRelicCoords(server)
+        if (!coords) {
+          var ok = _buildAncientRelic(server)
+          coords = _getRelicCoords(server)
+          if (!ok || !coords) {
+            ctx.source.sendFailure(Component.literal('[ancient_relic] Failed to initialize relic gate.'))
+            return 0
+          }
+        }
+        ctx.source.sendSuccess(function () {
+          return Component.literal(
+            'Ancient Gate (overworld): ' + coords.gatePos.x + ' ' + coords.gatePos.y + ' ' + coords.gatePos.z +
+            ' (facing ' + coords.facing + ') | Button: ' +
+            coords.buttonPos.x + ' ' + coords.buttonPos.y + ' ' + coords.buttonPos.z
+          )
+        }, false)
+        return 1
+      })
+  )
 })
 
 // ======================================================================
@@ -659,7 +709,8 @@ ServerEvents.tick(event => {
   if (!_relicDial.active) return
 
   var server = event.server
-  var overworld = server.overworld
+  var overworld = server.getLevel(OVERWORLD_ID)
+  if (!overworld) return
   _relicDial.elapsedTicks++
 
   var gate = _getGateBE(overworld, _relicDial.gatePos)

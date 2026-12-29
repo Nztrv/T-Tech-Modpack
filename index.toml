@@ -62,7 +62,7 @@ hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
 file = "kubejs/client_scripts/hide_removed_progression_items.js"
-hash = "43bb50b886ed909a8b3c28c75fd9a5db36725ea29018eea8db8e9d8999deeb2e"
+hash = "347ab5aa951e96a6af45b869b1d873d34b7f65bb182fce32d2a71fc4ed063262"
 
 [[files]]
 file = "kubejs/client_scripts/jei_stage_recipe_filter.js"
@@ -254,7 +254,7 @@ hash = "975ed74eb2a4138b2f516a38fabb9b8747e78c8a79090a836f4204ef03191637"
 
 [[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
-hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
+hash = "e124f713ea4bc2cfccb6d9c308b778ca14429605d40e31b39108e456451ac74f"
 
 [[files]]
 file = "kubejs/server_scripts/progression/armor_tier_progression.js"
@@ -282,7 +282,7 @@ hash = "7fd5ff4e14ef702587a6cafb7c431eb07d6e24d1f07cf3308d8731a791c5b952"
 
 [[files]]
 file = "kubejs/server_scripts/story/overworld_abydos_relic.js"
-hash = "bb5ed5b0970d2d4cc4e547090f5b66b06479ac4d5bd962d1053adb1dc2b590ca"
+hash = "eaf60fb9c209baf359406d828bb2e1f326c1dab9fd75f73f9a6fa943fb215a87"
 
 [[files]]
 file = "kubejs/server_scripts/unification/early_material_and_tool_unification.js"

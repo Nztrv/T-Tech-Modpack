@@ -78,7 +78,10 @@ function getOrComputeOldWorldSpawn(server) {
   // Mirror verified Beta surface coordinates onto Overworld default spawn so
   // Commoble's Respawn places joining players cleanly with zero flash/suffocation.
   try {
-    server.overworld.setDefaultSpawnPos(new BlockPos(Math.floor(found.x), Math.floor(found.y), Math.floor(found.z)), 0.0)
+    var overworld = server.getLevel('minecraft:overworld')
+    if (overworld) {
+      overworld.setDefaultSpawnPos(new BlockPos(Math.floor(found.x), Math.floor(found.y), Math.floor(found.z)), 0.0)
+    }
   } catch (err) {
     console.warn('[old_world_rules] Could not sync Overworld default spawn pos: ' + err)
   }
@@ -157,6 +160,7 @@ PlayerEvents.loggedIn(event => {
   try {
     var player = event.player
     var server = event.server
+    if (!player || !player.persistentData) return
     if (player.persistentData.getBoolean('old_world_initialized')) return
 
     var currentDim = player.level.dimension.toString()

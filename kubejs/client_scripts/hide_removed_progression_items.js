@@ -3,7 +3,8 @@ const JEIRecipeTypes = Java.loadClass('mezz.jei.api.constants.RecipeTypes')
 const JEIArrayList = Java.loadClass('java.util.ArrayList')
 
 global.isPermanentlyHiddenAnvilRecipe = function (recipe) {
-  var outputs = recipe.getOutputs()
+  var rawOutputs = recipe.getOutputs()
+  var outputs = new JEIArrayList(rawOutputs)
   for (var i = 0; i < outputs.size(); i++) {
     var id = outputs.get(i).id
     if (
