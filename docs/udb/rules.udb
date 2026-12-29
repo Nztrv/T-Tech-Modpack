@@ -1,0 +1,16 @@
+@V 1
+@PACK mc=1.20.1 loader=forge-47.4.32 mgr=packwiz mods=158
+@NS m=minecraft g=gtceu y=ytech sp=spartanweaponry fd=farmersdelight bu=butchery ht=hardcore_torches co=copperative lch=larryscopperhopper th=thirst ss=sophisticatedstorage sb=sophisticatedbackpacks ae=ae2 oc=occultism bo=botania mb=mythicbotany bm=bloodmagic ec=evilcraft aet=aether sg=sgjourney mt=mahoutsukai hnn=hostilenetworks wr=woot_revived
+@NS_RES c=create t=thermal mk=mekanism ie=immersiveengineering eio=enderio aa=ad_astra de=draconicevolution
+@F o=ore d=deepslate_ore r=raw i=ingot n=nugget b=block p=plate ro=rod ge=gear du=dust sd=small_dust td=tiny_dust w=wire fo=foil ri=ring sc=screw bo=bolt sr=spring fr=frame fl=fluid
+@T T0=primitive_stone T1=copper_bronze_ow T2=iron_nw T3=steam_lv T4=mv T5=hv T6=ev_plus END=draconic_end
+@STAGES primitive->stone_age->bronze_age->iron_age->wip_age;disabled=disabled_items
+@W OW=old_world_beta NW=new_world_overworld NE=nether EN=end AE=aether AL=alfheim GT=gtceu_vein NO=no_ore_alloy_or_proc
+@PRI g>m>y>fd>ae>oc>bo>bm>ec>aet>sg
+@AU_PRI m>g>y>fd>ae>oc>bo>bm>ec>aet>sg
+@PRI_FUT c>t>mk>ie>eio>aa>de
+@DEF o,d,r,i,n,b=g;p,ro,ge,du,sd,td,w,fo,ri,sc,bo,sr,fr,fl=g
+@LANE AU=almost_unified_keep_tag KJS=kubejs_hard_erase_strip_tag
+@TCLS U=unify_erase T=tier_keep_tag_bridge C=chain_linear_script K=keep_unique_rewrite_recipe
+@AU ver=0.11.0 cfg=config/almostunified/unify.json
+@HIDE kjs_jei=kubejs/client_scripts/hide_removed_progression_items.js emi=kubejs/assets/emi/index/stacks/hidden_progression_items.json stage=disabled_items tab=StartupEvents.modifyCreativeTab jeh=none

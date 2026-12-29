@@ -19,6 +19,10 @@ Thumbs.db
 
 # Distribution, staging, and helper scripts
 scripts/**
+tools/**
+.cache/**
+docs/udb/**
+docs/MOD_ONBOARDING_SOP.md
 prism/**
 dist/**
 _site/**

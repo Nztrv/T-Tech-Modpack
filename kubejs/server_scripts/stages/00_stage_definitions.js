@@ -49,9 +49,44 @@ const IRON_AGE_SOPHISTICATED_BACKPACK_PATHS = [
 ]
 
 const WIP_SPARTAN_PREFIXES = [
-  'golden_', 'diamond_', 'netherite_', 'tin_', 'silver_',
+  'golden_', 'diamond_', 'netherite_', 'silver_',
   'electrum_', 'lead_', 'nickel_', 'invar_', 'constantan_',
   'platinum_', 'aluminum_', 'steel_'
+]
+
+// Canonical GTCEu early-stage carve-outs (unlocked alongside YTech/vanilla; excluded from wip_age)
+const GTCEU_PRIMITIVE_IDS = [
+  'gtceu:tin_ingot', 'gtceu:tin_block', 'gtceu:tin_nugget'
+]
+const GTCEU_STONE_IDS = [
+  'gtceu:copper_nugget', 'gtceu:copper_plate', 'gtceu:copper_rod', 'gtceu:copper_bolt',
+  'gtceu:tin_plate', 'gtceu:tin_rod', 'gtceu:tin_bolt',
+  'gtceu:wood_mallet'
+]
+const GTCEU_BRONZE_IDS = [
+  'gtceu:bronze_ingot', 'gtceu:bronze_nugget', 'gtceu:bronze_block',
+  'gtceu:bronze_plate', 'gtceu:bronze_rod', 'gtceu:bronze_bolt'
+]
+const GTCEU_IRON_IDS = [
+  'gtceu:iron_plate', 'gtceu:iron_rod', 'gtceu:iron_bolt', 'gtceu:iron_screw', 'gtceu:iron_ring',
+  'gtceu:iron_hammer', 'gtceu:iron_saw', 'gtceu:iron_file', 'gtceu:iron_knife',
+  'gtceu:iron_mortar', 'gtceu:iron_wrench', 'gtceu:iron_wire_cutter',
+  'gtceu:iron_screwdriver', 'gtceu:iron_crowbar'
+]
+
+const YTECH_STONE_TIN_IDS = [
+  'ytech:tin_pickaxe', 'ytech:tin_pickaxe_head_part',
+  'ytech:tin_hammer', 'ytech:tin_hammer_head_part',
+  'ytech:tin_saw', 'ytech:tin_file', 'ytech:tin_knife',
+  'ytech:tin_mortar_and_pestle', 'ytech:tin_shears'
+]
+
+const BUTCHERY_WIP_SALT_SULFUR_IDS = [
+  'butchery:salt', 'butchery:salt_block',
+  'butchery:salt_formation_base', 'butchery:salt_formation_frustum',
+  'butchery:salt_formation_middle', 'butchery:salt_formation_tip',
+  'butchery:sulfur', 'butchery:sulfur_ore', 'butchery:deepslate_sulfur_ore',
+  'butchery:bottle_of_sulfuric_acid'
 ]
 
 // Forced into wip_age across ALL early mods so zero Nether/End/spawn-egg items leak.
@@ -460,39 +495,46 @@ ServerEvents.loaded(() => {
     // ------------------------------------------------------------------
     var disabledSpartanItems = collectExplicitItems(global.removedSpartanWeapons)
     var disabledSophisticatedSkipUpgrades = collectExplicitItems(global.removedSophisticatedSkipUpgrades)
+    var erasedUnificationList = global.erasedUnificationItems || []
+    var disabledUnificationItems = collectExplicitItems(erasedUnificationList)
     var disabledItems = dedupeItems([].concat(
       disabledSpartanItems,
       disabledSophisticatedSkipUpgrades,
+      disabledUnificationItems,
       collectExplicitItems(['ytech:antler_pickaxe', 'minecraft:wooden_sword'])
     ))
     restrictItemList('stage_disabled_progression_items', 'disabled_items', disabledItems)
 
     // ------------------------------------------------------------------
-    // 5. PRIMITIVE AGE (YTech primitive + core Minecraft blocks required/produced by YTech)
+    // 5. PRIMITIVE AGE (YTech primitive + core Minecraft & GTCEu Tin base)
     // ------------------------------------------------------------------
     var ytechNetherIds = itemIdsOf(ytechNetherEnd)
+    var ytechErasedIds = []
+    for (var ye = 0; ye < erasedUnificationList.length; ye++) {
+      if (erasedUnificationList[ye].indexOf('ytech:') === 0) ytechErasedIds.push(erasedUnificationList[ye])
+    }
     var ytechStoneItems = dedupeItems([].concat(
-      collectItemsByPrefix('ytech', ['copper_'], ytechNetherIds),
-      collectItemsByPrefix('ytech', ['tin_'], ['ytech:tin_ingot', 'ytech:tin_block'].concat(ytechNetherIds))
+      collectItemsByPrefix('ytech', ['copper_'], ytechNetherIds.concat(ytechErasedIds)),
+      collectExplicitItems(YTECH_STONE_TIN_IDS)
     ))
     var ytechBronzeItems = dedupeItems([].concat(
-      collectItemsByPrefix('ytech', ['bronze_'], ytechNetherIds),
+      collectItemsByPrefix('ytech', ['bronze_'], ytechNetherIds.concat(ytechErasedIds)),
       collectExplicitItems(['ytech:reinforced_brick_chimney', 'ytech:iron_bloom', 'ytech:crushed_iron'])
     ))
     var ytechIronItems = dedupeItems(
-      collectItemsByPrefix('ytech', ['iron_'], ['ytech:iron_bloom'].concat(ytechNetherIds))
+      collectItemsByPrefix('ytech', ['iron_'], ['ytech:iron_bloom'].concat(ytechNetherIds, ytechErasedIds))
     )
     var ytechWipItems = dedupeItems([].concat(
       collectItemsByPrefix('ytech', [
         'golden_', 'gold_', 'crushed_gold', 'lead_', 'galena_', 'crushed_galena',
         'raw_galena', 'deepslate_galena_ore', 'deepslate_cassiterite_ore',
         'acacia_', 'jungle_', 'dark_oak_', 'mangrove_', 'cherry_'
-      ], []),
+      ], ytechErasedIds),
       ytechNetherEnd
     ))
 
     var ytechExcludedFromPrimitive = dedupeItems([].concat(
-      collectExplicitItems(['ytech:antler_pickaxe']),
+      collectExplicitItems(['ytech:antler_pickaxe'].concat(ytechErasedIds)),
       ytechStoneItems,
       ytechBronzeItems,
       ytechIronItems,
@@ -503,11 +545,18 @@ ServerEvents.loaded(() => {
 
     restrictItemList('stage_primitive_vanilla_items', 'primitive', collectVanillaItemsFromPathSet(primitiveSet))
 
+    var gtceuPrimitiveItems = collectExplicitItems(GTCEU_PRIMITIVE_IDS)
+    var gtceuStoneItems = collectExplicitItems(GTCEU_STONE_IDS)
+    var gtceuBronzeItems = collectExplicitItems(GTCEU_BRONZE_IDS)
+    var gtceuIronItems = collectExplicitItems(GTCEU_IRON_IDS)
+    restrictItemList('stage_primitive_gtceu_items', 'primitive', gtceuPrimitiveItems)
+
     // ------------------------------------------------------------------
-    // 6. STONE AGE (early vanilla + YTech Copper/Tin gear + early survival mods)
+    // 6. STONE AGE (early vanilla + YTech Copper/Tin gear + GTCEu early forms + early survival mods)
     // ------------------------------------------------------------------
     restrictItemList('stage_stone_age_vanilla_items', 'stone_age', collectVanillaItemsFromPathSet(stoneSet))
     restrictItemList('stage_stone_age_ytech_items', 'stone_age', ytechStoneItems)
+    restrictItemList('stage_stone_age_gtceu_items', 'stone_age', gtceuStoneItems)
 
     var spartanNetherIds = itemIdsOf(spartanNetherEnd)
     var spartanBronzeItems = dedupeItems(collectItemsByPrefix('spartanweaponry', ['bronze_'], spartanNetherIds))
@@ -522,28 +571,29 @@ ServerEvents.loaded(() => {
     var stoneSpartanMod = AStages.addRestrictionForMod('stage_stone_age_spartan', 'stone_age', ['spartanweaponry'])
     if (spartanExcludedFromStone.length > 0) stoneSpartanMod.ignoreItems(spartanExcludedFromStone)
 
+    var fdErasedItems = collectExplicitItems([
+      'farmersdelight:flint_knife', 'farmersdelight:iron_knife',
+      'farmersdelight:golden_knife', 'farmersdelight:diamond_knife',
+      'farmersdelight:netherite_knife'
+    ])
     var fdIronItems = collectExplicitItems([
-      'farmersdelight:iron_knife', 'farmersdelight:skillet',
+      'farmersdelight:skillet',
       'farmersdelight:cooking_pot', 'farmersdelight:stove'
     ])
-    var fdWipItems = dedupeItems([].concat(
-      collectExplicitItems([
-        'farmersdelight:golden_knife', 'farmersdelight:diamond_knife', 'farmersdelight:netherite_knife'
-      ]),
-      fdNetherEnd
-    ))
-    var fdExcludedFromStone = dedupeItems([].concat(fdIronItems, fdWipItems))
+    var fdWipItems = dedupeItems(fdNetherEnd)
+    var fdExcludedFromStone = dedupeItems([].concat(fdErasedItems, fdIronItems, fdWipItems))
     var stoneFdMod = AStages.addRestrictionForMod('stage_stone_age_farmersdelight', 'stone_age', ['farmersdelight'])
     if (fdExcludedFromStone.length > 0) stoneFdMod.ignoreItems(fdExcludedFromStone)
 
     var butcheryNetherIds = itemIdsOf(butcheryNetherEnd)
+    var butcheryErasedItems = collectExplicitItems(['butchery:animal_fat'])
     var butcheryIronItems = dedupeItems(collectItemsByPrefix('butchery', ['iron_'], butcheryNetherIds))
     var butcheryWipItems = dedupeItems([].concat(
       collectItemsByPrefix('butchery', ['gold_', 'diamond_', 'netherite_'], butcheryNetherIds),
-      collectExplicitItems(['butchery:cash_register', 'butchery:cash_register_block']),
+      collectExplicitItems(['butchery:cash_register', 'butchery:cash_register_block'].concat(BUTCHERY_WIP_SALT_SULFUR_IDS)),
       butcheryNetherEnd
     ))
-    var butcheryExcludedFromStone = dedupeItems([].concat(butcheryIronItems, butcheryWipItems))
+    var butcheryExcludedFromStone = dedupeItems([].concat(butcheryErasedItems, butcheryIronItems, butcheryWipItems))
     var stoneButcheryMod = AStages.addRestrictionForMod('stage_stone_age_butchery', 'stone_age', ['butchery'])
     if (butcheryExcludedFromStone.length > 0) stoneButcheryMod.ignoreItems(butcheryExcludedFromStone)
 
@@ -606,20 +656,22 @@ ServerEvents.loaded(() => {
     restrictItemList('stage_stone_age_sophisticated_backpacks', 'stone_age', stoneSophBackpackItems)
 
     // ------------------------------------------------------------------
-    // 7. BRONZE AGE (ALL Bronze gear & ingot + Iron Bloom + Crushed Iron + Iron Ore reveal)
+    // 7. BRONZE AGE (ALL Bronze gear & ingot + GTCEu bronze forms + Iron Bloom + Crushed Iron + Iron Ore reveal)
     // ------------------------------------------------------------------
     restrictItemList('stage_bronze_age_items', 'bronze_age', [].concat(
       ytechBronzeItems,
+      gtceuBronzeItems,
       spartanBronzeItems,
       collectVanillaItemsFromPathSet(bronzeSet)
     ))
 
     // ------------------------------------------------------------------
-    // 8. IRON AGE (Vanilla/YTech/Spartan/FD/Butchery Iron + Gold/Lapis/Redstone ores)
+    // 8. IRON AGE (Vanilla/YTech/GTCEu/Spartan/FD/Butchery Iron + Gold/Lapis/Redstone ores)
     // ------------------------------------------------------------------
     restrictItemList('stage_iron_age_items', 'iron_age', [].concat(
       collectVanillaItemsFromPathSet(ironSet),
       ytechIronItems,
+      gtceuIronItems,
       spartanIronItems,
       fdIronItems,
       butcheryIronItems,
@@ -648,10 +700,17 @@ ServerEvents.loaded(() => {
     var wipNamespaces = Object.keys(wipNamespaceSet).sort()
 
     var questBookList = collectExplicitItems(['ftbquests:book'])
+    var wipExcludedItems = dedupeItems([].concat(
+      questBookList,
+      gtceuPrimitiveItems,
+      gtceuStoneItems,
+      gtceuBronzeItems,
+      gtceuIronItems
+    ))
     if (wipNamespaces.length > 0) {
       var wipModsRestriction = AStages.addRestrictionForMod('stage_wip_age_mods', 'wip_age', wipNamespaces)
-      if (questBookList.length > 0) {
-        wipModsRestriction.ignoreItems(questBookList)
+      if (wipExcludedItems.length > 0) {
+        wipModsRestriction.ignoreItems(wipExcludedItems)
       }
     }
 
@@ -673,6 +732,18 @@ ServerEvents.loaded(() => {
     restrictDim('stage_dim_aether', 'wip_age', 'aether:the_aether')
     restrictDim('stage_dim_alfheim', 'wip_age', 'mythicbotany:alfheim')
     restrictDim('stage_dim_lostcity', 'wip_age', 'lostcities:lostcity')
+    restrictDim('stage_dim_bloodmagic_dungeon', 'wip_age', 'bloodmagic:dungeon')
+    restrictDim('stage_dim_mahoutsukai_marble', 'wip_age', 'mahoutsukai:reality_marble')
+    restrictDim('stage_dim_woot_drop_sim', 'wip_age', 'woot_revived:drop_simulator')
+    restrictDim('stage_dim_sg_abydos', 'wip_age', 'sgjourney:abydos')
+    restrictDim('stage_dim_sg_athos', 'wip_age', 'sgjourney:athos')
+    restrictDim('stage_dim_sg_cavum_tenebrae', 'wip_age', 'sgjourney:cavum_tenebrae')
+    restrictDim('stage_dim_sg_chulak', 'wip_age', 'sgjourney:chulak')
+    restrictDim('stage_dim_sg_destiny', 'wip_age', 'sgjourney:destiny')
+    restrictDim('stage_dim_sg_lantea', 'wip_age', 'sgjourney:lantea')
+    restrictDim('stage_dim_sg_rima', 'wip_age', 'sgjourney:rima')
+    restrictDim('stage_dim_sg_tollan', 'wip_age', 'sgjourney:tollan')
+    restrictDim('stage_dim_sg_unitas', 'wip_age', 'sgjourney:unitas')
 
     // ------------------------------------------------------------------
     // 11. SERVER-SIDE RECIPE RESTRICTIONS
@@ -720,10 +791,6 @@ ServerEvents.recipes(event => {
   event.remove({ type: 'minecraft:smelting', output: 'minecraft:iron_ingot' })
 
   // Unify YTech unlit torch output with Hardcore Torches unlit torch
+  // (ytech:unlit_torch & butchery:animal_fat are 5-layer erased via unification_erased_items.js)
   event.replaceOutput({ output: 'ytech:unlit_torch' }, 'ytech:unlit_torch', 'hardcore_torches:unlit_torch')
-  event.shapeless('hardcore_torches:unlit_torch', ['ytech:unlit_torch']).id('ttech:ytech_unlit_torch_to_hardcore')
-
-  // Bridge Butchery animal fat <-> Hardcore Torches animal fat (lantern oil)
-  event.shapeless('hardcore_torches:animal_fat', ['butchery:animal_fat']).id('ttech:butchery_fat_to_hardcore_fat')
-  event.shapeless('butchery:animal_fat', ['hardcore_torches:animal_fat']).id('ttech:hardcore_fat_to_butchery_fat')
 })

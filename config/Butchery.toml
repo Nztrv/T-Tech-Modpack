@@ -6,5 +6,5 @@
 	Organs = true
 	"Weighted Carcasses" = true
 	"Sulfur Ore Generation" = false
-	"Salt Generation" = true
+	"Salt Generation" = false
 	"Magic Wishbone" = false

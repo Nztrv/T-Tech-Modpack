@@ -26,4 +26,8 @@ LootJS.modifiers(event => {
       .randomChance(0.65)
       .addLoot(LootEntry.of('hardcore_torches:animal_fat').limitCount([1, 2]))
   }
+
+  // Unify all Butchery carcass/entity animal fat drops into hardcore_torches:animal_fat
+  event.addLootTypeModifier(LootType.BLOCK).replaceLoot('butchery:animal_fat', 'hardcore_torches:animal_fat', true)
+  event.addLootTypeModifier(LootType.ENTITY).replaceLoot('butchery:animal_fat', 'hardcore_torches:animal_fat', true)
 })

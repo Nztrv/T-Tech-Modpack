@@ -2,7 +2,19 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/Butchery.toml"
-hash = "81fd3d0a228d649dec7e3c61c593a99520b6d6ed38630fb2c84ca490f087e904"
+hash = "b87e5f87b9cbfc95a21dfddd05a51e92369d79ce24e82e5fd554e2847c924299"
+
+[[files]]
+file = "config/almostunified/duplicates.json"
+hash = "f691adbc09657b01c03384ec2a08c17d519fa37047b5b79ed78f6653304b5f4d"
+
+[[files]]
+file = "config/almostunified/startup.json"
+hash = "f353183ecdc6f1b6cabba16af7dc45c924ba90f4c6e92d6603da79d35e14da31"
+
+[[files]]
+file = "config/almostunified/unify.json"
+hash = "a2fac3f72345caed119ec8d73a02907275520c3537eb7be41961b9c6d656a215"
 
 [[files]]
 file = "config/hardcore_torches-common.toml"
@@ -38,11 +50,11 @@ hash = "aca471aab23bbc79f8722039d4c5b491ab19ac7e2cd43401779efb1e83789336"
 
 [[files]]
 file = "docs/TOOL_WEAPON_PROGRESSION.md"
-hash = "dcb1d1a10f795508efe203cdad8e09ed69629e2a65a5454b0801ea60e9d6e674"
+hash = "51773249d9e9484545100aecb6a208191be6e62c9663830c67d4da174184696f"
 
 [[files]]
 file = "kubejs/assets/emi/index/stacks/hidden_progression_items.json"
-hash = "4f67d0f2d0afaaff99358480bb1cfdcecd72c0763c800fd7c0a5bcb3a2d44ba3"
+hash = "96b3f7e6281dadb2896b50dfef078a1a607f0ac87087f8e03611743194c73bc8"
 
 [[files]]
 file = "kubejs/client_scripts/ftbchunks_spawn_fix.js"
@@ -50,23 +62,27 @@ hash = "b347322988b329c63ff6423add0bbb9f2a70ff1e909bfd4bda18533488427e10"
 
 [[files]]
 file = "kubejs/client_scripts/hide_removed_progression_items.js"
-hash = "2229f72118a388759fd7f637bf0d63ed821f20fc14ec8195bbcf62a045ad3ca7"
+hash = "43bb50b886ed909a8b3c28c75fd9a5db36725ea29018eea8db8e9d8999deeb2e"
 
 [[files]]
 file = "kubejs/client_scripts/jei_stage_recipe_filter.js"
 hash = "4ca074717d39d43c1f0a610389ff2f25a718dadacd299057a939668ad7604e4f"
 
 [[files]]
+file = "kubejs/data/butchery/forge/biome_modifier/deepslate_sulfur_ore_biome_modifier.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/butchery/forge/biome_modifier/saltdiscgeneration_biome_modifier.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/butchery/forge/biome_modifier/sulfuroregeneration_biome_modifier.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
 file = "kubejs/data/farmersdelight/tags/blocks/heat_sources.json"
 hash = "8dcd39b57b1961ba3391418d7fece96777ce4e0d0fcf7e5c7138ff59b601d21f"
-
-[[files]]
-file = "kubejs/data/farmersdelight/tags/items/tools/knives.json"
-hash = "94b4a53ea1465f4a844a236ce4474040340d1f8d89f64898f429e4fb7d47905b"
-
-[[files]]
-file = "kubejs/data/forge/tags/items/tools/knives.json"
-hash = "94b4a53ea1465f4a844a236ce4474040340d1f8d89f64898f429e4fb7d47905b"
 
 [[files]]
 file = "kubejs/data/hardcore_torches/tags/blocks/free_torch_light_blocks.json"
@@ -79,6 +95,14 @@ hash = "dd5d79be394d6c62b91b2d7058306aa07a18896379e9bee6f8d00163a21154f0"
 [[files]]
 file = "kubejs/data/moderner_beta/tags/worldgen/biome/surface_config/sand.json"
 hash = "42d5c63c7eff2f328f644d7d570de42cb095d530c98d27144e493d234681fc12"
+
+[[files]]
+file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver_deepslate.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
 [[files]]
 file = "kubejs/data/old_world/dimension/old_world.json"
@@ -226,7 +250,7 @@ hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
 
 [[files]]
 file = "kubejs/server_scripts/compat/ytech_butchery_loot.js"
-hash = "7d60bd7db8416087f932635b5cf37044e7f8e267fe75edfcdcc0d460c5e2c046"
+hash = "975ed74eb2a4138b2f516a38fabb9b8747e78c8a79090a836f4204ef03191637"
 
 [[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
@@ -234,7 +258,7 @@ hash = "2e2dd98128d97a76f8f167cb490afdb1c8e9a83c5c0473f954b8853805c63edf"
 
 [[files]]
 file = "kubejs/server_scripts/progression/armor_tier_progression.js"
-hash = "eea5626bf7b2e0d940537192a03f9afe77c3a7297275c68e14a9a7f93309e6e8"
+hash = "9989a868727d998d050a94e6718864d134353257807f43266e7db0501fa47a0d"
 
 [[files]]
 file = "kubejs/server_scripts/progression/ore_harvest_tags.js"
@@ -246,15 +270,19 @@ hash = "f85226419c3be5c379e5b8226b7d251dadcc6372ae83ae8acacb4918ff70a52e"
 
 [[files]]
 file = "kubejs/server_scripts/progression/tool_weapon_tier_progression.js"
-hash = "9d67f2925f517bc4205efca9306b173545cb31870f7e20c644f3fdd18d779c1b"
+hash = "01e801038414d2bd60e6da0fda88e64888b103798d651af2ebe13630da153b56"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "6ca8637de4f65a4193bf71c64992f8dd9b13d50fb1ed59d41f71dbfcd3809117"
+hash = "b90f4775bb3323101f2c04fb1880015aa0aa65aa2d0e2e5255e3ad34c71e5531"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
 hash = "7fd5ff4e14ef702587a6cafb7c431eb07d6e24d1f07cf3308d8731a791c5b952"
+
+[[files]]
+file = "kubejs/server_scripts/unification/early_material_and_tool_unification.js"
+hash = "fee50458f788fbe5252d5e31b68c6ed49d7f37a7ef5128028b21b77fa8ad2c24"
 
 [[files]]
 file = "kubejs/startup_scripts/jei_stage_sync_hook.js"
@@ -279,6 +307,10 @@ hash = "e83b532e087802d01b8db9320ca5c924e094a05e9a257bacc4a41b78c75436c5"
 [[files]]
 file = "kubejs/startup_scripts/storage_progression_items.js"
 hash = "801caa431ea04ff199ea854369a9ea8c691dd3c125ca70e1b5523877950be613"
+
+[[files]]
+file = "kubejs/startup_scripts/unification_erased_items.js"
+hash = "133660bc430932be370bc4f2c44dc4f149931a76aedcc0a414fbef73e4395107"
 
 [[files]]
 file = "mods/ae2.pw.toml"

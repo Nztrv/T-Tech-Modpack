@@ -18,20 +18,21 @@ This document is the master roadmap for the **Primitive Wooden Tools & Linear Ma
 | 1 | `wooden` | `minecraft:wooden_*` (base, no sword) | *Removed* | *Removed* | **[ACTIVE]** |
 | 2 | `stone` / `leather` | `minecraft:stone_*` | `spartanweaponry:stone_*` (base) | `spartanweaponry:leather_*` (base) | **[ACTIVE]** |
 | 3 | `copper` | `ytech:copper_*` | `spartanweaponry:copper_*` | `spartanweaponry:copper_*` | **[ACTIVE]** |
-| 4 | `tin` | `ytech:tin_pickaxe` (Copper-equivalent); other `ytech:tin_*` deferred | `spartanweaponry:tin_*` | `spartanweaponry:tin_*` | **`tin_pickaxe` [ACTIVE] / rest [DEFERRED / WIP_AGE]** |
+| 4 | `tin` | `ytech:tin_pickaxe` (Copper-equivalent); non-pickaxe `ytech:tin_*` erased | `spartanweaponry:tin_*` (`stone_age`) | `spartanweaponry:tin_*` (`stone_age`) | **`tin_pickaxe` & Spartan [ACTIVE] / other `ytech:tin_*` [REMOVED / 5-LAYER ERASED]** |
 | 5 | `bronze` | `ytech:bronze_*` | `spartanweaponry:bronze_*` | `spartanweaponry:bronze_*` | **[ACTIVE]** |
 | 6 | `iron` | `minecraft:iron_*` | `spartanweaponry:iron_*` | `spartanweaponry:iron_*` | **[ACTIVE]** |
-| 7 | `lead` | `ytech:lead_*` | `spartanweaponry:lead_*` | `spartanweaponry:lead_*` | **[DEFERRED / WIP_AGE]** |
-| 8 | `silver` | — | `spartanweaponry:silver_*` | `spartanweaponry:silver_*` | **[NOT YET IMPLEMENTED]** |
+| 7 | `lead` | *Removed (`ytech:lead_*` 5-layer erased)* | `spartanweaponry:lead_*` (`wip_age`) | `spartanweaponry:lead_*` (`wip_age`) | **Spartan [ACTIVE / WIP_AGE] / `ytech:lead_*` [REMOVED]** |
+| 8 | `silver` | — | `spartanweaponry:silver_*` (`wip_age`) | `spartanweaponry:silver_*` (`wip_age`) | **[ACTIVE / WIP_AGE]** |
 | 9 | `golden` | `minecraft:golden_*` | `spartanweaponry:golden_*` | `spartanweaponry:golden_*` | **[ACTIVE]** |
-| 10 | `nickel` | — | `spartanweaponry:nickel_*` | `spartanweaponry:nickel_*` | **[NOT YET IMPLEMENTED]** |
+| 10 | `nickel` | — | `spartanweaponry:nickel_*` (`wip_age`) | `spartanweaponry:nickel_*` (`wip_age`) | **[ACTIVE / WIP_AGE]** |
 | 11 | `constantan` | — | `spartanweaponry:constantan_*` | `spartanweaponry:constantan_*` | **[NOT YET IMPLEMENTED]** |
-| 12 | `invar` | — | `spartanweaponry:invar_*` | `spartanweaponry:invar_*` | **[NOT YET IMPLEMENTED]** |
-| 13 | `electrum` | — | `spartanweaponry:electrum_*` | `spartanweaponry:electrum_*` | **[NOT YET IMPLEMENTED]** |
-| 14 | `steel` | — | `spartanweaponry:steel_*` | `spartanweaponry:steel_*` | **[NOT YET IMPLEMENTED]** |
-| 15 | `diamond` | `minecraft:diamond_*` | `spartanweaponry:diamond_*` | `spartanweaponry:diamond_*` | **[ACTIVE]** |
-| 16 | `platinum` | — | `spartanweaponry:platinum_*` | `spartanweaponry:platinum_*` | **[NOT YET IMPLEMENTED]** |
-| 17 | `netherite` | `minecraft:netherite_*` (smithing) | `spartanweaponry:netherite_*` (smithing) | `spartanweaponry:netherite_*` (smithing) | **[ACTIVE]** |
+| 12 | `invar` | — | `spartanweaponry:invar_*` (`wip_age`) | `spartanweaponry:invar_*` (`wip_age`) | **[ACTIVE / WIP_AGE]** |
+| 13 | `electrum` | — | `spartanweaponry:electrum_*` (`wip_age`) | `spartanweaponry:electrum_*` (`wip_age`) | **[ACTIVE / WIP_AGE]** |
+| 14 | `steel` | — | `spartanweaponry:steel_*` (`wip_age`) | `spartanweaponry:steel_*` (`wip_age`) | **[ACTIVE / WIP_AGE]** |
+| 15 | `aluminum` | — | `spartanweaponry:aluminum_*` (`wip_age`, `#forge:ingots/aluminium`) | `spartanweaponry:aluminum_*` (`wip_age`, `#forge:ingots/aluminium`) | **[ACTIVE / WIP_AGE]** |
+| 16 | `diamond` | `minecraft:diamond_*` | `spartanweaponry:diamond_*` | `spartanweaponry:diamond_*` | **[ACTIVE]** |
+| 17 | `platinum` | — | `spartanweaponry:platinum_*` (`wip_age`) | `spartanweaponry:platinum_*` (`wip_age`) | **[ACTIVE / WIP_AGE]** |
+| 18 | `netherite` | `minecraft:netherite_*` (smithing from `diamond`) | `spartanweaponry:netherite_*` (smithing from `platinum`) | `spartanweaponry:netherite_*` (smithing from `platinum`) | **[ACTIVE]** |
 
 ## Pickaxe Harvest Tier Hierarchy
 Registered for pickaxes only (preserving all original pickaxe stats) in [pickaxe_harvest_tiers.js](file:///Users/nztrv/Documents/GitHub/T-Tech-Modpack/kubejs/startup_scripts/pickaxe_harvest_tiers.js), with block and item tags managed in [ore_harvest_tags.js](file:///Users/nztrv/Documents/GitHub/T-Tech-Modpack/kubejs/server_scripts/progression/ore_harvest_tags.js).
@@ -52,7 +53,7 @@ Registered for pickaxes only (preserving all original pickaxe stats) in [pickaxe
 - **Standard 2-Stick Tools (Pickaxe, Axe, Hoe, Shovel):** Full vanilla material counts with the middle stick replaced by the previous tier's tool (1 stick remaining).
 - **Standard Sword:** Kept as `[' M ', ' P ', ' S ']` (1 material + previous sword + 1 stick).
 - **Spartan Weaponry:** Keeps the full native recipe and places the previous tier's weapon in an empty crafting-grid slot, except multi-stick/pole or stick+handle weapons (`battleaxe`, `flanged_mace`, `longbow`, `pike`), which replace one stick/pole with the previous weapon.
-- **Smithing Transform:** `netherite` retains its native `minecraft:smithing_transform` recipe from `diamond`.
+- **Smithing Transform:** `netherite` retains `minecraft:smithing_transform` — standard tools upgrade from `diamond`, and all 24 Spartan Weaponry items upgrade from `platinum`.
 - **Durability & NBT Carryover:** Crafting-table upgrades ignore input durability (producing a fresh, full-durability tool/weapon with throwing `AmmoUsed`/`Original` cleared) while preserving enchantments, oil/potion coatings, custom name, and other non-durability NBT via `.modifyResult(...)`.
 
 ## Automatic Reminder System
@@ -73,8 +74,8 @@ Managed in [armor_tier_progression.js](file:///Users/nztrv/Documents/GitHub/T-Te
 | — | `silver`, `nickel`, `constantan`, `invar`, `electrum`, `steel`, `platinum`, `aluminum` | — | **[NOT YET IMPLEMENTED]** |
 
 - **Excluded:** `minecraft:chainmail_*` (uncraftable in vanilla/pack), `minecraft:turtle_helmet`, and `minecraft:elytra`. YTech does not add `tin` or `lead` armor sets.
-- **Plate production:** Hammer copper, bronze, iron, gold, tin, and lead ingots using YTech's hammering recipes. Chop a wooden slab with an axe on the chopping block for a wooden plate. The crafting grid has no plate recipes.
-- **Upgrade Layouts** (`M` = YTech plate for copper, bronze, iron, or gold, or a diamond for diamond armor. `P` = previous tier's matching piece.)
+- **Plate production:** Hammer copper, bronze, iron, gold, tin, and lead ingots using YTech's hammering recipes (outputs unified to canonical `gtceu:*_plate` via Almost Unified & `early_material_and_tool_unification.js`, and armor recipes consume `#forge:plates/<mat>`). Chop a wooden slab with an axe on the chopping block for a wooden plate. The crafting grid has no plate recipes.
+- **Upgrade Layouts** (`M` = `#forge:plates/<mat>` for copper, bronze, iron, or gold, or a diamond for diamond armor. `P` = previous tier's matching piece.)
   - **Helmet:** `MMM` / `MPM` (5 `M` + 1 `P`)
   - **Chestplate:** `MPM` / `MMM` / `MMM` (8 `M` + 1 `P`)
   - **Leggings:** `MMM` / `MPM` / `M M` (7 `M` + 1 `P`)

@@ -8,14 +8,15 @@
 // CONFIGURATION
 // ======================================================================
 // Active craftable armor sets in ascending tier order.
+// Plates are unified to canonical gtceu:*_plate via YTech hammering & Almost Unified.
 // Excluded intentionally: minecraft:chainmail_* (uncraftable), minecraft:turtle_helmet,
 // and minecraft:elytra. YTech does not register tin or lead armor sets.
 const ACTIVE_ARMOR_TIERS = [
   { name: 'leather',   ns: 'minecraft' }, // Base set crafted with YTech's native recipes.
-  { name: 'copper',    ns: 'ytech',     material: 'ytech:copper_plate' },
-  { name: 'bronze',    ns: 'ytech',     material: 'ytech:bronze_plate' },
-  { name: 'iron',      ns: 'minecraft', material: 'ytech:iron_plate' },
-  { name: 'golden',    ns: 'minecraft', material: 'ytech:golden_plate' },
+  { name: 'copper',    ns: 'ytech',     material: '#forge:plates/copper' },
+  { name: 'bronze',    ns: 'ytech',     material: '#forge:plates/bronze' },
+  { name: 'iron',      ns: 'minecraft', material: '#forge:plates/iron' },
+  { name: 'golden',    ns: 'minecraft', material: '#forge:plates/gold' },
   { name: 'diamond',   ns: 'minecraft', material: '#forge:gems/diamond' },
   { name: 'netherite', ns: 'minecraft', material: '#forge:ingots/netherite', smithing: true }
 ]

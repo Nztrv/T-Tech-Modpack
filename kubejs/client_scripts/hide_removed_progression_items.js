@@ -28,6 +28,11 @@ JEIEvents.hideItems(event => {
       event.hide(global.removedSophisticatedSkipUpgrades[s])
     }
   }
+  if (global.erasedUnificationItems) {
+    for (var u = 0; u < global.erasedUnificationItems.length; u++) {
+      event.hide(global.erasedUnificationItems[u])
+    }
+  }
 })
 
 // JEI generates anvil recipes independently of server recipes, including

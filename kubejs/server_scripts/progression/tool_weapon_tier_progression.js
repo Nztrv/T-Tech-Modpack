@@ -24,37 +24,49 @@ const ACTIVE_TOOL_TIERS = [
 ]
 
 // Spartan Weaponry Chains (wooden variants are removed & hidden)
+// Activated for all metals currently provided by YTech / GTCEu / Occultism.
 const ACTIVE_SPARTAN_MELEE_TIERS = [
   { name: 'stone',     material: '#minecraft:stone_tool_materials' },
   { name: 'copper',    material: '#forge:ingots/copper' },
+  { name: 'tin',       material: '#forge:ingots/tin' },
   { name: 'bronze',    material: '#forge:ingots/bronze' },
   { name: 'iron',      material: '#forge:ingots/iron' },
+  { name: 'lead',      material: '#forge:ingots/lead' },
+  { name: 'silver',    material: '#forge:ingots/silver' },
   { name: 'golden',    material: '#forge:ingots/gold' },
+  { name: 'nickel',    material: '#forge:ingots/nickel' },
+  { name: 'invar',     material: '#forge:ingots/invar' },
+  { name: 'electrum',  material: '#forge:ingots/electrum' },
+  { name: 'steel',     material: '#forge:ingots/steel' },
+  { name: 'aluminum',  material: '#forge:ingots/aluminium' },
   { name: 'diamond',   material: '#forge:gems/diamond' },
+  { name: 'platinum',  material: '#forge:ingots/platinum' },
   { name: 'netherite', material: '#forge:ingots/netherite', smithing: true }
 ]
 
 const ACTIVE_SPARTAN_RANGED_TIERS = [
   { name: 'leather',   material: '#forge:leather' },
   { name: 'copper',    material: '#forge:ingots/copper' },
+  { name: 'tin',       material: '#forge:ingots/tin' },
   { name: 'bronze',    material: '#forge:ingots/bronze' },
   { name: 'iron',      material: '#forge:ingots/iron' },
+  { name: 'lead',      material: '#forge:ingots/lead' },
+  { name: 'silver',    material: '#forge:ingots/silver' },
   { name: 'golden',    material: '#forge:ingots/gold' },
+  { name: 'nickel',    material: '#forge:ingots/nickel' },
+  { name: 'invar',     material: '#forge:ingots/invar' },
+  { name: 'electrum',  material: '#forge:ingots/electrum' },
+  { name: 'steel',     material: '#forge:ingots/steel' },
+  { name: 'aluminum',  material: '#forge:ingots/aluminium' },
   { name: 'diamond',   material: '#forge:gems/diamond' },
+  { name: 'platinum',  material: '#forge:ingots/platinum' },
   { name: 'netherite', material: '#forge:ingots/netherite', smithing: true }
 ]
 
 // Future tiers checked automatically on server load for #forge:ingots/<mat>
-// (Note: tin and lead exist in YTech tags; ytech:lead_* is intentionally deferred to wip_age.)
+// (GTCEu uses cupronickel rather than #forge:ingots/constantan.)
 const PLANNED_UNIMPLEMENTED_TIERS = [
-  'silver',
-  'nickel',
-  'constantan',
-  'invar',
-  'electrum',
-  'steel',
-  'platinum',
-  'aluminum'
+  'constantan'
 ]
 
 // Upgrade patterns for standard tools (M = curr material, P = prev tool, S = stick)
@@ -255,7 +267,25 @@ ServerEvents.recipes(event => {
   applySpartanChain(ACTIVE_SPARTAN_MELEE_TIERS, SPARTAN_MELEE_PATTERNS, 'melee')
   applySpartanChain(ACTIVE_SPARTAN_RANGED_TIERS, SPARTAN_RANGED_PATTERNS, 'ranged')
 
-  console.info('[progression] Updated ' + toolUpdates + ' tool recipes and ' + spartanUpdates + ' Spartan Weaponry recipes (' + missingCount + ' missing)')
+  // Update all 24 Netherite Spartan Weaponry smithing_transform recipes to upgrade from platinum
+  var spartanAllWeapons = Object.keys(SPARTAN_MELEE_PATTERNS).concat(Object.keys(SPARTAN_RANGED_PATTERNS))
+  var smithUpdates = 0
+  for (var sw = 0; sw < spartanAllWeapons.length; sw++) {
+    var wType = spartanAllWeapons[sw]
+    var baseId = 'spartanweaponry:platinum_' + wType
+    var outId = 'spartanweaponry:netherite_' + wType
+    if (!Item.exists(baseId) || !Item.exists(outId)) {
+      console.warn('[progression] Missing Spartan smithing item(s): ' + baseId + ' -> ' + outId)
+      missingCount++
+      continue
+    }
+    event.remove({ type: 'minecraft:smithing_transform', output: outId })
+    event.smithing(outId, 'minecraft:netherite_upgrade_smithing_template', baseId, 'minecraft:netherite_ingot')
+      .id('ttech:sw_smithing_netherite_' + wType)
+    smithUpdates++
+  }
+
+  console.info('[progression] Updated ' + toolUpdates + ' tool recipes, ' + spartanUpdates + ' Spartan Weaponry recipes, and ' + smithUpdates + ' Netherite smithing upgrades (' + missingCount + ' missing)')
 })
 
 // ======================================================================
@@ -279,12 +309,20 @@ ServerEvents.loaded(() => {
   }
 })
 
-// Remove weapons from existing saves and from items transferred into player inventories.
+// Remove retired weapons/tools from existing saves and from items transferred into player inventories.
+function isRetiredInventoryItem(itemId) {
+  return (
+    itemId === RETIRED_PICKAXE ||
+    itemId === 'minecraft:wooden_sword' ||
+    global.removedSpartanWeapons.indexOf(itemId) !== -1
+  )
+}
+
 function removeRetiredWeapons(player) {
   const inventory = player.inventory
   for (var slot = 0; slot < inventory.slots; slot++) {
     var stack = inventory.getStackInSlot(slot)
-    if (global.removedSpartanWeapons.indexOf(stack.id) !== -1) {
+    if (isRetiredInventoryItem(stack.id)) {
       inventory.extractItem(slot, stack.count, false)
     }
   }
@@ -292,7 +330,7 @@ function removeRetiredWeapons(player) {
 
 PlayerEvents.loggedIn(event => removeRetiredWeapons(event.player))
 PlayerEvents.inventoryChanged(event => {
-  if (global.removedSpartanWeapons.indexOf(event.item.id) !== -1) {
+  if (isRetiredInventoryItem(event.item.id)) {
     removeRetiredWeapons(event.player)
   }
 })
