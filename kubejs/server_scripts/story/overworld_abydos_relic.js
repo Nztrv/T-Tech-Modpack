@@ -48,11 +48,12 @@ const RELIC_SEARCH_MIN_FAR = 96
 const RELIC_SEARCH_RADIUS_FAR = 160
 const RELIC_SEARCH_STEP_FAR = 12
 const RELIC_SAMPLE_OFFSETS = [-6, -3, 0, 3, 6]
+// Use numeric offsets for terrain math. Rhino exposes Direction values as names.
 const RELIC_CARDINAL_DIRS = [
-  _SG_Direction.NORTH,
-  _SG_Direction.SOUTH,
-  _SG_Direction.EAST,
-  _SG_Direction.WEST
+  { name: 'north', x: 0, z: -1 },
+  { name: 'south', x: 0, z: 1 },
+  { name: 'east', x: 1, z: 0 },
+  { name: 'west', x: -1, z: 0 }
 ]
 
 // Active dialing state machine (single ancient gate instance)
@@ -237,14 +238,14 @@ function _findBestRelicSite(level, originX, originZ) {
 }
 
 function _chooseBestFacing(level, cx, cz, baseY) {
-  var bestDir = _SG_Direction.SOUTH
+  var bestDir = RELIC_CARDINAL_DIRS[0]
   var bestPenalty = 999999
   var i = 0
 
   for (i = 0; i < RELIC_CARDINAL_DIRS.length; i++) {
     var dir = RELIC_CARDINAL_DIRS[i]
-    var fx = dir.stepX
-    var fz = dir.stepZ
+    var fx = dir.x
+    var fz = dir.z
     var penalty = 0
     var dist = 4
     for (dist = 4; dist <= 7; dist++) {
@@ -365,9 +366,10 @@ function _buildAncientRelic(server) {
   }
   _sortNumbers(sampleHeights)
   var baseY = Math.max(62, Math.min(112, sampleHeights[Math.floor(sampleHeights.length / 2)]))
-  var facing = _chooseBestFacing(oldWorld, cx, cz, baseY)
-  var fx = facing.stepX
-  var fz = facing.stepZ
+  var direction = _chooseBestFacing(oldWorld, cx, cz, baseY)
+  var facing = _SG_Direction.byName(direction.name)
+  var fx = direction.x
+  var fz = direction.z
   var rx = -fz // Perpendicular right vector
   var rz = fx
 
@@ -491,12 +493,14 @@ function _buildAncientRelic(server) {
   _setBlockIfValid(oldWorld, btnX, baseY + 1, btnZ, chiseled)
   _clearRelicColumn(oldWorld, btnX, baseY + 2, baseY + 5, btnZ)
 
-  var buttonBase = _blockState('minecraft:stone_button')
-  if (buttonBase) {
-    var btnState = buttonBase
-      .setValue(_SG_BlockStateProps.ATTACH_FACE, _SG_AttachFace.FLOOR)
-      .setValue(_SG_BlockStateProps.HORIZONTAL_FACING, facing.getOpposite())
-    _setBlockIfValid(oldWorld, btnX, btnY, btnZ, btnState)
+  var btnState = _blockState('minecraft:stone_button')
+    .setValue(_SG_BlockStateProps.ATTACH_FACE, _SG_AttachFace.FLOOR)
+    .setValue(_SG_BlockStateProps.HORIZONTAL_FACING, facing.getOpposite())
+  var buttonPos = new _SG_BlockPos(btnX, btnY, btnZ)
+  oldWorld.setBlock(buttonPos, btnState, 3)
+  if (_blockIdOf(oldWorld.getBlockState(buttonPos)) !== 'minecraft:stone_button') {
+    console.error('[ancient_relic] Failed to place pedestal button at ' + buttonPos)
+    return false
   }
 
   // 5. Place the Milky Way Stargate & initialize its ring parts + network registration
@@ -507,30 +511,18 @@ function _buildAncientRelic(server) {
     return false
   }
   var gateState = gateBlock.defaultBlockState().setValue(_SG_BlockStateProps.HORIZONTAL_FACING, facing)
-  oldWorld.setBlock(gatePos, gateState, 3)
+  if (!oldWorld.setBlock(gatePos, gateState, 3)) return false
 
   // Invoke native setPlacedBy so SGJourney spawns all ring multiblock parts automatically
-  try {
-    gateState.getBlock().setPlacedBy(oldWorld, gatePos, gateState, null, _SG_ItemStack.EMPTY)
-  } catch (err) {
-    console.warn('[ancient_relic] setPlacedBy warning (verifying BE): ' + err)
-  }
+  gateBlock.setPlacedBy(oldWorld, gatePos, gateState, null, _SG_ItemStack.EMPTY)
 
   var gateBE = _getGateBE(oldWorld, gatePos)
-  if (gateBE) {
-    try {
-      gateBE.generate()
-    } catch (genErr) {
-      console.warn('[ancient_relic] gateBE.generate() warning: ' + genErr)
-    }
-    try {
-      _SG_Network.get(server).updateStargateEntityInNetwork(gateBE)
-    } catch (netErr) {
-      console.warn('[ancient_relic] StargateNetwork update warning: ' + netErr)
-    }
-  } else {
-    console.warn('[ancient_relic] MilkyWayStargateEntity missing at ' + gateX + ',' + gateY + ',' + gateZ)
+  if (!gateBE) {
+    console.error('[ancient_relic] MilkyWayStargateEntity missing at ' + gatePos)
+    return false
   }
+  gateBE.generate()
+  _SG_Network.get(server).updateStargateEntityInNetwork(gateBE)
 
   // 6. Persist exact coords once forever
   var tag = server.persistentData.getCompound(RELIC_NBT_KEY)
@@ -541,16 +533,27 @@ function _buildAncientRelic(server) {
   tag.putInt('btnX', btnX)
   tag.putInt('btnY', btnY)
   tag.putInt('btnZ', btnZ)
-  tag.putString('facing', facing.getName())
+  tag.putString('facing', direction.name)
   server.persistentData.put(RELIC_NBT_KEY, tag)
 
   console.info(
     '[ancient_relic] Placed weathered Milky Way Stargate dais in ' + RELIC_DIM_ID +
     ' at (' + gateX + ', ' + gateY + ', ' + gateZ +
-    ') facing=' + facing.getName() + ' (spread=' + site.spread + ') | pedestal button at (' +
+    ') facing=' + direction.name + ' (spread=' + site.spread + ') | pedestal button at (' +
     btnX + ', ' + btnY + ', ' + btnZ + ')'
   )
   return true
+}
+
+function _ensureRelic(server) {
+  var coords = _getRelicCoords(server)
+  if (coords) return coords
+  try {
+    return _buildAncientRelic(server) ? _getRelicCoords(server) : null
+  } catch (err) {
+    console.error('[ancient_relic] Generation error: ' + err)
+    return null
+  }
 }
 
 ServerEvents.loaded(event => {
@@ -569,12 +572,7 @@ ServerEvents.loaded(event => {
 
   // Delay 60 ticks so old_world_rules.js computes old_world_spawn first
   server.scheduleInTicks(60, function () {
-    try {
-      if (_getRelicCoords(server) != null) return
-      _buildAncientRelic(server)
-    } catch (err) {
-      console.error('[ancient_relic] Generation error: ' + err)
-    }
+    _ensureRelic(server)
   })
 })
 
@@ -584,15 +582,10 @@ ServerEvents.commandRegistry(event => {
     Commands.literal('relic_locate')
       .requires(function (src) { return src.hasPermission(2) })
       .executes(function (ctx) {
-        var server = ctx.source.server
-        var coords = _getRelicCoords(server)
+        var coords = _ensureRelic(ctx.source.server)
         if (!coords) {
-          var ok = _buildAncientRelic(server)
-          coords = _getRelicCoords(server)
-          if (!ok || !coords) {
-            ctx.source.sendFailure(Component.literal('[ancient_relic] Failed to initialize relic gate.'))
-            return 0
-          }
+          ctx.source.sendFailure(Component.literal('[ancient_relic] Failed to initialize relic gate.'))
+          return 0
         }
         ctx.source.sendSuccess(function () {
           return Component.literal(
