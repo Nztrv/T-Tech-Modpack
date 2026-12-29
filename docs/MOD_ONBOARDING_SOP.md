@@ -115,6 +115,18 @@
 
 ---
 
+## PHASE 5D: JEI Collapsible Groups Audit & Generation (MANDATORY)
+1. **Inspect every item added by the new mod** (and check whether `collapsible_groups`' built-in catalog inside `collapsible_groups-forge-1.20.1-2.1.1.jar` already covers any of them — never duplicate built-in groups).
+2. **Group every possible item set aggressively** using **fine-grained, strictly per-mod** rules (`schema_version: 1` JSONs under `config/collapsiblegroups/groups/<id>.json`):
+   - Cover spawn eggs, building blocks (slabs, stairs, walls, bricks, wood/stone/ore families), tools, weapons, armor, foods, machines/workstations, upgrades, decorative variants, and single-ID NBT-multivariant items (trophies, facades, shulkers, data models, etc.).
+   - **Per-mod only:** Never merge items from different mods into one folder so `@mod` JEI filtering and AStages progression buckets stay clean.
+   - Use mutually disjoint filters (`all` / `any` / `not` clauses).
+3. **Register & generate via `tools/gen_jei_groups.py`:**
+   - Add the new mod's group definitions inside `build_new_groups()` in `tools/gen_jei_groups.py` (and add any single-ID NBT-multivariant group IDs to `SINGLE_ID_NBT_GROUPS`).
+   - Run `python3 tools/gen_jei_groups.py` and verify **0 dead/small groups** and **0 overlaps** against built-in groups, existing custom groups, and sibling rules.
+
+---
+
 ## PHASE 6: Complete 5-Layer Erasure of Banned Items
 Every permanently banned duplicate or retired item MUST be erased at **all 5 layers**:
 1. **Recipes:** `event.remove({ output: id })` and `event.remove({ input: id })` (for weapons/tools/skip-upgrades).
@@ -139,7 +151,7 @@ Every permanently banned duplicate or retired item MUST be erased at **all 5 lay
    ```bash
    python3 tools/mod_dissect.py --validate-udb
    ```
-3. Verify JSON validity of all edited `kubejs/data/` and `kubejs/assets/` files, and review `git diff` for Rhino compatibility and disjoint AStages buckets.
+3. Verify JSON validity of all edited `kubejs/data/`, `kubejs/assets/`, and `config/collapsiblegroups/groups/` files; run `python3 tools/gen_jei_groups.py --dry-run` to confirm zero dead or overlapping JEI groups; and review `git diff` for Rhino compatibility and disjoint AStages buckets.
 4. Run `packwiz refresh` when ready to update `index.toml` hashes for distribution.
 
 ---
@@ -149,5 +161,5 @@ Every permanently banned duplicate or retired item MUST be erased at **all 5 lay
 Onboard new mod(s): `mods/<mod_filename>.jar` (or `mods/<slug>.pw.toml`)
 Follow `docs/MOD_ONBOARDING_SOP.md` strictly (Phases 0–7).
 Start by reading `docs/udb/*.udb` and running `python3 tools/mod_dissect.py mods/<mod_filename>`.
-Enforce canonical material/ore/fluid/tool ownership, zero progression softlocks, Old World isolation, complete 5-layer erasure (recipes + creative tab + `disabled_items` + JEI + EMI) of banned items, and update `docs/udb/*.udb` when done.
+Enforce canonical material/ore/fluid/tool ownership, zero progression softlocks, Old World isolation, complete 5-layer erasure (recipes + creative tab + `disabled_items` + JEI + EMI) of banned items, mob trophy quest sync (`docs/udb/mobs.udb` + `tools/gen_mob_trophies.py`), cross-mod integration audit (`docs/udb/integrations.udb`), aggressive fine-grained per-mod JEI collapsible grouping (`tools/gen_jei_groups.py` — 0 dead groups, 0 overlaps), and update `docs/udb/*.udb` when done.
 ```
