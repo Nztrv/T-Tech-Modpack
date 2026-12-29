@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "ss_upgrades",
+  "name": {
+    "translate": "collapsible_groups.group.ss_upgrades",
+    "fallback": "Storage Upgrades"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedstorage"
+      },
+      {
+        "item_path_ends_with": "_upgrade"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_tier_upgrade"
+            },
+            {
+              "item_path_starts_with": "stack_upgrade_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

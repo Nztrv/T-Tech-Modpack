@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "butchery_corpses",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_corpses",
+    "fallback": "Corpses & Skeletons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_corpse"
+          },
+          {
+            "item_path_ends_with": "_skeleton"
+          },
+          {
+            "item_path_ends_with": "skull"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "drained_"
+            },
+            {
+              "item_path_ends_with": "_head_mount"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

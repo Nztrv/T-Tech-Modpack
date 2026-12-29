@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "butchery_tools_armor",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_tools_armor",
+    "fallback": "Butchery Tools & Gear"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_cleaver"
+          },
+          {
+            "item_path_ends_with": "_skinning_knife"
+          },
+          {
+            "item_path_ends_with": "_knife"
+          },
+          {
+            "item_path_ends_with": "_hammer"
+          },
+          {
+            "item_path_ends_with": "_helmet"
+          },
+          {
+            "item_path_ends_with": "_chestplate"
+          },
+          {
+            "item_path_ends_with": "_leggings"
+          },
+          {
+            "item_path_ends_with": "_boots"
+          },
+          {
+            "item_path_ends_with": "_mask"
+          },
+          {
+            "item_path_ends_with": "_robes_chestplate"
+          },
+          {
+            "item_path_ends_with": "_robes_leggings"
+          },
+          {
+            "item_path_ends_with": "_robes_boots"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_starts_with": "drained_"
+        }
+      }
+    ]
+  }
+}

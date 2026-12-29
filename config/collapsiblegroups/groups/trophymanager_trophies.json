@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "trophymanager_trophies",
+  "name": {
+    "translate": "collapsible_groups.group.trophymanager_trophies",
+    "fallback": "Mob Trophies"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "trophymanager:trophy"
+  }
+}

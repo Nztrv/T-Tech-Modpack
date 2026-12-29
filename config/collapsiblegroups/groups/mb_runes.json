@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "mb_runes",
+  "name": {
+    "translate": "collapsible_groups.group.mb_runes",
+    "fallback": "MythicBotany Runes"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "mythicbotany"
+      },
+      {
+        "item_path_ends_with": "_rune"
+      }
+    ]
+  }
+}

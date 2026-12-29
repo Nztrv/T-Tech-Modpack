@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "fd_wild_crops",
+  "name": {
+    "translate": "collapsible_groups.group.fd_wild_crops",
+    "fallback": "FD Wild Crops"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "farmersdelight"
+      },
+      {
+        "item_path_starts_with": "wild_"
+      }
+    ]
+  }
+}

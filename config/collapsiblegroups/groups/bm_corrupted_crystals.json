@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "bm_corrupted_crystals",
+  "name": {
+    "translate": "collapsible_groups.group.bm_corrupted_crystals",
+    "fallback": "BM Will & Demon Crystals"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "bloodmagic"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_corrosive"
+          },
+          {
+            "item_path_ends_with": "_destructive"
+          },
+          {
+            "item_path_ends_with": "_steadfast"
+          },
+          {
+            "item_path_ends_with": "_vengeful"
+          },
+          {
+            "item_path_contains": "demon_crystal"
+          },
+          {
+            "item_path_contains": "will"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "dungeon_"
+            },
+            {
+              "item_path_contains": "anointment"
+            },
+            {
+              "item_path_contains": "rune"
+            },
+            {
+              "item_path_contains": "sentient"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

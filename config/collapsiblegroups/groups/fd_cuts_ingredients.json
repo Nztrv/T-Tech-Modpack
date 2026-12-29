@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "fd_cuts_ingredients",
+  "name": {
+    "translate": "collapsible_groups.group.fd_cuts_ingredients",
+    "fallback": "FD Cuts & Ingredients"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "farmersdelight"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "raw_"
+          },
+          {
+            "item_path_starts_with": "cooked_"
+          },
+          {
+            "item_path_starts_with": "minced_"
+          },
+          {
+            "item_path_ends_with": "_chops"
+          },
+          {
+            "item_path_ends_with": "_patty"
+          },
+          {
+            "item_path_ends_with": "_cut"
+          },
+          {
+            "item_path_ends_with": "_cod_slice"
+          },
+          {
+            "item_path_ends_with": "_salmon_slice"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:bacon"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:ham"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:smoked_ham"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:fried_egg"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:wheat_dough"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:pie_crust"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:pasta_with_meatballs"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:tomato_sauce"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:cabbage"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:cabbage_leaf"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:onion"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:tomato"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:rice"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:rice_panicle"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:pumpkin_slice"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:cabbage_seeds"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:tomato_seeds"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:straw"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:canvas"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "wild_"
+            },
+            {
+              "item_path_ends_with": "_crate"
+            },
+            {
+              "item_path_ends_with": "_block"
+            },
+            {
+              "item_path_ends_with": "_slice"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:cooked_rice"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:bacon_and_eggs"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:bacon_sandwich"
+            },
+            {
+              "item_path_ends_with": "_stew"
+            },
+            {
+              "item_path_ends_with": "_soup"
+            },
+            {
+              "item_path_ends_with": "_roll"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

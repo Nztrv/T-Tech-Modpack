@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "bm_slates_orbs",
+  "name": {
+    "translate": "collapsible_groups.group.bm_slates_orbs",
+    "fallback": "BM Slates & Blood Orbs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "bloodmagic"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_slate"
+          },
+          {
+            "type": "item",
+            "id": "bloodmagic:blankslate"
+          },
+          {
+            "type": "item",
+            "id": "bloodmagic:reinforcedslate"
+          },
+          {
+            "type": "item",
+            "id": "bloodmagic:imbuedslate"
+          },
+          {
+            "type": "item",
+            "id": "bloodmagic:demonslate"
+          },
+          {
+            "type": "item",
+            "id": "bloodmagic:etherealslate"
+          },
+          {
+            "item_path_contains": "bloodorb"
+          },
+          {
+            "item_path_ends_with": "_orb"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "dungeon_"
+            },
+            {
+              "item_path_contains": "anointment"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

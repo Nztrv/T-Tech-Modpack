@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "botania_azulejo",
+  "name": {
+    "translate": "collapsible_groups.group.botania_azulejo",
+    "fallback": "Azulejo Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "item_path_starts_with": "azulejo_"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

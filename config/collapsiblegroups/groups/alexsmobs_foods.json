@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "alexsmobs_foods",
+  "name": {
+    "translate": "collapsible_groups.group.alexsmobs_foods",
+    "fallback": "Alex's Mobs Foods"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "alexsmobs"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "raw_"
+          },
+          {
+            "item_path_starts_with": "cooked_"
+          },
+          {
+            "item_path_starts_with": "boiled_"
+          },
+          {
+            "item_path_starts_with": "lobster_"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:banana"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:banana_peel"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:cosmic_cod"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:sopa_de_macaco"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:kangaroo_burger"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:shrimp_fried_rice"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:fish_oil"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:gongylidia"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:maggot"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:mosquito_repellent_stew"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:rainbow_jelly"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:blobfish"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:flying_fish"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_bucket"
+            },
+            {
+              "item_path_starts_with": "spawn_egg_"
+            },
+            {
+              "type": "item",
+              "id": "alexsmobs:lobster_tail"
+            },
+            {
+              "item_path_ends_with": "_egg"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

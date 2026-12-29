@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "sb_upgrades",
+  "name": {
+    "translate": "collapsible_groups.group.sb_upgrades",
+    "fallback": "Backpack Upgrades"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedbackpacks"
+      },
+      {
+        "item_path_ends_with": "_upgrade"
+      },
+      {
+        "not": {
+          "item_path_starts_with": "stack_upgrade_"
+        }
+      }
+    ]
+  }
+}

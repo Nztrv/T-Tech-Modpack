@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "occultism_spawn_eggs",
+  "name": {
+    "translate": "collapsible_groups.group.occultism_spawn_eggs",
+    "fallback": "Occultism Spawn Eggs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "occultism"
+      },
+      {
+        "item_path_starts_with": "spawn_egg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_cooked_foods",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_cooked_foods",
+    "fallback": "Cooked Foods & Meals"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "cooked_"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:bread"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:baked_potato"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:dried_kelp"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:cookie"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:cake"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:pumpkin_pie"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:mushroom_stew"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:rabbit_stew"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:beetroot_soup"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:golden_apple"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:enchanted_golden_apple"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:golden_carrot"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:honey_bottle"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:glistering_melon_slice"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "minecraft:banners"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:beds"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:candles"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:wool_carpets"
+            },
+            {
+              "item_path_ends_with": "_stained_glass"
+            },
+            {
+              "item_path_ends_with": "_stained_glass_pane"
+            },
+            {
+              "item_path_ends_with": "_shulker_box"
+            },
+            {
+              "item_path_ends_with": "_concrete_powder"
+            },
+            {
+              "item_path_ends_with": "_concrete"
+            },
+            {
+              "item_path_ends_with": "_glazed_terracotta"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:terracotta"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:wool"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:boats"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:doors"
+            },
+            {
+              "item_path_ends_with": "_dye"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:fence_gates"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:fences"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:hanging_signs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:signs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:slabs"
+            },
+            {
+              "item_path_ends_with": "_spawn_egg"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:stairs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:trapdoors"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:walls"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:music_discs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:decorated_pot_sherds"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:trim_templates"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:enchanted_book"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:lingering_potion"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:painting"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:potion"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:splash_potion"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:tipped_arrow"
+            },
+            {
+              "item_path_contains": "copper_block"
+            },
+            {
+              "item_path_contains": "cut_copper"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "ytech_blocks_stations",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_blocks_stations",
+    "fallback": "YTech Stations & Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_aqueduct"
+          },
+          {
+            "item_path_ends_with": "_slab"
+          },
+          {
+            "item_path_ends_with": "_stairs"
+          },
+          {
+            "type": "item",
+            "id": "ytech:thatch"
+          },
+          {
+            "type": "item",
+            "id": "ytech:terracotta_bricks"
+          },
+          {
+            "type": "item",
+            "id": "ytech:reinforced_bricks"
+          },
+          {
+            "type": "item",
+            "id": "ytech:brick_chimney"
+          },
+          {
+            "type": "item",
+            "id": "ytech:reinforced_brick_chimney"
+          },
+          {
+            "type": "item",
+            "id": "ytech:aqueduct_fertilizer"
+          },
+          {
+            "type": "item",
+            "id": "ytech:aqueduct_hydrator"
+          },
+          {
+            "type": "item",
+            "id": "ytech:aqueduct_valve"
+          },
+          {
+            "type": "item",
+            "id": "ytech:primitive_smelter"
+          },
+          {
+            "type": "item",
+            "id": "ytech:primitive_alloy_smelter"
+          },
+          {
+            "type": "item",
+            "id": "ytech:potters_wheel"
+          },
+          {
+            "type": "item",
+            "id": "ytech:millstone"
+          },
+          {
+            "type": "item",
+            "id": "ytech:crafting_workspace"
+          },
+          {
+            "type": "item",
+            "id": "ytech:fire_pit"
+          },
+          {
+            "type": "item",
+            "id": "ytech:tool_rack"
+          },
+          {
+            "type": "item",
+            "id": "ytech:tree_stump"
+          },
+          {
+            "type": "item",
+            "id": "ytech:well_pulley"
+          },
+          {
+            "type": "item",
+            "id": "ytech:wooden_box"
+          },
+          {
+            "type": "item",
+            "id": "ytech:bronze_anvil"
+          },
+          {
+            "type": "item",
+            "id": "ytech:amphora"
+          },
+          {
+            "type": "item",
+            "id": "ytech:grass_bed"
+          }
+        ]
+      }
+    ]
+  }
+}

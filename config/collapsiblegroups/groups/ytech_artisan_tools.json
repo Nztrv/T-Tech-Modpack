@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "ytech_artisan_tools",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_artisan_tools",
+    "fallback": "YTech Artisan Tools"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_hammer"
+          },
+          {
+            "item_path_ends_with": "_saw"
+          },
+          {
+            "item_path_ends_with": "_file"
+          },
+          {
+            "item_path_ends_with": "_knife"
+          },
+          {
+            "item_path_ends_with": "_mortar_and_pestle"
+          },
+          {
+            "item_path_ends_with": "_shears"
+          },
+          {
+            "type": "item",
+            "id": "ytech:sharp_flint"
+          },
+          {
+            "type": "item",
+            "id": "ytech:bone_needle"
+          },
+          {
+            "type": "item",
+            "id": "ytech:iron_saw_blade"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_part"
+            },
+            {
+              "item_path_ends_with": "_mold"
+            },
+            {
+              "item_path_ends_with": "_pattern"
+            },
+            {
+              "item_path_starts_with": "unfired_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

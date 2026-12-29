@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "occultism_storage",
+  "name": {
+    "translate": "collapsible_groups.group.occultism_storage",
+    "fallback": "Occultism Storage & Satchels"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "occultism"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "storage_"
+          },
+          {
+            "item_path_contains": "satchel"
+          },
+          {
+            "item_path_contains": "stable_wormhole"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_starts_with": "ritual_dummy/"
+        }
+      }
+    ]
+  }
+}

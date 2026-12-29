@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "utilitix_boats_carts",
+  "name": {
+    "translate": "collapsible_groups.group.utilitix_boats_carts",
+    "fallback": "UtilitiX Shulker Boats & Carts"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "utilitix"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_shulker_boat"
+          },
+          {
+            "item_path_ends_with": "_shulker_raft"
+          },
+          {
+            "item_path_ends_with": "_cart"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "bem_upgrades",
+  "name": {
+    "translate": "collapsible_groups.group.bem_upgrades",
+    "fallback": "BEM Upgrades"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botanicalextramachinery"
+      },
+      {
+        "item_path_starts_with": "upgrade_"
+      }
+    ]
+  }
+}

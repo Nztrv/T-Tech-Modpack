@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "botania_rods",
+  "name": {
+    "translate": "collapsible_groups.group.botania_rods",
+    "fallback": "Botania Rods & Wands"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_rod"
+          },
+          {
+            "item_path_ends_with": "_wand"
+          },
+          {
+            "item_path_starts_with": "twig_wand"
+          },
+          {
+            "item_path_starts_with": "dreamwood_wand"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

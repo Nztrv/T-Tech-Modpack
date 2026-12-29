@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ss_stack_upgrades",
+  "name": {
+    "translate": "collapsible_groups.group.ss_stack_upgrades",
+    "fallback": "Storage Stack Upgrades"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedstorage"
+      },
+      {
+        "item_path_starts_with": "stack_upgrade_"
+      }
+    ]
+  }
+}

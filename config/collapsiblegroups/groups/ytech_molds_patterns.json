@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "ytech_molds_patterns",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_molds_patterns",
+    "fallback": "YTech Molds & Patterns"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_mold"
+          },
+          {
+            "item_path_ends_with": "_pattern"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_starts_with": "unfired_"
+        }
+      }
+    ]
+  }
+}

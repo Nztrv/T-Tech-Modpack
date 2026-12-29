@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "ae2_decor_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.ae2_decor_blocks",
+    "fallback": "AE2 Quartz & Sky Stone Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ae2"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_slab"
+          },
+          {
+            "item_path_ends_with": "_stairs"
+          },
+          {
+            "item_path_ends_with": "_wall"
+          },
+          {
+            "item_path_contains": "budding_"
+          },
+          {
+            "item_path_starts_with": "sky_stone"
+          },
+          {
+            "item_path_starts_with": "smooth_sky_stone"
+          },
+          {
+            "item_path_starts_with": "quartz_"
+          },
+          {
+            "item_path_starts_with": "fluix_block"
+          },
+          {
+            "item_path_starts_with": "certus_quartz_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "ae2:covered_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:covered_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:glass_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:paint_balls"
+            },
+            {
+              "item_path_ends_with": "_lumen_paint_ball"
+            },
+            {
+              "item_path_ends_with": "_card"
+            },
+            {
+              "item_path_ends_with": "_bus"
+            },
+            {
+              "item_path_ends_with": "_axe"
+            },
+            {
+              "item_path_ends_with": "_hoe"
+            },
+            {
+              "item_path_ends_with": "_pickaxe"
+            },
+            {
+              "item_path_ends_with": "_shovel"
+            },
+            {
+              "item_path_ends_with": "_sword"
+            },
+            {
+              "item_path_ends_with": "_wrench"
+            },
+            {
+              "item_path_ends_with": "_cutting_knife"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

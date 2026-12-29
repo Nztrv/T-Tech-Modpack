@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "ae2_crafting_units",
+  "name": {
+    "translate": "collapsible_groups.group.ae2_crafting_units",
+    "fallback": "AE2 Crafting Units"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ae2"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "crafting_"
+          },
+          {
+            "item_path_contains": "_crafting_storage"
+          },
+          {
+            "type": "item",
+            "id": "ae2:molecular_assembler"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "ae2:covered_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:covered_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:glass_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:paint_balls"
+            },
+            {
+              "item_path_ends_with": "_lumen_paint_ball"
+            },
+            {
+              "item_path_ends_with": "_card"
+            },
+            {
+              "item_path_ends_with": "_terminal"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

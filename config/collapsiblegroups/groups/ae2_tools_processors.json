@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "ae2_tools_processors",
+  "name": {
+    "translate": "collapsible_groups.group.ae2_tools_processors",
+    "fallback": "AE2 Processors, Presses & Tools"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ae2"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_processor"
+          },
+          {
+            "item_path_ends_with": "_press"
+          },
+          {
+            "item_path_ends_with": "_wrench"
+          },
+          {
+            "item_path_ends_with": "_cutting_knife"
+          },
+          {
+            "item_path_ends_with": "_pickaxe"
+          },
+          {
+            "item_path_ends_with": "_axe"
+          },
+          {
+            "item_path_ends_with": "_shovel"
+          },
+          {
+            "item_path_ends_with": "_hoe"
+          },
+          {
+            "item_path_ends_with": "_sword"
+          },
+          {
+            "type": "item",
+            "id": "ae2:memory_card"
+          },
+          {
+            "type": "item",
+            "id": "ae2:color_applicator"
+          },
+          {
+            "type": "item",
+            "id": "ae2:matter_cannon"
+          },
+          {
+            "type": "item",
+            "id": "ae2:entropy_manipulator"
+          },
+          {
+            "type": "item",
+            "id": "ae2:charged_staff"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "ae2:covered_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:covered_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:glass_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:paint_balls"
+            },
+            {
+              "item_path_ends_with": "_lumen_paint_ball"
+            },
+            {
+              "item_path_ends_with": "_card"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

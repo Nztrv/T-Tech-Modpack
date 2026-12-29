@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "ae2_upgrade_cards",
+  "name": {
+    "translate": "collapsible_groups.group.ae2_upgrade_cards",
+    "fallback": "AE2 Upgrade Cards"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ae2"
+      },
+      {
+        "item_path_ends_with": "_card"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "ae2:covered_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:covered_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:glass_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:paint_balls"
+            },
+            {
+              "item_path_ends_with": "_lumen_paint_ball"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

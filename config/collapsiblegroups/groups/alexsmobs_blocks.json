@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "alexsmobs_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.alexsmobs_blocks",
+    "fallback": "Alex's Mobs Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "alexsmobs"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_block"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:capsid"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:gustmaker"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:hummingbird_feeder"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:leafcutter_anthill"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:leafcutter_ant_chamber"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:rainbow_glass"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:sculk_boomer"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:terrapin_egg"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:transmutation_table"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:void_worm_beak"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:skunk_spray"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:crystalized_banana_slug_mucus"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:banana_slug_slime_block"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:end_pirate_anchor"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:end_pirate_door"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:end_pirate_flag"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:end_pirate_ship_wheel"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:end_pirate_anchor_winch"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "spawn_egg_"
+            },
+            {
+              "item_path_ends_with": "_egg"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

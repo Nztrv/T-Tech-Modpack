@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_gold_chests",
+  "name": {
+    "translate": "collapsible_groups.group.ss_gold_chests",
+    "fallback": "Gold Chests"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:gold_chest"
+  }
+}

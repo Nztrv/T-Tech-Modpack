@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "mb_flora",
+  "name": {
+    "translate": "collapsible_groups.group.mb_flora",
+    "fallback": "MythicBotany Flora"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "mythicbotany"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_floating"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:aquapanthus"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:exoblaze"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:feysythia"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:hellebore"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:petrunia"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:raindeletia"
+          },
+          {
+            "type": "item",
+            "id": "mythicbotany:wither_aconite"
+          }
+        ]
+      }
+    ]
+  }
+}

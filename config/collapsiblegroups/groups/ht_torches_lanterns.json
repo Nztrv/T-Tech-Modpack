@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "ht_torches_lanterns",
+  "name": {
+    "translate": "collapsible_groups.group.ht_torches_lanterns",
+    "fallback": "Torches & Lanterns"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "hardcore_torches"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_torch"
+          },
+          {
+            "type": "item",
+            "id": "hardcore_torches:torch"
+          },
+          {
+            "item_path_ends_with": "_lantern"
+          },
+          {
+            "type": "item",
+            "id": "hardcore_torches:unlit_campfire"
+          }
+        ]
+      }
+    ]
+  }
+}

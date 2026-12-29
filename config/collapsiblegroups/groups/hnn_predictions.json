@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "hnn_predictions",
+  "name": {
+    "translate": "collapsible_groups.group.hnn_predictions",
+    "fallback": "HNN Predictions"
+  },
+  "enabled": true,
+  "filter": {
+    "any": [
+      {
+        "type": "item",
+        "id": "hostilenetworks:prediction"
+      },
+      {
+        "type": "item",
+        "id": "hostilenetworks:overworld_prediction"
+      },
+      {
+        "type": "item",
+        "id": "hostilenetworks:nether_prediction"
+      },
+      {
+        "type": "item",
+        "id": "hostilenetworks:end_prediction"
+      },
+      {
+        "type": "item",
+        "id": "hostilenetworks:twilight_prediction"
+      }
+    ]
+  }
+}

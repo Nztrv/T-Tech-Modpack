@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "aether_spawn_eggs",
+  "name": {
+    "translate": "collapsible_groups.group.aether_spawn_eggs",
+    "fallback": "Aether Spawn Eggs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "aether"
+      },
+      {
+        "item_path_ends_with": "_spawn_egg"
+      }
+    ]
+  }
+}

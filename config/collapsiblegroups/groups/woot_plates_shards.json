@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "woot_plates_shards",
+  "name": {
+    "translate": "collapsible_groups.group.woot_plates_shards",
+    "fallback": "Woot Plates & Shards"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "woot_revived"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_plate"
+          },
+          {
+            "item_path_ends_with": "_shard"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_dye_plate"
+        }
+      }
+    ]
+  }
+}

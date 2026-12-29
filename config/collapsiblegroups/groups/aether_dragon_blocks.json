@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "aether_dragon_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.aether_dragon_blocks",
+    "fallback": "Aether Dragon Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "aether_dragon"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "aureate"
+          },
+          {
+            "item_path_starts_with": "crystalite"
+          },
+          {
+            "item_path_starts_with": "labyrinth"
+          },
+          {
+            "item_path_contains": "saltstone"
+          },
+          {
+            "item_path_contains": "mosaic"
+          },
+          {
+            "item_path_contains": "spawner"
+          },
+          {
+            "item_path_contains": "deadrock"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_spawn_egg"
+            },
+            {
+              "item_path_ends_with": "sword"
+            },
+            {
+              "type": "item",
+              "id": "aether_dragon:crystalitedust"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

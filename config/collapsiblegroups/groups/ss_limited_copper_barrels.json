@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ss_limited_copper_barrels",
+  "name": {
+    "translate": "collapsible_groups.group.ss_limited_copper_barrels",
+    "fallback": "Limited Copper Barrels"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedstorage"
+      },
+      {
+        "item_path_starts_with": "limited_copper_barrel_"
+      }
+    ]
+  }
+}

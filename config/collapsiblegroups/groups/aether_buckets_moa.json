@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "aether_buckets_moa",
+  "name": {
+    "translate": "collapsible_groups.group.aether_buckets_moa",
+    "fallback": "Aether Buckets & Moa Eggs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "aether"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_bucket"
+          },
+          {
+            "item_path_ends_with": "_moa_egg"
+          }
+        ]
+      }
+    ]
+  }
+}

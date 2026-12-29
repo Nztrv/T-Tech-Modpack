@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "botania_quartz_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.botania_quartz_blocks",
+    "fallback": "Botania Quartz Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_quartz"
+          },
+          {
+            "item_path_contains": "_quartz_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            },
+            {
+              "item_path_ends_with": "_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs"
+            },
+            {
+              "item_path_ends_with": "_wall"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

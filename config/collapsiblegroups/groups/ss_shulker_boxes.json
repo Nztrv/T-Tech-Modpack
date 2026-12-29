@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "ss_shulker_boxes",
+  "name": {
+    "translate": "collapsible_groups.group.ss_shulker_boxes",
+    "fallback": "Sophisticated Shulker Boxes"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedstorage"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_shulker_box"
+          },
+          {
+            "type": "item",
+            "id": "sophisticatedstorage:shulker_box"
+          }
+        ]
+      }
+    ]
+  }
+}

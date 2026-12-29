@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "ytech_metal_forms",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_metal_forms",
+    "fallback": "YTech Metal Forms"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_ingot"
+          },
+          {
+            "item_path_ends_with": "_block"
+          },
+          {
+            "item_path_ends_with": "_plate"
+          },
+          {
+            "item_path_ends_with": "_rod"
+          },
+          {
+            "item_path_ends_with": "_bolt"
+          },
+          {
+            "item_path_ends_with": "_mesh"
+          },
+          {
+            "type": "item",
+            "id": "ytech:iron_bloom"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "raw_"
+            },
+            {
+              "item_path_ends_with": "_ore"
+            },
+            {
+              "item_path_starts_with": "divining_rod"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

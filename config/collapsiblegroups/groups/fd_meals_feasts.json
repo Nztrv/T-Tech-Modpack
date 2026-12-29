@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "fd_meals_feasts",
+  "name": {
+    "translate": "collapsible_groups.group.fd_meals_feasts",
+    "fallback": "FD Meals & Feasts"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "farmersdelight"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_stew"
+          },
+          {
+            "item_path_ends_with": "_soup"
+          },
+          {
+            "item_path_ends_with": "_curry"
+          },
+          {
+            "item_path_ends_with": "_pasta"
+          },
+          {
+            "item_path_ends_with": "_noodles"
+          },
+          {
+            "item_path_ends_with": "_salad"
+          },
+          {
+            "item_path_ends_with": "_sandwich"
+          },
+          {
+            "item_path_ends_with": "_roll"
+          },
+          {
+            "item_path_ends_with": "_rice"
+          },
+          {
+            "item_path_ends_with": "_feast"
+          },
+          {
+            "item_path_ends_with": "_block"
+          },
+          {
+            "item_path_ends_with": "_platter"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:ratatouille"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:hamburger"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:dumplings"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:stuffed_pumpkin"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:roast_chicken"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:honey_glazed_ham"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:shepherds_pie"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:bacon_and_eggs"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:barbecue_stick"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:cabbage_rolls"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:stuffed_potato"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_crate"
+            },
+            {
+              "item_path_ends_with": "_slice"
+            },
+            {
+              "item_path_ends_with": "_pie"
+            },
+            {
+              "item_path_starts_with": "wild_"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:organic_compost"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:rich_soil"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:stove"
+            },
+            {
+              "type": "item",
+              "id": "farmersdelight:raw_pasta"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

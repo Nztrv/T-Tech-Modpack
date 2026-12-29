@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "ytech_foods_organic",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_foods_organic",
+    "fallback": "YTech Foods & Organics"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "dried_"
+          },
+          {
+            "type": "item",
+            "id": "ytech:venison"
+          },
+          {
+            "type": "item",
+            "id": "ytech:cooked_venison"
+          },
+          {
+            "type": "item",
+            "id": "ytech:flour"
+          },
+          {
+            "type": "item",
+            "id": "ytech:bread_dough"
+          },
+          {
+            "type": "item",
+            "id": "ytech:beeswax"
+          },
+          {
+            "type": "item",
+            "id": "ytech:antler"
+          },
+          {
+            "type": "item",
+            "id": "ytech:mammoth_tusk"
+          },
+          {
+            "type": "item",
+            "id": "ytech:rhino_horn"
+          },
+          {
+            "type": "item",
+            "id": "ytech:raw_hide"
+          },
+          {
+            "type": "item",
+            "id": "ytech:leather_strips"
+          },
+          {
+            "type": "item",
+            "id": "ytech:grass_fibers"
+          },
+          {
+            "type": "item",
+            "id": "ytech:grass_twine"
+          },
+          {
+            "type": "item",
+            "id": "ytech:pebble"
+          }
+        ]
+      }
+    ]
+  }
+}

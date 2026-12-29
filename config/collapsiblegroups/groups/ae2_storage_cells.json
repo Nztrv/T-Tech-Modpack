@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "ae2_storage_cells",
+  "name": {
+    "translate": "collapsible_groups.group.ae2_storage_cells",
+    "fallback": "AE2 Storage Cells"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ae2"
+      },
+      {
+        "any": [
+          {
+            "item_path_contains": "storage_cell_"
+          },
+          {
+            "item_path_starts_with": "portable_"
+          },
+          {
+            "item_path_ends_with": "_cell_housing"
+          },
+          {
+            "type": "item",
+            "id": "ae2:creative_item_cell"
+          },
+          {
+            "type": "item",
+            "id": "ae2:creative_fluid_cell"
+          },
+          {
+            "type": "item",
+            "id": "ae2:view_cell"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "ae2:covered_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:covered_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:glass_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:paint_balls"
+            },
+            {
+              "item_path_ends_with": "_lumen_paint_ball"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

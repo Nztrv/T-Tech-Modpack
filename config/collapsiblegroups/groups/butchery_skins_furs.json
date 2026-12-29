@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "butchery_skins_furs",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_skins_furs",
+    "fallback": "Skins, Furs & Pelts"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_skin"
+          },
+          {
+            "item_path_ends_with": "_fur"
+          },
+          {
+            "item_path_ends_with": "_pelt"
+          },
+          {
+            "item_path_ends_with": "_hide"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_starts_with": "drained_"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "cataclysm_building_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.cataclysm_building_blocks",
+    "fallback": "Cataclysm Building Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "cataclysm"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_wall"
+          },
+          {
+            "item_path_ends_with": "_slab"
+          },
+          {
+            "item_path_ends_with": "_stairs"
+          },
+          {
+            "item_path_ends_with": "_bricks"
+          },
+          {
+            "item_path_ends_with": "_pillar"
+          },
+          {
+            "item_path_ends_with": "_tiles"
+          },
+          {
+            "item_path_ends_with": "_block"
+          },
+          {
+            "item_path_ends_with": "_glass"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "id": "cataclysm:polished_sandstone"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:stone_pillar"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:chiseled_stone_brick_pillar"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_falling_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_ignite_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_poison_dart_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:cursed_tombstone"
+            },
+            {
+              "item_path_ends_with": "_spawn_egg"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "butchery_carcasses",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_carcasses",
+    "fallback": "Carcasses"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "item_path_ends_with": "_carcass"
+      },
+      {
+        "not": {
+          "item_path_starts_with": "drained_"
+        }
+      }
+    ]
+  }
+}

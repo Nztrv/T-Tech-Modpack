@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "botania_living_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.botania_living_blocks",
+    "fallback": "Livingwood, Dreamwood & Bricks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "livingwood"
+          },
+          {
+            "item_path_starts_with": "livingrock"
+          },
+          {
+            "item_path_starts_with": "dreamwood"
+          },
+          {
+            "item_path_starts_with": "shimmerwood"
+          },
+          {
+            "item_path_starts_with": "shimmerrock"
+          },
+          {
+            "item_path_starts_with": "mossy_"
+          },
+          {
+            "item_path_starts_with": "chiseled_"
+          },
+          {
+            "item_path_ends_with": "_pavement"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            },
+            {
+              "item_path_ends_with": "_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs"
+            },
+            {
+              "item_path_ends_with": "_wall"
+            },
+            {
+              "item_path_starts_with": "corporea_"
+            },
+            {
+              "item_path_ends_with": "_wand"
+            },
+            {
+              "item_path_starts_with": "twig_wand"
+            },
+            {
+              "item_path_starts_with": "dreamwood_wand"
+            },
+            {
+              "item_path_contains": "quartz"
+            },
+            {
+              "item_path_ends_with": "_shears"
+            },
+            {
+              "item_path_ends_with": "_rod"
+            },
+            {
+              "item_path_ends_with": "_bow"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

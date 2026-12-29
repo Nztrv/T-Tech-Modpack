@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "botania_lenses",
+  "name": {
+    "translate": "collapsible_groups.group.botania_lenses",
+    "fallback": "Mana Lenses"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "item_path_starts_with": "lens_"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

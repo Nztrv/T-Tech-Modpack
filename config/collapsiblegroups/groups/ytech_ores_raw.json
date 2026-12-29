@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "ytech_ores_raw",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_ores_raw",
+    "fallback": "YTech Ores & Raw Metals"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_ore"
+          },
+          {
+            "item_path_starts_with": "raw_"
+          },
+          {
+            "item_path_starts_with": "crushed_"
+          },
+          {
+            "item_path_ends_with": "_gravel_deposit"
+          },
+          {
+            "item_path_ends_with": "_sand_deposit"
+          }
+        ]
+      },
+      {
+        "not": {
+          "type": "item",
+          "id": "ytech:raw_hide"
+        }
+      }
+    ]
+  }
+}

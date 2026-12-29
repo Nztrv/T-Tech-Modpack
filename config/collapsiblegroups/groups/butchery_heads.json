@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "butchery_heads",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_heads",
+    "fallback": "Animal & Mob Heads"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "item_path_ends_with": "_head"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "drained_"
+            },
+            {
+              "item_path_ends_with": "_head_mount"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

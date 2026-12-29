@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "bm_ritual_stones",
+  "name": {
+    "translate": "collapsible_groups.group.bm_ritual_stones",
+    "fallback": "BM Ritual Stones & Tools"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "bloodmagic"
+      },
+      {
+        "item_path_contains": "ritual"
+      },
+      {
+        "not": {
+          "item_path_starts_with": "dungeon_"
+        }
+      }
+    ]
+  }
+}

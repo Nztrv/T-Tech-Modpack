@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "fd_slices_pastries",
+  "name": {
+    "translate": "collapsible_groups.group.fd_slices_pastries",
+    "fallback": "FD Pies & Slices"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "farmersdelight"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_slice"
+          },
+          {
+            "item_path_ends_with": "_pie"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:sweet_berry_cheesecake"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:chocolate_pie"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:cake_slice"
+          }
+        ]
+      }
+    ]
+  }
+}

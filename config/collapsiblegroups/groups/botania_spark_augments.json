@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "botania_spark_augments",
+  "name": {
+    "translate": "collapsible_groups.group.botania_spark_augments",
+    "fallback": "Spark Augments & Mana Gear"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "spark_"
+          },
+          {
+            "type": "item",
+            "id": "botania:spark"
+          },
+          {
+            "item_path_starts_with": "corporea_"
+          },
+          {
+            "item_path_ends_with": "_pool"
+          },
+          {
+            "item_path_ends_with": "_spreader"
+          },
+          {
+            "item_path_ends_with": "_pylon"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            },
+            {
+              "item_path_ends_with": "_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs"
+            },
+            {
+              "item_path_ends_with": "_wall"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

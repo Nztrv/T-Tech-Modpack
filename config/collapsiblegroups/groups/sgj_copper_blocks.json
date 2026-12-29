@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "sgj_copper_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.sgj_copper_blocks",
+    "fallback": "SGJourney Copper Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sgjourney"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_copper_block"
+          },
+          {
+            "item_path_ends_with": "_copper_slab"
+          },
+          {
+            "item_path_ends_with": "_copper_stairs"
+          },
+          {
+            "item_path_ends_with": "_copper_pillar"
+          },
+          {
+            "item_path_ends_with": "_copper_lamp"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_dhd"
+            },
+            {
+              "type": "item",
+              "id": "sgjourney:naquadah_block"
+            },
+            {
+              "type": "item",
+              "id": "sgjourney:raw_naquadah_block"
+            },
+            {
+              "item_path_starts_with": "cut_naquadah"
+            },
+            {
+              "item_path_starts_with": "chiseled_naquadah"
+            },
+            {
+              "item_path_contains": "stargate"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

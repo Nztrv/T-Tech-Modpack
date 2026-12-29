@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "ytech_armor",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_armor",
+    "fallback": "YTech Armor"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_helmet"
+          },
+          {
+            "item_path_ends_with": "_chestplate"
+          },
+          {
+            "item_path_ends_with": "_leggings"
+          },
+          {
+            "item_path_ends_with": "_boots"
+          }
+        ]
+      }
+    ]
+  }
+}

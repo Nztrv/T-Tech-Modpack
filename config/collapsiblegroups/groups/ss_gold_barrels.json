@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_gold_barrels",
+  "name": {
+    "translate": "collapsible_groups.group.ss_gold_barrels",
+    "fallback": "Gold Barrels"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:gold_barrel"
+  }
+}

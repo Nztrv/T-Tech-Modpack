@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "aether_gloves_accessories",
+  "name": {
+    "translate": "collapsible_groups.group.aether_gloves_accessories",
+    "fallback": "Aether Gloves, Capes & Rings"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "aether"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_gloves"
+          },
+          {
+            "item_path_ends_with": "_cape"
+          },
+          {
+            "item_path_ends_with": "_ring"
+          },
+          {
+            "item_path_ends_with": "_pendant"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_trim"
+        }
+      }
+    ]
+  }
+}

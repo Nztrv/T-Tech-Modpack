@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ss_connectors",
+  "name": {
+    "translate": "collapsible_groups.group.ss_connectors",
+    "fallback": "Storage Connectors"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedstorage"
+      },
+      {
+        "item_path_ends_with": "_storage_connector"
+      }
+    ]
+  }
+}

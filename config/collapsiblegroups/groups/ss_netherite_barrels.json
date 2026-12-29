@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_netherite_barrels",
+  "name": {
+    "translate": "collapsible_groups.group.ss_netherite_barrels",
+    "fallback": "Netherite Barrels"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:netherite_barrel"
+  }
+}

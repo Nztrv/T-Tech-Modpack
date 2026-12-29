@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "aether_dungeon_stones",
+  "name": {
+    "translate": "collapsible_groups.group.aether_dungeon_stones",
+    "fallback": "Aether Dungeon Stones"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "aether"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_stone"
+          },
+          {
+            "item_path_ends_with": "_hellfire_stone"
+          },
+          {
+            "item_path_ends_with": "_angelic_stone"
+          },
+          {
+            "item_path_ends_with": "_carved_stone"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs"
+            },
+            {
+              "item_path_ends_with": "_wall"
+            },
+            {
+              "item_path_ends_with": "_trim"
+            },
+            {
+              "type": "item",
+              "id": "aether:holystone"
+            },
+            {
+              "type": "item",
+              "id": "aether:mossy_holystone"
+            },
+            {
+              "type": "item",
+              "id": "aether:quicksoil"
+            },
+            {
+              "type": "item",
+              "id": "aether:icestone"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

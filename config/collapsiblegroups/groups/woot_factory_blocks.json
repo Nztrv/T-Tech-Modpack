@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "woot_factory_blocks",
+  "name": {
+    "translate": "collapsible_groups.group.woot_factory_blocks",
+    "fallback": "Woot Cells, Magmators & Pylons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "woot_revived"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_cell"
+          },
+          {
+            "item_path_ends_with": "_magmator"
+          },
+          {
+            "item_path_ends_with": "_plinth"
+          },
+          {
+            "item_path_ends_with": "_pylon"
+          },
+          {
+            "item_path_starts_with": "factory_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_upgrade"
+        }
+      }
+    ]
+  }
+}

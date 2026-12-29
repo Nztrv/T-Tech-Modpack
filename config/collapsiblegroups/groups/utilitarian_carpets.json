@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "utilitarian_carpets",
+  "name": {
+    "translate": "collapsible_groups.group.utilitarian_carpets",
+    "fallback": "No-Soliciting Carpets"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "utilitarian"
+      },
+      {
+        "item_path_ends_with": "_soliciting_carpet"
+      }
+    ]
+  }
+}

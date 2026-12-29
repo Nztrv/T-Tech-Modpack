@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "bem_cells",
+  "name": {
+    "translate": "collapsible_groups.group.bem_cells",
+    "fallback": "BEM Mana Cells"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botanicalextramachinery"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "mana_storage_cell_"
+          },
+          {
+            "item_path_starts_with": "cell_component_"
+          }
+        ]
+      }
+    ]
+  }
+}

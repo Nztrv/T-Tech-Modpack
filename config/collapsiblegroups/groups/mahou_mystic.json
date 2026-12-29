@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "mahou_mystic",
+  "name": {
+    "translate": "collapsible_groups.group.mahou_mystic",
+    "fallback": "Mahou Mystic Codes & Gems"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "mahoutsukai"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "mystic_"
+          },
+          {
+            "item_path_starts_with": "powdered_"
+          },
+          {
+            "item_path_starts_with": "proximity_"
+          }
+        ]
+      }
+    ]
+  }
+}

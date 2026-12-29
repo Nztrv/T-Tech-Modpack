@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "copperative_doors_trapdoors",
+  "name": {
+    "translate": "collapsible_groups.group.copperative_doors_trapdoors",
+    "fallback": "Copper Doors & Trapdoors"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "copperative"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_copper_door"
+          },
+          {
+            "item_path_ends_with": "_copper_trapdoor"
+          },
+          {
+            "type": "item",
+            "id": "copperative:copper_door"
+          },
+          {
+            "type": "item",
+            "id": "copperative:copper_trapdoor"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "copperative_bricks_tiles",
+  "name": {
+    "translate": "collapsible_groups.group.copperative_bricks_tiles",
+    "fallback": "Copper Bricks & Tiles"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "copperative"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_copper_bricks"
+          },
+          {
+            "item_path_ends_with": "_copper_tiles"
+          },
+          {
+            "item_path_ends_with": "_copper_pillar"
+          },
+          {
+            "type": "item",
+            "id": "copperative:copper_bricks"
+          },
+          {
+            "type": "item",
+            "id": "copperative:copper_tiles"
+          },
+          {
+            "type": "item",
+            "id": "copperative:copper_pillar"
+          }
+        ]
+      }
+    ]
+  }
+}

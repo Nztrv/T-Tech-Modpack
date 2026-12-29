@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "vanilla_stone_variants",
+  "name": {
+    "translate": "collapsible_groups.group.vanilla_stone_variants",
+    "fallback": "Stone & Brick Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "minecraft"
+      },
+      {
+        "any": [
+          {
+            "type": "item",
+            "id": "minecraft:stone"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:smooth_stone"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:cobblestone"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:mossy_cobblestone"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:stone_bricks"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:mossy_stone_bricks"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:cracked_stone_bricks"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:chiseled_stone_bricks"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:bricks"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:mud_bricks"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:packed_mud"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:mud"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:granite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:polished_granite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:diorite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:polished_diorite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:andesite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:polished_andesite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:tuff"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:calcite"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:dripstone_block"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:pointed_dripstone"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:gravel"
+          },
+          {
+            "item_path_ends_with": "deepslate"
+          },
+          {
+            "item_path_starts_with": "deepslate_"
+          },
+          {
+            "item_path_starts_with": "polished_deepslate"
+          },
+          {
+            "item_path_starts_with": "chiseled_deepslate"
+          },
+          {
+            "item_path_starts_with": "cracked_deepslate"
+          },
+          {
+            "item_path_starts_with": "cobbled_deepslate"
+          },
+          {
+            "type": "item",
+            "id": "minecraft:reinforced_deepslate"
+          },
+          {
+            "item_path_starts_with": "infested_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "minecraft:banners"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:beds"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:candles"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:wool_carpets"
+            },
+            {
+              "item_path_ends_with": "_stained_glass"
+            },
+            {
+              "item_path_ends_with": "_stained_glass_pane"
+            },
+            {
+              "item_path_ends_with": "_shulker_box"
+            },
+            {
+              "item_path_ends_with": "_concrete_powder"
+            },
+            {
+              "item_path_ends_with": "_concrete"
+            },
+            {
+              "item_path_ends_with": "_glazed_terracotta"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:terracotta"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:wool"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:boats"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:doors"
+            },
+            {
+              "item_path_ends_with": "_dye"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:fence_gates"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:fences"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:hanging_signs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:signs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:slabs"
+            },
+            {
+              "item_path_ends_with": "_spawn_egg"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:stairs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:trapdoors"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:walls"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:music_discs"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:decorated_pot_sherds"
+            },
+            {
+              "type": "item",
+              "tag": "minecraft:trim_templates"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:enchanted_book"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:lingering_potion"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:painting"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:potion"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:splash_potion"
+            },
+            {
+              "type": "item",
+              "id": "minecraft:tipped_arrow"
+            },
+            {
+              "item_path_contains": "copper_block"
+            },
+            {
+              "item_path_contains": "cut_copper"
+            },
+            {
+              "item_path_ends_with": "_ore"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

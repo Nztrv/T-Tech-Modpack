@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "bm_alchemy",
+  "name": {
+    "translate": "collapsible_groups.group.bm_alchemy",
+    "fallback": "BM Alchemy & Reagents"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "bloodmagic"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "alchemy_"
+          },
+          {
+            "item_path_contains": "reagent"
+          },
+          {
+            "item_path_contains": "flask"
+          },
+          {
+            "item_path_contains": "salts"
+          },
+          {
+            "item_path_starts_with": "corrosive_"
+          },
+          {
+            "item_path_starts_with": "destructive_"
+          },
+          {
+            "item_path_starts_with": "steadfast_"
+          },
+          {
+            "item_path_starts_with": "vengeful_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "dungeon_"
+            },
+            {
+              "item_path_contains": "anointment"
+            },
+            {
+              "item_path_contains": "rune"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

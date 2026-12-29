@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "cataclysm_spawn_eggs",
+  "name": {
+    "translate": "collapsible_groups.group.cataclysm_spawn_eggs",
+    "fallback": "Cataclysm Spawn Eggs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "cataclysm"
+      },
+      {
+        "item_path_ends_with": "_spawn_egg"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "id": "cataclysm:polished_sandstone"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:stone_pillar"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:chiseled_stone_brick_pillar"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_falling_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_ignite_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_poison_dart_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:cursed_tombstone"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

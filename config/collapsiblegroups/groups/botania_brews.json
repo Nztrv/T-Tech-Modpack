@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "botania_brews",
+  "name": {
+    "translate": "collapsible_groups.group.botania_brews",
+    "fallback": "Botania Brews & Incense"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "brew_"
+          },
+          {
+            "type": "item",
+            "id": "botania:incense_stick"
+          },
+          {
+            "type": "item",
+            "id": "botania:vial"
+          },
+          {
+            "type": "item",
+            "id": "botania:flask"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

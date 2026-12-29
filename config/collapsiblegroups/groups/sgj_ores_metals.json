@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "sgj_ores_metals",
+  "name": {
+    "translate": "collapsible_groups.group.sgj_ores_metals",
+    "fallback": "SGJourney Ores & Metals"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sgjourney"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_ore"
+          },
+          {
+            "item_path_starts_with": "naquadah_"
+          },
+          {
+            "item_path_starts_with": "trinium_"
+          },
+          {
+            "item_path_starts_with": "naquadria_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_dhd"
+            },
+            {
+              "type": "item",
+              "id": "sgjourney:naquadah_block"
+            },
+            {
+              "type": "item",
+              "id": "sgjourney:raw_naquadah_block"
+            },
+            {
+              "item_path_starts_with": "cut_naquadah"
+            },
+            {
+              "item_path_starts_with": "chiseled_naquadah"
+            },
+            {
+              "item_path_contains": "stargate"
+            },
+            {
+              "item_path_ends_with": "_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs"
+            },
+            {
+              "item_path_ends_with": "_pillar"
+            },
+            {
+              "item_path_ends_with": "_copper_block"
+            },
+            {
+              "item_path_ends_with": "_copper_slab"
+            },
+            {
+              "item_path_ends_with": "_copper_stairs"
+            },
+            {
+              "item_path_ends_with": "_copper_pillar"
+            },
+            {
+              "item_path_ends_with": "_copper_lamp"
+            },
+            {
+              "item_path_ends_with": "_crystal"
+            },
+            {
+              "item_path_ends_with": "_iris"
+            },
+            {
+              "item_path_ends_with": "_graver"
+            },
+            {
+              "item_path_ends_with": "_bearing"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

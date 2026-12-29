@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "bem_materials_sparks",
+  "name": {
+    "translate": "collapsible_groups.group.bem_materials_sparks",
+    "fallback": "BEM Ingots, Dragonstone & Sparks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botanicalextramachinery"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_spark"
+          },
+          {
+            "item_path_ends_with": "_ingot"
+          },
+          {
+            "item_path_ends_with": "_ingot_block"
+          },
+          {
+            "item_path_ends_with": "_ingot_block_item"
+          },
+          {
+            "item_path_ends_with": "_dragonstone"
+          },
+          {
+            "item_path_ends_with": "_dragonstone_block"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "base_"
+            },
+            {
+              "item_path_starts_with": "upgraded_"
+            },
+            {
+              "item_path_starts_with": "advanced_"
+            },
+            {
+              "item_path_starts_with": "ultimate_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

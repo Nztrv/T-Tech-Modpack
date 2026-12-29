@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "evilcraft_blood_promises",
+  "name": {
+    "translate": "collapsible_groups.group.evilcraft_blood_promises",
+    "fallback": "EvilCraft Blood & Promises"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "evilcraft"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "blood_"
+          },
+          {
+            "item_path_starts_with": "promise_"
+          },
+          {
+            "item_path_starts_with": "bowl_"
+          },
+          {
+            "item_path_starts_with": "vengeance_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_spawn_egg"
+            },
+            {
+              "item_path_starts_with": "dark_"
+            },
+            {
+              "item_path_starts_with": "undead_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "mahou_scrolls",
+  "name": {
+    "translate": "collapsible_groups.group.mahou_scrolls",
+    "fallback": "Mahou Scrolls"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "mahoutsukai"
+      },
+      {
+        "item_path_starts_with": "scroll_"
+      }
+    ]
+  }
+}

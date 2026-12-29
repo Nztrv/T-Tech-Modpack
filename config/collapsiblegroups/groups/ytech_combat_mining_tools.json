@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "ytech_combat_mining_tools",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_combat_mining_tools",
+    "fallback": "YTech Tools & Weapons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_pickaxe"
+          },
+          {
+            "item_path_ends_with": "_axe"
+          },
+          {
+            "item_path_ends_with": "_shovel"
+          },
+          {
+            "item_path_ends_with": "_hoe"
+          },
+          {
+            "item_path_ends_with": "_sword"
+          },
+          {
+            "item_path_ends_with": "_spear"
+          },
+          {
+            "item_path_ends_with": "_spear_in_hand"
+          },
+          {
+            "item_path_ends_with": "_spear_throwing"
+          },
+          {
+            "item_path_ends_with": "_arrow"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_part"
+            },
+            {
+              "item_path_ends_with": "_mold"
+            },
+            {
+              "item_path_ends_with": "_pattern"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

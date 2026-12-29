@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "lost_aether_gale",
+  "name": {
+    "translate": "collapsible_groups.group.lost_aether_gale",
+    "fallback": "Gale Dungeon Stones"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "lost_aether_content"
+      },
+      {
+        "item_path_contains": "gale_"
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_trim"
+        }
+      }
+    ]
+  }
+}

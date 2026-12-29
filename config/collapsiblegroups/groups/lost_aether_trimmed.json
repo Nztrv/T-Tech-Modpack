@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "lost_aether_trimmed",
+  "name": {
+    "translate": "collapsible_groups.group.lost_aether_trimmed",
+    "fallback": "Lost Aether Trimmed Gear"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "lost_aether_content"
+      },
+      {
+        "item_path_ends_with": "_trim"
+      }
+    ]
+  }
+}

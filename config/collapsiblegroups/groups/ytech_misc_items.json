@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "ytech_misc_items",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_misc_items",
+    "fallback": "YTech Buckets & Relics"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "any": [
+          {
+            "item_path_contains": "clay_bucket"
+          },
+          {
+            "item_path_starts_with": "divining_rod"
+          },
+          {
+            "type": "item",
+            "id": "ytech:basket"
+          },
+          {
+            "type": "item",
+            "id": "ytech:basket_filled"
+          },
+          {
+            "type": "item",
+            "id": "ytech:strainer"
+          },
+          {
+            "type": "item",
+            "id": "ytech:unlit_torch"
+          },
+          {
+            "type": "item",
+            "id": "ytech:chlorite_bracelet"
+          },
+          {
+            "type": "item",
+            "id": "ytech:shell_beads"
+          },
+          {
+            "type": "item",
+            "id": "ytech:lion_man"
+          },
+          {
+            "type": "item",
+            "id": "ytech:venus_of_hohle_fels"
+          },
+          {
+            "type": "item",
+            "id": "ytech:wild_horse"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_starts_with": "unfired_"
+        }
+      }
+    ]
+  }
+}

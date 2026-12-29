@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "mahou_weapons",
+  "name": {
+    "translate": "collapsible_groups.group.mahou_weapons",
+    "fallback": "Mahou Weapons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "mahoutsukai"
+      },
+      {
+        "item_path_starts_with": "weapon_"
+      }
+    ]
+  }
+}

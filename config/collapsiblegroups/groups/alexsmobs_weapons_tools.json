@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "alexsmobs_weapons_tools",
+  "name": {
+    "translate": "collapsible_groups.group.alexsmobs_weapons_tools",
+    "fallback": "Alex's Mobs Tools & Weapons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "alexsmobs"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_sword"
+          },
+          {
+            "item_path_ends_with": "_pickaxe"
+          },
+          {
+            "item_path_ends_with": "_shield"
+          },
+          {
+            "item_path_ends_with": "_bow"
+          },
+          {
+            "item_path_ends_with": "_arrow"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:tendon_whip"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:vine_lasso"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:blood_sprayer"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:hemolymph_blaster"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:stink_ray"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:dimensional_carver"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:shattered_dimensional_carver"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:squid_grapple"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:pocket_sand"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:echolocator"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:endolocator"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:pupfish_locator"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:falconry_glove"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:straddleboard"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_starts_with": "spawn_egg_"
+        }
+      }
+    ]
+  }
+}

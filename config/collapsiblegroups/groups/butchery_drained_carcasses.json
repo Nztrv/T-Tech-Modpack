@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "butchery_drained_carcasses",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_drained_carcasses",
+    "fallback": "Drained Carcasses & Corpses"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "item_path_starts_with": "drained_"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "mc_suspicious_stews",
+  "name": {
+    "translate": "collapsible_groups.group.mc_suspicious_stews",
+    "fallback": "Suspicious Stews"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "minecraft:suspicious_stew"
+  }
+}

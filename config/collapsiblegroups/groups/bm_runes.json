@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "bm_runes",
+  "name": {
+    "translate": "collapsible_groups.group.bm_runes",
+    "fallback": "BM Altar Runes"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "bloodmagic"
+      },
+      {
+        "item_path_contains": "rune"
+      }
+    ]
+  }
+}

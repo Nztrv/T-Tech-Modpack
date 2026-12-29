@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "alexsmobs_spawn_eggs",
+  "name": {
+    "translate": "collapsible_groups.group.alexsmobs_spawn_eggs",
+    "fallback": "Alex's Mobs Spawn Eggs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "alexsmobs"
+      },
+      {
+        "item_path_starts_with": "spawn_egg_"
+      }
+    ]
+  }
+}

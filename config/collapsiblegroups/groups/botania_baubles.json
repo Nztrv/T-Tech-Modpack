@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "botania_baubles",
+  "name": {
+    "translate": "collapsible_groups.group.botania_baubles",
+    "fallback": "Botania Rings, Belts & Baubles"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_ring"
+          },
+          {
+            "item_path_ends_with": "_belt"
+          },
+          {
+            "item_path_ends_with": "_cloak"
+          },
+          {
+            "item_path_ends_with": "_pendant"
+          },
+          {
+            "item_path_ends_with": "_amulet"
+          },
+          {
+            "item_path_ends_with": "_tiara"
+          },
+          {
+            "item_path_ends_with": "_circlet"
+          },
+          {
+            "item_path_ends_with": "_charm"
+          },
+          {
+            "item_path_starts_with": "super_"
+          },
+          {
+            "type": "item",
+            "id": "botania:tiny_planet"
+          },
+          {
+            "type": "item",
+            "id": "botania:blood_pendant"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            },
+            {
+              "item_path_starts_with": "cosmetic_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

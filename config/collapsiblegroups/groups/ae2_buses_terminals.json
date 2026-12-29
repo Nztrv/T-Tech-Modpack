@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "ae2_buses_terminals",
+  "name": {
+    "translate": "collapsible_groups.group.ae2_buses_terminals",
+    "fallback": "AE2 Buses, Terminals & P2P"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ae2"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_bus"
+          },
+          {
+            "item_path_ends_with": "_terminal"
+          },
+          {
+            "item_path_ends_with": "_p2p_tunnel"
+          },
+          {
+            "item_path_ends_with": "_plane"
+          },
+          {
+            "item_path_ends_with": "_emitter"
+          },
+          {
+            "item_path_ends_with": "_interface"
+          },
+          {
+            "item_path_ends_with": "_provider"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "tag": "ae2:covered_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:covered_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:glass_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:smart_dense_cable"
+            },
+            {
+              "type": "item",
+              "tag": "ae2:paint_balls"
+            },
+            {
+              "item_path_ends_with": "_lumen_paint_ball"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

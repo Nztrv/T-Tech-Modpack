@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "copperative_redstone",
+  "name": {
+    "translate": "collapsible_groups.group.copperative_redstone",
+    "fallback": "Copper Redstone"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "copperative"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_piston"
+          },
+          {
+            "item_path_ends_with": "_sticky_piston"
+          },
+          {
+            "item_path_ends_with": "_observer"
+          },
+          {
+            "item_path_ends_with": "_dispenser"
+          },
+          {
+            "item_path_ends_with": "_dropper"
+          },
+          {
+            "item_path_ends_with": "_repeater"
+          },
+          {
+            "item_path_ends_with": "_comparator"
+          },
+          {
+            "item_path_ends_with": "_lever"
+          },
+          {
+            "item_path_ends_with": "_relayer"
+          },
+          {
+            "item_path_ends_with": "_toggler"
+          },
+          {
+            "item_path_ends_with": "_crank"
+          },
+          {
+            "item_path_ends_with": "_cog_block"
+          },
+          {
+            "item_path_ends_with": "_powered_rail"
+          },
+          {
+            "item_path_ends_with": "_headlight"
+          },
+          {
+            "type": "item",
+            "id": "copperative:crank"
+          },
+          {
+            "type": "item",
+            "id": "copperative:toggler"
+          },
+          {
+            "type": "item",
+            "id": "copperative:headlight"
+          }
+        ]
+      }
+    ]
+  }
+}

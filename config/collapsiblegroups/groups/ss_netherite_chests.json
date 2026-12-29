@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_netherite_chests",
+  "name": {
+    "translate": "collapsible_groups.group.ss_netherite_chests",
+    "fallback": "Netherite Chests"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:netherite_chest"
+  }
+}

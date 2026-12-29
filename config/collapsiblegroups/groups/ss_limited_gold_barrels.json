@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ss_limited_gold_barrels",
+  "name": {
+    "translate": "collapsible_groups.group.ss_limited_gold_barrels",
+    "fallback": "Limited Gold Barrels"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "sophisticatedstorage"
+      },
+      {
+        "item_path_starts_with": "limited_gold_barrel_"
+      }
+    ]
+  }
+}

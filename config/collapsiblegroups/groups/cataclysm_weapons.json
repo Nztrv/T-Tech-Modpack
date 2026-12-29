@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "cataclysm_weapons",
+  "name": {
+    "translate": "collapsible_groups.group.cataclysm_weapons",
+    "fallback": "Cataclysm Weapons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "cataclysm"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_sword"
+          },
+          {
+            "item_path_ends_with": "_pickaxe"
+          },
+          {
+            "item_path_ends_with": "_shield"
+          },
+          {
+            "item_path_ends_with": "_hammer"
+          },
+          {
+            "item_path_ends_with": "_bow"
+          },
+          {
+            "item_path_ends_with": "_crossbow"
+          },
+          {
+            "item_path_ends_with": "_throwing"
+          },
+          {
+            "item_path_ends_with": "_blade"
+          },
+          {
+            "item_path_ends_with": "_axe"
+          },
+          {
+            "item_path_ends_with": "_spear"
+          },
+          {
+            "item_path_ends_with": "_gauntlet"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "id": "cataclysm:polished_sandstone"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:stone_pillar"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:chiseled_stone_brick_pillar"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_falling_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_ignite_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:sandstone_poison_dart_trap"
+            },
+            {
+              "type": "item",
+              "id": "cataclysm:cursed_tombstone"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

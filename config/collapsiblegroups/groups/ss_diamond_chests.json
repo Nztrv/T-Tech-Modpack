@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "ss_diamond_chests",
+  "name": {
+    "translate": "collapsible_groups.group.ss_diamond_chests",
+    "fallback": "Diamond Chests"
+  },
+  "enabled": true,
+  "filter": {
+    "type": "item",
+    "id": "sophisticatedstorage:diamond_chest"
+  }
+}

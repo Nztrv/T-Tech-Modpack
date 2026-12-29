@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "occultism_divination_tools",
+  "name": {
+    "translate": "collapsible_groups.group.occultism_divination_tools",
+    "fallback": "Occultism Tools & Rods"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "occultism"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "divination_"
+          },
+          {
+            "item_path_ends_with": "_pickaxe"
+          },
+          {
+            "item_path_ends_with": "_axe"
+          },
+          {
+            "item_path_ends_with": "_knife"
+          },
+          {
+            "item_path_ends_with": "_shovel"
+          },
+          {
+            "item_path_ends_with": "_sword"
+          },
+          {
+            "item_path_contains": "butcher_knife"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "ritual_dummy/"
+            },
+            {
+              "item_path_starts_with": "spawn_egg"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

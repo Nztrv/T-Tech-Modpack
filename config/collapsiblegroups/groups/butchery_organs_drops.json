@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "butchery_organs_drops",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_organs_drops",
+    "fallback": "Organs & Misc Drops"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_heart"
+          },
+          {
+            "item_path_ends_with": "_brain"
+          },
+          {
+            "item_path_ends_with": "_liver"
+          },
+          {
+            "item_path_ends_with": "_kidney"
+          },
+          {
+            "item_path_ends_with": "_lung"
+          },
+          {
+            "item_path_ends_with": "_intestine"
+          },
+          {
+            "item_path_ends_with": "_stomach"
+          },
+          {
+            "item_path_ends_with": "_blood"
+          },
+          {
+            "item_path_ends_with": "_eye"
+          },
+          {
+            "item_path_ends_with": "_bone"
+          },
+          {
+            "item_path_ends_with": "_fat"
+          },
+          {
+            "item_path_ends_with": "_feathers"
+          },
+          {
+            "item_path_ends_with": "_feather"
+          },
+          {
+            "item_path_ends_with": "_wool"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "drained_"
+            },
+            {
+              "item_path_starts_with": "cooked_"
+            },
+            {
+              "item_path_starts_with": "raw_"
+            },
+            {
+              "item_path_ends_with": "_carcass"
+            },
+            {
+              "item_path_ends_with": "_head"
+            },
+            {
+              "item_path_ends_with": "_head_mount"
+            },
+            {
+              "item_path_ends_with": "_corpse"
+            },
+            {
+              "item_path_ends_with": "_skeleton"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "occultism_advancement_icons",
+  "name": {
+    "translate": "collapsible_groups.group.occultism_advancement_icons",
+    "fallback": "Occultism Icons"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "occultism"
+      },
+      {
+        "item_path_ends_with": "_icon"
+      }
+    ]
+  }
+}

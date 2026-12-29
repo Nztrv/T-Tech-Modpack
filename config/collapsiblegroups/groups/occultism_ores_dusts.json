@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "occultism_ores_dusts",
+  "name": {
+    "translate": "collapsible_groups.group.occultism_ores_dusts",
+    "fallback": "Occultism Ores, Dusts & Ingots"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "occultism"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_dust"
+          },
+          {
+            "item_path_ends_with": "_ore"
+          },
+          {
+            "item_path_ends_with": "_ore_deepslate"
+          },
+          {
+            "item_path_ends_with": "_ingot"
+          },
+          {
+            "item_path_ends_with": "_nugget"
+          },
+          {
+            "item_path_ends_with": "_block"
+          },
+          {
+            "item_path_starts_with": "raw_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "ritual_dummy_"
+            },
+            {
+              "item_path_starts_with": "otherworld_"
+            },
+            {
+              "item_path_starts_with": "otherstone_"
+            },
+            {
+              "item_path_starts_with": "storage_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

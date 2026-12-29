@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "fd_drinks",
+  "name": {
+    "translate": "collapsible_groups.group.fd_drinks",
+    "fallback": "FD Drinks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "farmersdelight"
+      },
+      {
+        "any": [
+          {
+            "type": "item",
+            "id": "farmersdelight:apple_cider"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:melon_juice"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:hot_cocoa"
+          },
+          {
+            "type": "item",
+            "id": "farmersdelight:milk_bottle"
+          }
+        ]
+      }
+    ]
+  }
+}

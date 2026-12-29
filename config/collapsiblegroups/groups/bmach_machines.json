@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "bmach_machines",
+  "name": {
+    "translate": "collapsible_groups.group.bmach_machines",
+    "fallback": "Botanical Machinery"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botanicalmachinery"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "mechanical_"
+          },
+          {
+            "type": "item",
+            "id": "botanicalmachinery:alfheim_market"
+          },
+          {
+            "type": "item",
+            "id": "botanicalmachinery:industrial_agglomeration_factory"
+          },
+          {
+            "type": "item",
+            "id": "botanicalmachinery:mana_battery"
+          },
+          {
+            "type": "item",
+            "id": "botanicalmachinery:mana_battery_creative"
+          }
+        ]
+      }
+    ]
+  }
+}

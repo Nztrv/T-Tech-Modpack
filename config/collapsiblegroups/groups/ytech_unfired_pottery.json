@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ytech_unfired_pottery",
+  "name": {
+    "translate": "collapsible_groups.group.ytech_unfired_pottery",
+    "fallback": "YTech Unfired Clay"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "ytech"
+      },
+      {
+        "item_path_starts_with": "unfired_"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "butchery_head_mounts",
+  "name": {
+    "translate": "collapsible_groups.group.butchery_head_mounts",
+    "fallback": "Head Mounts"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "butchery"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_head_mount"
+          },
+          {
+            "type": "item",
+            "id": "butchery:empty_head_mount"
+          }
+        ]
+      }
+    ]
+  }
+}

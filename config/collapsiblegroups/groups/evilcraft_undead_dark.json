@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "evilcraft_undead_dark",
+  "name": {
+    "translate": "collapsible_groups.group.evilcraft_undead_dark",
+    "fallback": "EvilCraft Dark & Undead Blocks"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "evilcraft"
+      },
+      {
+        "any": [
+          {
+            "item_path_starts_with": "dark_"
+          },
+          {
+            "item_path_starts_with": "undead_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_spawn_egg"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "woot_dye_plates",
+  "name": {
+    "translate": "collapsible_groups.group.woot_dye_plates",
+    "fallback": "Woot Dye Plates"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "woot_revived"
+      },
+      {
+        "item_path_ends_with": "_dye_plate"
+      }
+    ]
+  }
+}

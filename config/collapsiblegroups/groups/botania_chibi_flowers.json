@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "botania_chibi_flowers",
+  "name": {
+    "translate": "collapsible_groups.group.botania_chibi_flowers",
+    "fallback": "Chibi Flowers"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "botania"
+      },
+      {
+        "item_path_ends_with": "_chibi"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_mystical_flower"
+            },
+            {
+              "item_path_ends_with": "_double_flower"
+            },
+            {
+              "item_path_ends_with": "_floating_flower"
+            },
+            {
+              "item_path_ends_with": "_mushroom"
+            },
+            {
+              "item_path_ends_with": "_petal"
+            },
+            {
+              "item_path_ends_with": "_petal_block"
+            },
+            {
+              "item_path_starts_with": "floating_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

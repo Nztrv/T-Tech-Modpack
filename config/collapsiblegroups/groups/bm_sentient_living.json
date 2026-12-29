@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "bm_sentient_living",
+  "name": {
+    "translate": "collapsible_groups.group.bm_sentient_living",
+    "fallback": "BM Sentient & Living Gear"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "bloodmagic"
+      },
+      {
+        "any": [
+          {
+            "item_path_contains": "sentient"
+          },
+          {
+            "item_path_contains": "living"
+          },
+          {
+            "item_path_starts_with": "soulsword"
+          },
+          {
+            "item_path_starts_with": "soulaxe"
+          },
+          {
+            "item_path_starts_with": "soulpickaxe"
+          },
+          {
+            "item_path_starts_with": "soulshovel"
+          },
+          {
+            "item_path_starts_with": "soulscythe"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "dungeon_"
+            },
+            {
+              "item_path_contains": "anointment"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

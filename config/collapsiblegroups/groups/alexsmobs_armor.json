@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "alexsmobs_armor",
+  "name": {
+    "translate": "collapsible_groups.group.alexsmobs_armor",
+    "fallback": "Alex's Mobs Armor & Wearables"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "alexsmobs"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_helmet"
+          },
+          {
+            "item_path_ends_with": "_chestplate"
+          },
+          {
+            "item_path_ends_with": "_leggings"
+          },
+          {
+            "item_path_ends_with": "_boots"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:fedora"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:sombrero"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:frontier_cap"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:moose_headgear"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:spiked_turtle_shell"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:unsettling_kimono"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:novelty_hat"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:pigshoes"
+          },
+          {
+            "type": "item",
+            "id": "alexsmobs:tarantula_hawk_elytra"
+          }
+        ]
+      }
+    ]
+  }
+}
