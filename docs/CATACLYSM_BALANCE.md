@@ -37,14 +37,14 @@ Baseline attributes verified via `javap` from `L_Enders_Cataclysm-3.31.jar`. Kub
 
 | Mob | Base HP → Scaled HP | Base ATK → Scaled ATK | Armor (Base → Scaled) | Net Dmg vs Copper Armor (% of 20 HP) | Other Overrides |
 |---|---|---|---|---|---|
-| `cataclysm:ancient_remnant` | `450` → **`198`** (`×0.44`) | `25.0` → **`6.0`** (`×0.24`) | `12.0 / 4.0T` → **`4.0 / 0.0T`** | Normal `4.8` (`24%`), Heavy `6.2–7.7` (`31–39%`, ~3 hits) | `nature_heal = 2.5`, `damage_cap = 20.0`, `dps_cap = 35.0`, `earthquake = 5.5`, `stele = 5.5`, `charge_hp = 0.04`, `hp = 0.02`, `stomp_hp = 0.02` |
+| `cataclysm:ancient_remnant` | `450` → **`20.0`** (KJS; TOML `health_multiplier = 1.0`) | `25.0` → **`6.0`** (`×0.24`) | **Native `12.0 / 4.0T` (unmodified)** | Normal `4.8` (`24%`), Heavy `6.2–7.7` (`31–39%`, ~3 hits) | Resistances removed: `knockback_resistance = 0.0` (KJS), `nature_heal = 0.0`, `damage_cap = 1000000.0`, `dps_cap = 1000000.0`, `range_cap = 1000000.0`, `earthquake = 5.5`, `stele = 5.5`, `charge_hp = 0.04`, `hp = 0.02`, `stomp_hp = 0.02` |
 | `cataclysm:kobolediator` | `180` → **`75.6`** (`×0.42`) | `14.0` → **`6.3`** (`×0.45`) | `10.0` → **`4.0`** | `5.08` (`25.4%`) | `ignore_mobgriefing = false` |
 | `cataclysm:wadjet` | `150` → **`72.0`** (`×0.48`) | `11.0` → **`5.5`** (`×0.50`) | `5.0` (unchanged) | `4.35` (`21.7%`) | `sandstorm = 3.5`, `stele = 5.0` |
 | `cataclysm:koboleton` | `25` → **`20.0`** (KJS) | `3.0` → **`3.5`** (KJS) | `0.0` (unchanged) | `2.63` (`13.1%`) | 3–4 Copper hits to kill; natural world spawn weight `0` |
 
-### Ancient Remnant Fight Duration Estimate
-- Against `4.0` armor / `0.0` toughness, Copper weapons retain `~86–89%` of raw damage (~`3.1–5.4` effective DPS at 50% uptime).
-- `198 HP` ÷ `3.1–5.4 eff DPS` ≈ **`37–64 s`** sustained combat (**~45–75 s** with dodging, telegraphed attacks, and minor `2.5` nature healing).
+### Ancient Remnant Fight Notes
+- Retains full native `12.0` Armor and `4.0` Armor Toughness, with `20.0` Max Health and no resistances/caps/passive healing (`knockback_resistance = 0.0`, `nature_heal = 0.0`, `damage_cap = dps_cap = range_cap = 1000000.0`).
+- `health_multiplier` is kept neutral (`1.0`) in `config/cataclysm-common.toml` because ForgeConfigSpec enforces a `0.1` minimum (`45 HP`); KubeJS clears `MAX_HEALTH` modifiers and sets the base value directly to `20.0`.
 
 ---
 

@@ -18,7 +18,7 @@ hash = "a2fac3f72345caed119ec8d73a02907275520c3537eb7be41961b9c6d656a215"
 
 [[files]]
 file = "config/cataclysm-common.toml"
-hash = "7886a5bb41f40bdfa4ba0e1bfc1d9d41a4852ddb2e0c3a30db09447caf522388"
+hash = "e16c8a1276a8ab8426abe5dbb54337abd06b5b9ebe6b4b13e8e8c0f573740049"
 
 [[files]]
 file = "config/collapsiblegroups/collapsiblegroups.toml"
@@ -314,7 +314,7 @@ hash = "f3975effe78b0f395f67ceae0abedd59c8ebe3f85f007e782d5ae20a1cf468c4"
 
 [[files]]
 file = "docs/CATACLYSM_BALANCE.md"
-hash = "ec62223195f2b8b2a893efe6b542d608b10e4330e1d5aa07c19f64d9e0812473"
+hash = "16118f0030818f04080726bbd1923a074c8ae105b2b655a501262282f5c42f64"
 
 [[files]]
 file = "docs/STORAGE_PROGRESSION.md"
@@ -642,7 +642,7 @@ hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
 
 [[files]]
 file = "kubejs/server_scripts/balance/cataclysm_copper_scaling.js"
-hash = "0443304d8f19c36e3d384ba2cc2a52c657246b329f6ed792d732b1a60d2d32d9"
+hash = "6be75085a106f4ae9b5fcdec61ac14beca85970d71424127a9844c49440c0988"
 
 [[files]]
 file = "kubejs/server_scripts/compat/ytech_butchery_loot.js"

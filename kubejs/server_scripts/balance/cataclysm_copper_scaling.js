@@ -19,9 +19,12 @@
 
 const _CatAttributes = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
 
-function _setBaseAttribute(entity, attr, value) {
+function _setBaseAttribute(entity, attr, value, clearModifiers) {
   var inst = entity.getAttribute(attr)
   if (inst != null) {
+    if (clearModifiers) {
+      inst.removeModifiers()
+    }
     inst.setBaseValue(value)
   }
 }
@@ -44,17 +47,19 @@ EntityEvents.spawned(event => {
   if (pdata.getBoolean('pack_scaled')) return
 
   if (entityType === 'cataclysm:ancient_remnant') {
-    // Reduce native 12.0 armor / 4.0 toughness so Copper weapons deal meaningful damage
-    _setBaseAttribute(entity, _CatAttributes.ARMOR, 4.0)
-    _setBaseAttribute(entity, _CatAttributes.ARMOR_TOUGHNESS, 0.0)
+    // Keep native 12.0 armor / 4.0 armor toughness unmodified.
+    // Set exact 20.0 HP and strip knockback resistance (caps/regen disabled in cataclysm-common.toml).
+    _setBaseAttribute(entity, _CatAttributes.MAX_HEALTH, 20.0, true)
+    entity.setHealth(20.0)
+    _setBaseAttribute(entity, _CatAttributes.KNOCKBACK_RESISTANCE, 0.0, true)
   } else if (entityType === 'cataclysm:kobolediator') {
     // Reduce native 10.0 armor to 4.0
-    _setBaseAttribute(entity, _CatAttributes.ARMOR, 4.0)
+    _setBaseAttribute(entity, _CatAttributes.ARMOR, 4.0, false)
   } else if (entityType === 'cataclysm:koboleton') {
     // Native: 25 HP / 3.0 ATK -> target 20 HP (3-4 Copper hits) / 3.5 ATK (~2.6 net dmg = 13% HP)
-    _setBaseAttribute(entity, _CatAttributes.MAX_HEALTH, 20.0)
+    _setBaseAttribute(entity, _CatAttributes.MAX_HEALTH, 20.0, false)
     entity.setHealth(20.0)
-    _setBaseAttribute(entity, _CatAttributes.ATTACK_DAMAGE, 3.5)
+    _setBaseAttribute(entity, _CatAttributes.ATTACK_DAMAGE, 3.5, false)
   }
 
   pdata.putBoolean('pack_scaled', true)

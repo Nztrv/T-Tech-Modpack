@@ -18,24 +18,24 @@
 		ancient_desert_stele_damage = 5.5
 
 		[mobs.ancient_remnant.combat_config]
-			# Scale mob health by this value (450 * 0.44 = 198 HP)
-			health_multiplier = 0.44
+			# Neutral multiplier (TOML min is 0.1 = 45 HP); exact 20.0 HP is set in KubeJS
+			health_multiplier = 1.0
 			# Scale mob attack damage by this value (25.0 * 0.24 = 6.0 base ATK)
 			attack_multiplier = 0.24
 
 		[mobs.ancient_remnant.cap_config]
-			# Damage Cap (default: 350.0)
-			damage_cap = 20.0
-			# Dps Cap (default: 350.0)
-			dps_cap = 35.0
+			# Remove per-hit damage cap
+			damage_cap = 1000000.0
+			# Remove DPS bucket cap
+			dps_cap = 1000000.0
 			# DPS Limit Time
 			dps_limit_time = 20
-			# Range Cap
-			range_cap = 14.0
+			# Remove long-range damage resistance
+			range_cap = 1000000.0
 
 		[mobs.ancient_remnant.nature_heal_config]
-			# Nature Heal (default: 25.0 in PI/3.31, reduced for Copper-Age DPS)
-			nature_heal = 2.5
+			# Disable passive boss regeneration
+			nature_heal = 0.0
 
 		[mobs.ancient_remnant.respawner_config]
 			# Allow respawning via Necklace of the Desert
