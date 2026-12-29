@@ -5,6 +5,10 @@ file = "config/Butchery.toml"
 hash = "b87e5f87b9cbfc95a21dfddd05a51e92369d79ce24e82e5fd554e2847c924299"
 
 [[files]]
+file = "config/alexsmobs.toml"
+hash = "b3d6aea141754ce7cd96c46d55ba17ddb3224ee4f3f4b7e028ae67fe291bf3b8"
+
+[[files]]
 file = "config/almostunified/duplicates.json"
 hash = "f691adbc09657b01c03384ec2a08c17d519fa37047b5b79ed78f6653304b5f4d"
 
@@ -285,6 +289,18 @@ file = "config/collapsiblegroups/groups/ytech_tanning_racks.json"
 hash = "07fda0a1efd7b37948c574bbf6ff30d977cdb92f9fe4290ab8b4fd59aeed288d"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "b1caf5708ed5f48f977ab66ec18df7bfe37e1d01144aab5d73c7eda9dc36ea74"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/mob_trophies.snbt"
+hash = "a83e1da2fe82fc4a912592873ec3cd484958af86f19c0adb624763a620bff180"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
+
+[[files]]
 file = "config/hardcore_torches-common.toml"
 hash = "2ca6d9a21ac4715e3be7e3da6796e00b4be945374a33603c7a546c0dea470957"
 
@@ -305,12 +321,20 @@ file = "config/ytech-common.toml"
 hash = "4248e8b3fa603c727f85a868ed681f6ee6312c27389cdbc4a230167cbf9ebac7"
 
 [[files]]
+file = "defaultconfigs/ftbessentials-server.snbt"
+hash = "7a89924d0f419d2c39917c58bfd837711ad0cc9330bc1dbbfe2276b4a77ca230"
+
+[[files]]
 file = "defaultconfigs/respawn-server.toml"
 hash = "94c87d2386c72f4dc44e0eab6ec37d982cd4c1c60a7c63f6986c27e3b8da6b9c"
 
 [[files]]
 file = "defaultconfigs/sophisticatedbackpacks-server.toml"
 hash = "f3975effe78b0f395f67ceae0abedd59c8ebe3f85f007e782d5ae20a1cf468c4"
+
+[[files]]
+file = "defaultconfigs/trophymanager-server.toml"
+hash = "775d0dec12e6862e03c147291bf07e812ff273275fb877ef31d495f2b5b127f8"
 
 [[files]]
 file = "docs/CATACLYSM_BALANCE.md"
@@ -475,6 +499,26 @@ hash = "62250091fa8cdb84cd7c2aa1335308df257961ecb35926e957732f5993645213"
 [[files]]
 file = "kubejs/data/hardcore_torches/tags/items/damage_torch_light_items.json"
 hash = "dd5d79be394d6c62b91b2d7058306aa07a18896379e9bee6f8d00163a21154f0"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_desert.json"
+hash = "2cc32e7374c519e334b735c1c418ab7cbf6e720a5e1bb748f269d56f4ac48654"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_plains.json"
+hash = "dca572856161c66b303e82a3f4527492462eaf6431470076221537a1b48796c2"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_savanna.json"
+hash = "9abebc2f178517ea3253bc4b8f0ec085075aa7624c75bf708e5594f2df681d27"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_snowy.json"
+hash = "0e29b03abbb98b69e8e58a4eb4bdb8ff2b7b3c1275f09c120bc434133a4d0203"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_taiga.json"
+hash = "11642f1c88545956804c4392f1c2057a077b23595546bfc1562f8fbff536b191"
 
 [[files]]
 file = "kubejs/data/moderner_beta/tags/worldgen/biome/surface_config/sand.json"
@@ -653,6 +697,10 @@ file = "kubejs/server_scripts/loot/cataclysm_boss_drops.js"
 hash = "05f2624078eeb09d9c99cb71b224f71a384a0805e815afe06348d3df5b62e449"
 
 [[files]]
+file = "kubejs/server_scripts/loot/old_world_raw_leather.js"
+hash = "b232d51a7c05ba30052de974a1494d84870ec1557795d6472560889c50def1ea"
+
+[[files]]
 file = "kubejs/server_scripts/old_world_rules.js"
 hash = "e124f713ea4bc2cfccb6d9c308b778ca14429605d40e31b39108e456451ac74f"
 
@@ -674,7 +722,7 @@ hash = "01e801038414d2bd60e6da0fda88e64888b103798d651af2ebe13630da153b56"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "6aa3b0ce80c5afedbe91710338db30a6c826de30c59068ef8510c43978dc3f1b"
+hash = "91ebedc1f177351bf6480e37a1de98c3a0ddf4629bb4e51cd800018137f7bc8c"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
@@ -687,6 +735,14 @@ hash = "bc4b6fcd5e16e8647541087d5fbbf426a58e0aa1e4441921c346f594e9d32f68"
 [[files]]
 file = "kubejs/server_scripts/unification/early_material_and_tool_unification.js"
 hash = "fee50458f788fbe5252d5e31b68c6ed49d7f37a7ef5128028b21b77fa8ad2c24"
+
+[[files]]
+file = "kubejs/server_scripts/world/dimension_mob_quarantine.js"
+hash = "1c98d7acaddae865bfe5af04127af33caaf8748c996bac4626184cdbe1d2edfb"
+
+[[files]]
+file = "kubejs/startup_scripts/dimension_mob_quarantine_hook.js"
+hash = "ebbcefd1f1ebdf26884b9b11d8837ddd38254829a8444e5c3428536216c1a9ed"
 
 [[files]]
 file = "kubejs/startup_scripts/jei_stage_sync_hook.js"
@@ -748,6 +804,11 @@ metafile = true
 [[files]]
 file = "mods/aiot-botania.pw.toml"
 hash = "9f0a330785c4babd57729e1deb727f8e9a6b245c88a798e39a7869e767256837"
+metafile = true
+
+[[files]]
+file = "mods/alexs-mobs.pw.toml"
+hash = "e1016eb125a5a41a10f80847eb00affae0e539e703846f303949ed5d82b7f1bf"
 metafile = true
 
 [[files]]
@@ -816,6 +877,11 @@ hash = "f5eabbef8dbed2bc19e632718a720a6d77466eeb66b9b220930f7f66e8a9d032"
 metafile = true
 
 [[files]]
+file = "mods/better-village.pw.toml"
+hash = "0484b975d66fd7f59e0533191ff46fbb1a44df12263591ce3dadbb3b87f3d527"
+metafile = true
+
+[[files]]
 file = "mods/betterf3.pw.toml"
 hash = "28358fe53c22695b3bf1f93ac2225c46fe3525918b7b993ac36e68a7f0a16fe8"
 metafile = true
@@ -878,6 +944,11 @@ metafile = true
 [[files]]
 file = "mods/butchery.pw.toml"
 hash = "ef204f1e0702eb75b3179ee28b20c426b338e893fc61685d2b075dc161ca6557"
+metafile = true
+
+[[files]]
+file = "mods/citadel.pw.toml"
+hash = "c7ac7f84731a0ca1fefb3491c3f65c2767afd4be207e094fcb65c4cea99c9549"
 metafile = true
 
 [[files]]
@@ -1072,7 +1143,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-essentials.pw.toml"
-hash = "3c4d4578eea956ebd9b1d840e8a9f4594b75820274b9323869c5fcd08595d8fa"
+hash = "8a185af41fb24e83e4497c9362943723b6afee585cf8a3bf280ac155d29bf593"
 metafile = true
 
 [[files]]
@@ -1176,6 +1247,11 @@ hash = "87bcac8ee07e565a1b2772cdd5a78f900377d3a4893a4480a22043ec34d4d19c"
 metafile = true
 
 [[files]]
+file = "mods/jonns-trophies.pw.toml"
+hash = "b3763e7556f284a1f3695e536a1e12519fa57db9341ba8c5db37460b8d41f990"
+metafile = true
+
+[[files]]
 file = "mods/just-enough-archaeology.pw.toml"
 hash = "f222191613aeed690136f205c906cdde6363d58bf0a3604515abcea73f5e482d"
 metafile = true
@@ -1218,6 +1294,11 @@ metafile = true
 [[files]]
 file = "mods/ldlib.pw.toml"
 hash = "b0f99bc4ca4ce2ac576686733d6b0cce013c184ece6d932284a749b6762977a8"
+metafile = true
+
+[[files]]
+file = "mods/library-ferret.pw.toml"
+hash = "9e8dd3e6c43542e5edc72259a9be1d3815b87cc3baca9ea071b39c3f06dbb1fc"
 metafile = true
 
 [[files]]

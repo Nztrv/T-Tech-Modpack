@@ -1,0 +1,38 @@
+# T-Tech Modpack — Jonn's Trophies Server Config (MC 1.20.1 / trophymanager 2.1.3)
+# Placed in defaultconfigs/ so all new singleplayer worlds and dedicated servers inherit it.
+#
+# Random mob trophy drops are DISABLED so trophies are cleanly earned on FIRST KILL
+# through the FTB Quests "Mob Trophies" chapter without spamming mob farms.
+# To re-enable random mob drops later, set:
+#   dropFromMobs = true
+#   dropChanceBoss = 0.2
+#   dropChanceMobs = 0.02
+
+[General]
+	#[WIP] Should trophies drop from players when killed by another player?
+	dropFromPlayers = false
+	#Should trophies drop from mobs when killed by a player?
+	dropFromMobs = false
+	#Looting enchant will increase drop change
+	applyLooting = true
+	#Allow fake players (machines) to get trophy drops
+	allowFakePlayer = false
+	#Drop chance for trophies when a player is killed by a player.
+	dropChancePlayers = 0.0
+	#Drop chance for trophies when a boss entity is killed by a player.
+	dropChanceBoss = 0.0
+	#Drop chance for trophies when a normal entity is killed by a player.
+	dropChanceMobs = 0.0
+	#Allow non opped players to change the settings for a trophy.
+	allowNonOpEdit = false
+	#Maximum size multiplier for a trophy.
+	maxSize = 20.0
+	#Maximum Y offset for a trophy.
+	maxYOffset = 2000.0
+	#Block to use for trophies dropped when killing a mob.
+	defaultBaseBlock = "minecraft:smooth_stone_slab"
+	defaultYOffset = 0.5
+	#Default size for trophies dropped when killing a mob.
+	defaultScale = 0.5
+	#Have items on item trophies slowly rotate around.
+	rotateItemTrophies = true

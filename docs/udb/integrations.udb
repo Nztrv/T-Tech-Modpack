@@ -1,0 +1,17 @@
+#mod_a|mod_b|type|status|notes
+bettervillage|lootintegrations|loot_compat|COMPAT_BUILTIN|Better Villages reuses vanilla village loot tables automatically handled by Loot Integrations; no dedicated addon exists for 1.20.1 Forge
+bettervillage|bountiful|village_structures|SKIP_NOT_INSTALLED|bountiful not in pack (disabled in bettervillage_compat/bountiful.json)
+bettervillage|morevillagers|village_structures|SKIP_NOT_INSTALLED|morevillagers not in pack (disabled in bettervillage_compat/morevillager.json)
+bettervillage|immersiveengineering|village_structures|SKIP_NOT_INSTALLED|immersiveengineering not in pack (disabled in bettervillage_compat/immersive.json)
+bettervillage|iceandfire|village_structures|SKIP_NOT_INSTALLED|iceandfire not in pack (disabled in bettervillage_compat/iceandfire.json)
+bettervillage|waystones|village_structures|SKIP_NOT_INSTALLED|waystones not in pack
+bettervillage|repurposed_structures|village_structures|SKIP_NOT_INSTALLED|repurposed_structures not in pack
+bettervillage|ctov|village_structures|SKIP_NOT_INSTALLED|ChoiceTheorem's Overhauled Village not in pack
+ytech|butchery|loot_kubejs|INSTALLED|kubejs/server_scripts/compat/ytech_butchery_loot.js maps YTech wild animals to Butchery carcasses & unifies animal fat
+ytech|farmersdelight|tag_bridge|INSTALLED|kubejs/data/farmersdelight/tags/items/tools/knives.json bridges YTech knives into FD cutting boards
+alexsmobs|trophymanager|quest_trophies|INSTALLED|Active Overworld Alex's Mobs receive Jonn's Trophies first-kill quests via tools/gen_mob_trophies.py
+alexsmobs|eccentrictome|guidebook|CONFIG_DISABLED|giveBookOnStartup=false in config/alexsmobs.toml to keep Old World first-join inventory clean
+alexsmobs|curios|compat|NATIVE|Optional Curios compatibility built into trophymanager & alexsmobs
+trophymanager|ftbquests|reward_sync|INSTALLED|tools/gen_mob_trophies.py generates config/ftbquests/quests/chapters/mob_trophies.snbt from docs/udb/mobs.udb
+cataclysm|sgjourney|worldgen_scope|INSTALLED|kubejs/data/cataclysm/ scopes Cursed Pyramid exclusively to sgjourney:abydos_desert; Cataclysm villages disabled
+moderner_beta|bettervillage|worldgen_isolation|INSTALLED|kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_*.json replace=true overrides block villages in old_world & abydos

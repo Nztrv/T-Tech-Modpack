@@ -12,6 +12,8 @@
    - `docs/udb/materials.udb`
    - `docs/udb/tools.udb`
    - `docs/udb/mods.udb`
+   - `docs/udb/mobs.udb`
+   - `docs/udb/integrations.udb`
 2. Run the local dissector on the newly added JAR(s) or `.pw.toml` manifest(s):
    ```bash
    python3 tools/mod_dissect.py mods/<new_mod>.jar
@@ -20,7 +22,7 @@
    # Opt-in download from manifest URL into .cache/dissect_jars/:
    python3 tools/mod_dissect.py --fetch mods/<new_mod>.pw.toml
    ```
-3. Capture all `COLLIDE_MAT`, `COLLIDE_TOOL`, `NEW_ORES`, `UNIFY_TAGS`, `BIOME_MODIFIERS` (`[OW_RISK]`), `RECIPES` (`ORE_SMELTING`, `GATED_VANILLA_INPUTS`), and `LOOT` (`LOOT_RISK`) lines before editing any file.
+3. Capture all `COLLIDE_MAT`, `COLLIDE_TOOL`, `NEW_ORES`, `UNIFY_TAGS`, `BIOME_MODIFIERS` (`[OW_RISK]`), `RECIPES` (`ORE_SMELTING`, `GATED_VANILLA_INPUTS`), `LOOT` (`LOOT_RISK`), `MOBS` (`[NEW_MOB]`), and `INTEGRATIONS` (`[INTEGRATION]`) lines before editing any file.
 
 ---
 
@@ -95,6 +97,24 @@
 
 ---
 
+## PHASE 5B: Mob Extraction, Jonn's Trophies & FTB Quest Sync (MANDATORY)
+1. **Extract all spawnable mobs** from the newly added mod using `python3 tools/mod_dissect.py` (`[NEW_MOB]` lines from Section 8).
+2. **Verify dimension spawn rules:**
+   - NEVER leak modded mobs into `old_world:old_world` unless explicitly whitelisted (add quarantine/config overrides matching `config/alexsmobs.toml` + `kubejs/server_scripts/world/dimension_mob_quarantine.js`).
+   - Check every leather-dropping mob in `old_world:old_world` drops `ytech:raw_hide` rather than `minecraft:leather` (covered by `kubejs/server_scripts/loot/old_world_raw_leather.js`).
+3. **Sync `docs/udb/mobs.udb` & FTB Quests:**
+   - Append all active spawnable mobs to `docs/udb/mobs.udb` (`#entity|name|mod|dim|status|scale|offset_y|base_block|quest_id`), setting `DISABLED` for config-disabled mobs and smaller `scale` (`0.15`–`0.4`) for oversized/boss mobs.
+   - Re-run `python3 tools/gen_mob_trophies.py` so every active mob automatically receives a deterministic Jonn's Trophies (`trophymanager:trophy`) first-kill quest reward in `config/ftbquests/quests/chapters/mob_trophies.snbt`.
+
+---
+
+## PHASE 5C: Cross-Mod Integrations & Compat Audit (MANDATORY)
+1. Review every `[INTEGRATION]` line from Section 9 of `python3 tools/mod_dissect.py`.
+2. Check whether the new mod has official or community integration mods / compatibility datapacks with any already-installed mods (e.g., Better Villages compat packs, Farmer's Delight, Loot Integrations, Waystones, KubeJS addons, EMI/JEI plugins, Eccentric Tome, Curios).
+3. Install needed compat addons via `packwiz` (if approved) and record every installed, built-in, or intentionally skipped integration in `docs/udb/integrations.udb` (`#mod_a|mod_b|type|status|notes`).
+
+---
+
 ## PHASE 6: Complete 5-Layer Erasure of Banned Items
 Every permanently banned duplicate or retired item MUST be erased at **all 5 layers**:
 1. **Recipes:** `event.remove({ output: id })` and `event.remove({ input: id })` (for weapons/tools/skip-upgrades).
@@ -113,6 +133,8 @@ Every permanently banned duplicate or retired item MUST be erased at **all 5 lay
    - `docs/udb/materials.udb`: add any new materials or resolved `audit:<ns>` flags (Rule+Delta only).
    - `docs/udb/tools.udb`: record any new archetypes, kept exceptions, or erased IDs.
    - `docs/udb/rules.udb`: add any new `@NS` shortcode used.
+   - `docs/udb/mobs.udb`: add all new active/disabled mobs and regenerate `mob_trophies.snbt` via `python3 tools/gen_mob_trophies.py`.
+   - `docs/udb/integrations.udb`: record all installed, built-in, or skipped cross-mod integrations.
 2. Validate UDB integrity:
    ```bash
    python3 tools/mod_dissect.py --validate-udb

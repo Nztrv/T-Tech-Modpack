@@ -145,6 +145,27 @@ DEFAULT_ITEM_CAP = 30
 DEFAULT_TAG_CAP = 40
 DEFAULT_WG_CAP = 30
 
+NON_MOB_ENTITY_SUBSTRINGS = (
+    "_projectile", "_arrow", "_boat", "_minecart", "_fireball", "_missile",
+    "_bullet", "_effect", "_cloud", "_part", "_egg", "_crystal", "_shot",
+    "_laser", "_beam", "_blast", "_portal", "_spike", "_rune", "_wave",
+    "_falling_block", "_orb", "_spark", "_lightning", "_trap", "_spear",
+    "_cart", "_tnt", "dynamite", "powderbarrel", "display", "item_frame",
+    "armor_stand", "bobber", "leash_knot", "painting", "tossed_item",
+    "vine_lasso", "straddleboard", "tendon_segment", "cachalot_echo",
+    "mosquito_spit", "mud_ball", "pollen_ball", "sand_shot", "hemolymph",
+    "squid_grapple", "fart", "gust", "broom_entity", "mjoellnir", "thrown_sword",
+    "_body", "_tail", "_rocket",
+)
+
+INTEGRATION_KEYWORDS = (
+    "compat", "integration", "jei", "emi", "rei", "jade", "waila", "top",
+    "kubejs", "curios", "farmersdelight", "waystones", "lootintegrations",
+    "bettervillage", "bountiful", "morevillagers", "immersiveengineering",
+    "iceandfire", "patchouli", "eccentrictome", "domesticationinnovation",
+    "create", "botania", "mekanism", "thermal", "ae2", "occultism",
+)
+
 
 # ---------------------------------------------------------------------------
 # Lightweight TOML Helpers (Python 3.9 stdlib only)
@@ -201,26 +222,34 @@ def parse_manifest_mf(raw: str) -> Dict[str, str]:
 
 
 def parse_mods_toml(raw: str, manifest_ver: str = "") -> Dict[str, Any]:
-    """Lightweight parser for Forge META-INF/mods.toml."""
+    """Lightweight parser for Forge META-INF/mods.toml (including dependencies)."""
     mods: List[Dict[str, str]] = []
+    deps: List[Dict[str, Any]] = []
     current_mod: Optional[Dict[str, str]] = None
+    current_dep: Optional[Dict[str, Any]] = None
     section = ""
     for line in raw.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
-        # Strip inline comment outside quotes crudely
         if stripped.startswith("[[") and stripped.endswith("]]"):
             section = stripped[2:-2].strip()
             if section == "mods":
                 current_mod = {}
+                current_dep = None
                 mods.append(current_mod)
+            elif section.startswith("dependencies."):
+                current_dep = {"for": section.split(".", 1)[1], "mandatory": True}
+                current_mod = None
+                deps.append(current_dep)
             else:
                 current_mod = None
+                current_dep = None
             continue
         if stripped.startswith("[") and stripped.endswith("]"):
             section = stripped[1:-1].strip()
             current_mod = None
+            current_dep = None
             continue
         kv = re.match(r"^([A-Za-z0-9_-]+)\s*=\s*(.+)$", stripped)
         if not kv:
@@ -239,7 +268,9 @@ def parse_mods_toml(raw: str, manifest_ver: str = "") -> Dict[str, Any]:
             val = manifest_ver or "unknown"
         if current_mod is not None and key in ("modId", "version", "displayName", "authors", "license"):
             current_mod[key] = val
-    return {"mods": mods}
+        elif current_dep is not None and key in ("modId", "mandatory", "versionRange", "side"):
+            current_dep[key] = (val.lower() == "true") if key == "mandatory" else val
+    return {"mods": mods, "dependencies": deps}
 
 
 # ---------------------------------------------------------------------------
@@ -250,7 +281,11 @@ EXPECTED_COLS = {
     "materials.udb": 7,
     "tools.udb": 7,
     "mods.udb": 6,
+    "mobs.udb": 9,
+    "integrations.udb": 5,
 }
+
+OPTIONAL_UDB_FILES = {"mobs.udb", "integrations.udb"}
 
 
 def find_repo_root(start: Path) -> Path:
@@ -270,6 +305,8 @@ def load_udb(udb_dir: Path) -> Tuple[Dict[str, Any], List[str]]:
         "tools": {},
         "tool_tags": {},
         "mods": {},
+        "mobs": {},
+        "integrations": [],
         "counts": {},
     }
     if not udb_dir.is_dir():
@@ -295,7 +332,8 @@ def load_udb(udb_dir: Path) -> Tuple[Dict[str, Any], List[str]]:
     for fname, exp_cols in EXPECTED_COLS.items():
         fpath = udb_dir / fname
         if not fpath.is_file():
-            errors.append(f"Missing {fpath}")
+            if fname not in OPTIONAL_UDB_FILES:
+                errors.append(f"Missing {fpath}")
             continue
         row_count = 0
         saw_header = False
@@ -350,6 +388,26 @@ def load_udb(udb_dir: Path) -> Tuple[Dict[str, Any], List[str]]:
                     "nw_wg": cols[4],
                     "scripts": cols[5],
                 }
+            elif fname == "mobs.udb":
+                db["mobs"][cols[0]] = {
+                    "entity": cols[0],
+                    "name": cols[1],
+                    "mod": cols[2],
+                    "dim": cols[3],
+                    "status": cols[4],
+                    "scale": cols[5],
+                    "offset_y": cols[6],
+                    "base_block": cols[7],
+                    "quest_id": cols[8],
+                }
+            elif fname == "integrations.udb":
+                db["integrations"].append({
+                    "mod_a": cols[0],
+                    "mod_b": cols[1],
+                    "type": cols[2],
+                    "status": cols[3],
+                    "notes": cols[4],
+                })
         if not saw_header:
             errors.append(f"{fname}: missing header row starting with '#'")
         db["counts"][fname] = row_count
@@ -570,6 +628,13 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
             "loot_tables_count": 0,
             "vanilla_injection_risks": [],
         },
+        "mobs": [],
+        "integrations": {
+            "dependencies": [],
+            "cross_mod_data_ns": [],
+            "compat_packages": [],
+            "installed_matches": [],
+        },
     }
 
     with zipfile.ZipFile(jar_path, "r") as zf:
@@ -583,10 +648,12 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
             mf = parse_manifest_mf(mf_raw)
             manifest_ver = mf.get("Implementation-Version", "")
 
+        parsed_deps: List[Dict[str, Any]] = []
         if "META-INF/mods.toml" in name_set:
             mt_raw = zf.read("META-INF/mods.toml").decode("utf-8", errors="replace")
             parsed = parse_mods_toml(mt_raw, manifest_ver=manifest_ver)
             result["mods"] = parsed.get("mods", [])
+            parsed_deps = parsed.get("dependencies", [])
         elif "fabric.mod.json" in name_set:
             fmj = _read_json_entry(zf, "fabric.mod.json")
             if isinstance(fmj, dict):
@@ -610,6 +677,11 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
         loot_mods: List[Dict[str, Any]] = []
         glm_entries: List[str] = []
         loot_tables: List[str] = []
+        mob_lang_names: Dict[str, str] = {}
+        mob_loot_entities: Set[str] = set()
+        mob_spawn_eggs: Set[str] = set()
+        mob_bm_entities: Set[str] = set()
+        compat_pkgs: Set[str] = set()
 
         for entry in names:
             if entry.endswith("/"):
@@ -657,6 +729,12 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
                                 "payload": payload,
                                 "ow_risk": _is_ow_risk(biomes),
                             })
+                            if bm_json.get("type") == "forge:add_spawns":
+                                sp = bm_json.get("spawners")
+                                sp_list = sp if isinstance(sp, list) else ([sp] if isinstance(sp, dict) else [])
+                                for s_item in sp_list:
+                                    if isinstance(s_item, dict) and isinstance(s_item.get("type"), str):
+                                        mob_bm_entities.add(s_item["type"])
                         else:
                             biome_mods.append({"id": bm_id, "type": "unparsed", "biomes": [], "payload": "", "ow_risk": False})
 
@@ -710,6 +788,8 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
                     elif len(parts) >= 4 and parts[2] == "loot_tables" and entry.endswith(".json"):
                         lt_id = f"{ns}:{'/'.join(parts[3:])[:-5]}"
                         loot_tables.append(lt_id)
+                        if len(parts) == 5 and parts[3] == "entities":
+                            mob_loot_entities.add(f"{ns}:{parts[4][:-5]}")
 
             elif entry.startswith("assets/"):
                 parts = entry.split("/")
@@ -719,6 +799,22 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
                     if len(parts) >= 5 and parts[2] == "models" and parts[3] == "item" and entry.endswith(".json"):
                         item_name = "/".join(parts[4:])[:-5]
                         item_ids.add(f"{ns}:{item_name}")
+                        if item_name.endswith("_spawn_egg"):
+                            mob_spawn_eggs.add(f"{ns}:{item_name[:-len('_spawn_egg')]}")
+                    elif len(parts) == 4 and parts[2] == "lang" and parts[3] == "en_us.json":
+                        ljson = _read_json_entry(zf, entry)
+                        if isinstance(ljson, dict):
+                            for lk, lv in ljson.items():
+                                if lk.startswith(f"entity.{ns}.") and lk.count(".") == 2 and isinstance(lv, str):
+                                    mob_lang_names[f"{ns}:{lk.split('.')[2]}"] = lv.strip()
+
+            elif entry.endswith(".class"):
+                el = entry.lower()
+                parts = entry.split("/")
+                if len(parts) >= 3:
+                    pkg = "/".join(parts[:-1])
+                    if any(f"/{kw}" in el or el.startswith(f"{kw}/") for kw in ("compat", "integration", "integrations", "jei", "emi", "kubejs", "curios", "farmersdelight", "waystones", "lootintegrations")):
+                        compat_pkgs.add(pkg)
 
         result["data_namespaces"] = sorted(data_ns)
         result["asset_namespaces"] = sorted(asset_ns)
@@ -827,6 +923,73 @@ def dissect_jar(jar_path: Path, udb: Dict[str, Any], pw_meta: Optional[Dict[str,
             "loot_modifiers": sorted(loot_mods, key=lambda x: x["id"]),
             "loot_tables_count": len(loot_tables),
             "vanilla_injection_risks": sorted(set(vanilla_inj)),
+        }
+
+        # Section 8: Entity / Mob Census (filter out non-living/helper entities)
+        known_mobs = udb.get("mobs", {})
+        primary_modids = {str(m.get("modId", "")) for m in result["mods"] if m.get("modId")}
+        mob_candidates = set(mob_lang_names.keys()) | mob_spawn_eggs | mob_bm_entities
+        # Also include loot-table-only entity IDs only when lang names are absent for that namespace
+        lang_ns = {k.split(":", 1)[0] for k in mob_lang_names}
+        for le in mob_loot_entities:
+            if le.split(":", 1)[0] not in lang_ns:
+                mob_candidates.add(le)
+        mobs_out: List[Dict[str, Any]] = []
+        for eid in sorted(mob_candidates):
+            if ":" not in eid:
+                continue
+            ns, path = eid.split(":", 1)
+            if ns == "minecraft":
+                continue
+            if any(sub in path for sub in NON_MOB_ENTITY_SUBSTRINGS):
+                continue
+            display = mob_lang_names.get(eid) or " ".join(p.capitalize() for p in path.split("_"))
+            mobs_out.append({
+                "entity": eid,
+                "name": display,
+                "mod": ns,
+                "registered": eid in known_mobs,
+                "sources": sorted(
+                    s for s, cond in (
+                        ("lang", eid in mob_lang_names),
+                        ("egg", eid in mob_spawn_eggs),
+                        ("loot", eid in mob_loot_entities),
+                        ("biome_mod", eid in mob_bm_entities),
+                    ) if cond
+                ),
+            })
+        result["mobs"] = mobs_out
+
+        # Section 9: Integration & Compat Hints
+        known_mods = set(udb.get("mods", {}).keys())
+        cross_ns = sorted(ns for ns in data_ns if ns not in primary_modids and ns not in ("minecraft", "forge", "c"))
+        deps_clean = []
+        installed_matches = set()
+        for dep in parsed_deps:
+            dmod = str(dep.get("modId", ""))
+            if not dmod or dmod in ("forge", "minecraft"):
+                continue
+            deps_clean.append({
+                "modId": dmod,
+                "mandatory": bool(dep.get("mandatory", True)),
+                "side": str(dep.get("side", "BOTH")),
+                "installed": dmod in known_mods,
+            })
+            if dmod in known_mods:
+                installed_matches.add(dmod)
+        for ns in cross_ns:
+            if ns in known_mods:
+                installed_matches.add(ns)
+        for pkg in compat_pkgs:
+            pl = pkg.lower()
+            for kw in INTEGRATION_KEYWORDS:
+                if kw in pl and kw in known_mods:
+                    installed_matches.add(kw)
+        result["integrations"] = {
+            "dependencies": deps_clean,
+            "cross_mod_data_ns": cross_ns,
+            "compat_packages": sorted(compat_pkgs),
+            "installed_matches": sorted(installed_matches),
         }
 
     return result
@@ -947,6 +1110,50 @@ def format_compact(report: Dict[str, Any], full: bool = False) -> str:
     if loot["vanilla_injection_risks"]:
         lines.append(f"  LOOT_RISK: {', '.join(loot['vanilla_injection_risks'])}")
 
+    # Section 8: Entity / Mob Census (ready for docs/udb/mobs.udb)
+    mobs = report.get("mobs", [])
+    if mobs:
+        new_mobs = [m for m in mobs if not m.get("registered")]
+        lines.append(f"MOBS(total={len(mobs)}, new={len(new_mobs)}):")
+        shown_mobs = mobs if full else mobs[:40]
+        for m in shown_mobs:
+            tag = "[NEW_MOB]" if not m.get("registered") else "[KNOWN_MOB]"
+            srcs = ",".join(m.get("sources", []))
+            lines.append(
+                f"  {tag} {m['entity']}|{m['name']}|{m['mod']}|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|AUTO ({srcs})"
+            )
+        if not full and len(mobs) > 40:
+            lines.append(f"  ... (+{len(mobs) - 40} more mobs; use --full)")
+    else:
+        lines.append("MOBS(0): none")
+
+    # Section 9: Integration & Compat Hints
+    integ = report.get("integrations", {})
+    deps = integ.get("dependencies", [])
+    cross_ns = integ.get("cross_mod_data_ns", [])
+    cpkgs = integ.get("compat_packages", [])
+    imatches = integ.get("installed_matches", [])
+    if deps or cross_ns or cpkgs:
+        lines.append(
+            f"INTEGRATIONS(deps={len(deps)}, cross_ns={len(cross_ns)}, compat_pkgs={len(cpkgs)}, installed_matches={len(imatches)}):"
+        )
+        for d in deps:
+            req = "REQUIRED" if d.get("mandatory") else "OPTIONAL"
+            inst = " [INSTALLED]" if d.get("installed") else ""
+            lines.append(f"  [INTEGRATION] dep:{d['modId']} ({req}, side={d.get('side', 'BOTH')}){inst}")
+        for ns in cross_ns:
+            inst = " [INSTALLED]" if ns in imatches else ""
+            lines.append(f"  [INTEGRATION] data_ns:{ns}{inst}")
+        shown_pkgs = cpkgs if full else cpkgs[:20]
+        for pkg in shown_pkgs:
+            lines.append(f"  [INTEGRATION] compat_pkg:{pkg}")
+        if not full and len(cpkgs) > 20:
+            lines.append(f"  ... (+{len(cpkgs) - 20} more compat pkgs; use --full)")
+        if imatches:
+            lines.append(f"  INSTALLED_MATCHES: {', '.join(imatches)}")
+    else:
+        lines.append("INTEGRATIONS(0): none")
+
     return "\n".join(lines)
 
 
@@ -982,7 +1189,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             f"UDB OK ({udb_dir}): rules={counts.get('rules', 0)} "
             f"materials={counts.get('materials.udb', 0)} "
             f"tools={counts.get('tools.udb', 0)} "
-            f"mods={counts.get('mods.udb', 0)}"
+            f"mods={counts.get('mods.udb', 0)} "
+            f"mobs={counts.get('mobs.udb', 0)} "
+            f"integrations={counts.get('integrations.udb', 0)}"
         )
         return 0
 

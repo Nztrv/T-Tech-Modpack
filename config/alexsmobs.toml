@@ -1,0 +1,38 @@
+# T-Tech Modpack — Alex's Mobs Common Config (MC 1.20.1 / Alex's Mobs 1.22.9)
+# Strict Overworld-only mode: all Nether, End, and Farseer/Void Worm spawns disabled.
+# Unspecified keys inherit ForgeConfigSpec defaults automatically on load.
+# Hard dimension quarantine safety net: kubejs/server_scripts/world/dimension_mob_quarantine.js
+
+[general]
+	# Do not grant Animal Dictionary on first join (pack uses Eccentric Tome & clean Old World start)
+	giveBookOnStartup = false
+	# Disable wandering trader Alex's Mobs offers to prevent non-Overworld item leaks
+	wanderingTraderOffers = false
+	# Prevent Crimson Mosquitoes from transforming into Warped Moscos
+	warpedMoscoTransformation = false
+	warpedMoscoMobTriggers = []
+	# Disable structure-bound Nether/End Alex's Mobs spawns
+	mimicubeSpawnInEndCity = false
+	soulVultureSpawnOnFossil = false
+
+[spawning]
+	# --- Nether Alex's Mobs (disabled — Overworld only) ---
+	boneSerpentSpawnWeight = 0
+	crimsonMosquitoSpawnWeight = 0
+	soulVultureSpawnWeight = 0
+	straddlerSpawnWeight = 0
+	stradpoleSpawnWeight = 0
+	warpedToadSpawnWeight = 0
+	dropbearSpawnWeight = 0
+	laviathanSpawnWeight = 0
+	warpedMoscoSpawnWeight = 0
+
+	# --- End / Void Alex's Mobs (disabled — Overworld only) ---
+	endergradeSpawnWeight = 0
+	enderiophageSpawnWeight = 0
+	cosmawSpawnWeight = 0
+	cosmicCodSpawnWeight = 0
+	mimicubeSpawnWeight = 0
+	spectreSpawnWeight = 0
+	farseerSpawnWeight = 0
+	voidWormSpawnWeight = 0

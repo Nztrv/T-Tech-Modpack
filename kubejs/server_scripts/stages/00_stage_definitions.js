@@ -728,7 +728,7 @@ ServerEvents.loaded(() => {
     var stoneAgeAbydosCataclysmItems = collectExplicitItems(STONE_AGE_ABYDOS_CATACLYSM_IDS)
     restrictItemList('stage_stone_age_abydos_cataclysm', 'stone_age', stoneAgeAbydosCataclysmItems)
 
-    var questBookList = collectExplicitItems(['ftbquests:book'])
+    var questBookList = collectExplicitItems(['ftbquests:book', 'trophymanager:trophy'])
     var wipExcludedItems = dedupeItems([].concat(
       questBookList,
       gtceuPrimitiveItems,
@@ -746,8 +746,10 @@ ServerEvents.loaded(() => {
     }
 
     // Hide Quest Book in JEI until wip_age, but allow players to carry/open it at any age.
-    if (questBookList.length > 0) {
-      AStages.addRestrictionForItem('stage_wip_age_quest_book_jei', 'wip_age', questBookList)
+    // (trophymanager:trophy is exempted above so players can claim/place quest reward trophies at any age.)
+    var questBookOnly = collectExplicitItems(['ftbquests:book'])
+    if (questBookOnly.length > 0) {
+      AStages.addRestrictionForItem('stage_wip_age_quest_book_jei', 'wip_age', questBookOnly)
         .allowInventoryStorage()
         .allowPickup()
         .allowRightClick()

@@ -1,0 +1,281 @@
+#entity|name|mod|dim|status|scale|offset_y|base_block|quest_id
+minecraft:allay|Allay|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|231FFC57CB485B70
+minecraft:axolotl|Axolotl|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|60B18E8E7B6BCCFA
+minecraft:bat|Bat|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|440A8668070A97E0
+minecraft:bee|Bee|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|5B7EB1F703ED4160
+minecraft:blaze|Blaze|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|51E42807BA8A737F
+minecraft:camel|Camel|minecraft|overworld|ACTIVE|0.4|0.5|minecraft:smooth_stone_slab|354BE2BBAD9BDB38
+minecraft:cat|Cat|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|4B679C0C618C22D2
+minecraft:cave_spider|Cave Spider|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|78617001ED56EF9D
+minecraft:chicken|Chicken|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|22F91191BDBD1A7F
+minecraft:cod|Cod|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|70D0EE1707E474D7
+minecraft:cow|Cow|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|3C3487B7A51C936C
+minecraft:creeper|Creeper|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|679127CEFCCE40A6
+minecraft:dolphin|Dolphin|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|1471DE8CB104D831
+minecraft:donkey|Donkey|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|3CA26F93E6825A80
+minecraft:drowned|Drowned|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|63D7F06DA9DA0EAF
+minecraft:elder_guardian|Elder Guardian|minecraft|overworld|ACTIVE|0.3|0.5|minecraft:smooth_stone_slab|2BDEA1F5CE8335F6
+minecraft:ender_dragon|Ender Dragon|minecraft|end|ACTIVE|0.2|0.5|minecraft:smooth_stone_slab|46121DEA56C950C2
+minecraft:enderman|Enderman|minecraft|old_world,overworld,nether,end|ACTIVE|0.4|0.5|minecraft:smooth_stone_slab|0DC3028DC3860991
+minecraft:endermite|Endermite|minecraft|end|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6CCB36AF246F603F
+minecraft:evoker|Evoker|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|3C4047D66C170142
+minecraft:fox|Fox|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|2626DFBBE1269FAE
+minecraft:frog|Frog|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|41C824D4135203C0
+minecraft:ghast|Ghast|minecraft|nether|ACTIVE|0.25|0.5|minecraft:smooth_stone_slab|27247D8E580F57A0
+minecraft:giant|Giant|minecraft|none|DISABLED|0.5|0.5|minecraft:smooth_stone_slab|4C630846D288C928
+minecraft:glow_squid|Glow Squid|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|75C6D6F92E172A13
+minecraft:goat|Goat|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|0DBFCC640FD5E7F2
+minecraft:guardian|Guardian|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|4CFBCB320CF9CED6
+minecraft:hoglin|Hoglin|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|42B359F61FC8FAA5
+minecraft:horse|Horse|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|2F0211FB3EADC295
+minecraft:husk|Husk|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|35B965F46A54D11A
+minecraft:illusioner|Illusioner|minecraft|none|DISABLED|0.5|0.5|minecraft:smooth_stone_slab|6ED45199A2BCCC40
+minecraft:iron_golem|Iron Golem|minecraft|overworld|ACTIVE|0.4|0.5|minecraft:smooth_stone_slab|296A20F1B99FCE7E
+minecraft:llama|Llama|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|75368E4191DEA1DE
+minecraft:magma_cube|Magma Cube|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|22339CA8EC383963
+minecraft:mooshroom|Mooshroom|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|0787621A617472C8
+minecraft:mule|Mule|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|1C22F0E2752021A0
+minecraft:ocelot|Ocelot|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6541C68DD278BFA6
+minecraft:panda|Panda|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|331FC4BF7F52E755
+minecraft:parrot|Parrot|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|75AF3A4DC43F30D6
+minecraft:phantom|Phantom|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6B1508CFEA3056F4
+minecraft:pig|Pig|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|4125B822D8A471B5
+minecraft:piglin|Piglin|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|0D394B79EC05C917
+minecraft:piglin_brute|Piglin Brute|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6E470684F5FBADD5
+minecraft:pillager|Pillager|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|310C0A25077D6E0D
+minecraft:polar_bear|Polar Bear|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|23C542F9CFDAF097
+minecraft:pufferfish|Pufferfish|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|10AC04F00753D416
+minecraft:rabbit|Rabbit|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|382A4A6ADB34D42A
+minecraft:ravager|Ravager|minecraft|overworld|ACTIVE|0.35|0.5|minecraft:smooth_stone_slab|6C622A58563EFA82
+minecraft:salmon|Salmon|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|5416C053A48458FF
+minecraft:sheep|Sheep|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|4DD06FFE6E91E0AE
+minecraft:shulker|Shulker|minecraft|end|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6CFAFA9E8595CFBF
+minecraft:silverfish|Silverfish|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|5B17C98A03147F52
+minecraft:skeleton|Skeleton|minecraft|old_world,overworld,nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|4CA7D772585C9388
+minecraft:skeleton_horse|Skeleton Horse|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6945531D53408C96
+minecraft:slime|Slime|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|778FEA1586E1B7BC
+minecraft:sniffer|Sniffer|minecraft|overworld|ACTIVE|0.35|0.5|minecraft:smooth_stone_slab|6BF688A051FB7A96
+minecraft:snow_golem|Snow Golem|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6AA1BE7FD898D765
+minecraft:spider|Spider|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|1EDABC956D872294
+minecraft:squid|Squid|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6004EBD717EACF4F
+minecraft:stray|Stray|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|15261694EEFD36AF
+minecraft:strider|Strider|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|7052455CD07D6938
+minecraft:tadpole|Tadpole|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|51E542B509C08C61
+minecraft:trader_llama|Trader Llama|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|3BD297F6D1C0D604
+minecraft:tropical_fish|Tropical Fish|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|127B11CD225EAFAD
+minecraft:turtle|Turtle|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|021F38C1C9941EFC
+minecraft:vex|Vex|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|5DD68F007E3B47E7
+minecraft:villager|Villager|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|18E721CDC23C0B4B
+minecraft:vindicator|Vindicator|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|282350896A250CD7
+minecraft:wandering_trader|Wandering Trader|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|24C650336CCD81DB
+minecraft:warden|Warden|minecraft|overworld|ACTIVE|0.3|0.5|minecraft:smooth_stone_slab|5E5B6AE65413471E
+minecraft:witch|Witch|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|221024A90938F078
+minecraft:wither|Wither|minecraft|summon|ACTIVE|0.3|0.5|minecraft:smooth_stone_slab|772154B3A4EBE34D
+minecraft:wither_skeleton|Wither Skeleton|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|0A8E3C3E7D0E929C
+minecraft:wolf|Wolf|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|571FC69FE3266123
+minecraft:zoglin|Zoglin|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|77401B5F0946FCAA
+minecraft:zombie|Zombie|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|1BD2280F8E0E41C4
+minecraft:zombie_horse|Zombie Horse|minecraft|overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|645833CDCC606726
+minecraft:zombie_villager|Zombie Villager|minecraft|old_world,overworld|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|54AC26EF78C902DA
+minecraft:zombified_piglin|Zombified Piglin|minecraft|nether|ACTIVE|0.5|0.5|minecraft:smooth_stone_slab|6C0549994D3F90B0
+ytech:aurochs|Aurochs|ytech|old_world,overworld|ACTIVE|0.4|0.5|minecraft:mud_brick_slab|3657940946292006
+ytech:deer|Deer|ytech|old_world,overworld|ACTIVE|0.5|0.5|minecraft:mud_brick_slab|22033FD0DB267130
+ytech:fowl|Fowl|ytech|old_world,overworld|ACTIVE|0.5|0.5|minecraft:mud_brick_slab|74101440E65DC9CE
+ytech:mouflon|Mouflon|ytech|old_world,overworld|ACTIVE|0.5|0.5|minecraft:mud_brick_slab|58153B19E757D8FC
+ytech:saber_tooth_tiger|Saber-Toothed Tiger|ytech|old_world,overworld|ACTIVE|0.5|0.5|minecraft:mud_brick_slab|4C2C4D993D362C61
+ytech:terror_bird|Terror Bird|ytech|old_world,overworld|ACTIVE|0.4|0.5|minecraft:mud_brick_slab|40C72FE09BA56F4B
+ytech:wild_boar|Wild Boar|ytech|old_world,overworld|ACTIVE|0.5|0.5|minecraft:mud_brick_slab|6224FE7E0CCA42A3
+ytech:woolly_mammoth|Woolly Mammoth|ytech|old_world,overworld|ACTIVE|0.25|0.5|minecraft:mud_brick_slab|2543EAA3FC97D2DF
+ytech:woolly_rhino|Woolly Rhino|ytech|old_world,overworld|ACTIVE|0.3|0.5|minecraft:mud_brick_slab|5EA0E7E760DAEE70
+alexsmobs:alligator_snapping_turtle|Alligator Snapping Turtle|alexsmobs|overworld|ACTIVE|0.4|0.5|minecraft:mossy_stone_brick_slab|7A7C3718C3E67196
+alexsmobs:anaconda|Anaconda|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|6891F3D676B60FB9
+alexsmobs:anteater|Anteater|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|11A250517B296E06
+alexsmobs:bald_eagle|Bald Eagle|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|0D9D06A899DF558F
+alexsmobs:banana_slug|Banana Slug|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|42D7F3B74A69D9DF
+alexsmobs:bison|Bison|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|16A8B462A8941817
+alexsmobs:blobfish|Blobfish|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|10E4B0746654EA67
+alexsmobs:blue_jay|Blue Jay|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|0C5ECF15408DA72A
+alexsmobs:bone_serpent|Bone Serpent|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|643BB4C743609B24
+alexsmobs:bunfungus|Bunfungus|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|3C36C09BCF3A975E
+alexsmobs:cachalot_whale|Cachalot Whale|alexsmobs|overworld|ACTIVE|0.15|0.5|minecraft:mossy_stone_brick_slab|2E7C0B16FD21F5AF
+alexsmobs:caiman|Caiman|alexsmobs|overworld|ACTIVE|0.4|0.5|minecraft:mossy_stone_brick_slab|3AFD22B8E09A62D3
+alexsmobs:capuchin_monkey|Capuchin Monkey|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|0B63A490695BFEF9
+alexsmobs:catfish|Catfish|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|6EB1550F31F42E62
+alexsmobs:centipede_head|Cave Centipede|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|2D5C553BD5D64437
+alexsmobs:cockroach|Cockroach|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|3005547CA63B3EA9
+alexsmobs:comb_jelly|Comb Jelly|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|5D57BBBA0E566F9C
+alexsmobs:cosmaw|Cosmaw|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|2F3ED47B60A40221
+alexsmobs:cosmic_cod|Cosmic Cod|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|30FCB59991A18F0C
+alexsmobs:crimson_mosquito|Crimson Mosquito|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|314B88C46ECC0437
+alexsmobs:crocodile|Crocodile|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|537E61BC9EADCB32
+alexsmobs:crow|Crow|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|034F33E3B104F385
+alexsmobs:devils_hole_pupfish|Devil's Hole Pupfish|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|0FD4D7CCCA9CBB84
+alexsmobs:dropbear|Dropbear|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|5C0CF1BAD19CEC8C
+alexsmobs:elephant|Elephant|alexsmobs|overworld|ACTIVE|0.25|0.5|minecraft:mossy_stone_brick_slab|6B6559B885141BCB
+alexsmobs:emu|Emu|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|31AFC1C9E843247E
+alexsmobs:endergrade|Endergrade|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|0E7BF4133159A6D8
+alexsmobs:enderiophage|Enderiophage|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|46321B7E236F8582
+alexsmobs:farseer|Farseer|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|1716E36876742D28
+alexsmobs:flutter|Flutter|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1C5D23740E2F5C42
+alexsmobs:fly|Fly|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|79AFB671B7414FF7
+alexsmobs:flying_fish|Flying Fish|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1D318BFA6EA8C5CA
+alexsmobs:frilled_shark|Frilled Shark|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|17CF077DF23AD26D
+alexsmobs:froststalker|Froststalker|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|63BE4028C0A55674
+alexsmobs:gazelle|Gazelle|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|756D59137795BBD8
+alexsmobs:gelada_monkey|Gelada Monkey|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|4B0A46194B9E564B
+alexsmobs:giant_squid|Giant Squid|alexsmobs|overworld|ACTIVE|0.25|0.5|minecraft:mossy_stone_brick_slab|1F971835EE0DE94E
+alexsmobs:gorilla|Gorilla|alexsmobs|overworld|ACTIVE|0.4|0.5|minecraft:mossy_stone_brick_slab|0FF78388BED4A27F
+alexsmobs:grizzly_bear|Grizzly Bear|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|070DB94D763FEA6F
+alexsmobs:guster|Guster|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|26BEF04DE0173084
+alexsmobs:hammerhead_shark|Hammerhead Shark|alexsmobs|overworld|ACTIVE|0.3|0.5|minecraft:mossy_stone_brick_slab|6F8AA6DD92F41A7C
+alexsmobs:hummingbird|Hummingbird|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|089E7240C8A73E92
+alexsmobs:jerboa|Jerboa|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|38BCF110D823A6C6
+alexsmobs:kangaroo|Kangaroo|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|13B7229ADFCC52AC
+alexsmobs:komodo_dragon|Komodo Dragon|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|669327E7C2AD44CE
+alexsmobs:laviathan|Laviathan|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|32D2500EF383E3B0
+alexsmobs:leafcutter_ant|Leafcutter Ant|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1099A3B10F480157
+alexsmobs:lobster|Lobster|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|76EAC1BF093CF71C
+alexsmobs:maned_wolf|Maned Wolf|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|3B4F4FB9F20C43F8
+alexsmobs:mantis_shrimp|Mantis Shrimp|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|0E3417207503246C
+alexsmobs:mimic_octopus|Mimic Octopus|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|553C25DEAD205509
+alexsmobs:mimicube|Mimicube|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|127FC1412982103B
+alexsmobs:moose|Moose|alexsmobs|overworld|ACTIVE|0.3|0.5|minecraft:mossy_stone_brick_slab|707C2C81E39A5F35
+alexsmobs:mudskipper|Mudskipper|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|3C23D0040E53913E
+alexsmobs:mungus|Mungus|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|4483417F47565CC9
+alexsmobs:murmur|Murmur|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|0C8478DCD9D60686
+alexsmobs:orca|Orca|alexsmobs|overworld|ACTIVE|0.25|0.5|minecraft:mossy_stone_brick_slab|370447199ABCD65F
+alexsmobs:platypus|Platypus|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1D8B84CC317815AF
+alexsmobs:potoo|Potoo|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|14B115B55C13264E
+alexsmobs:raccoon|Raccoon|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1A47CEDB31F183F6
+alexsmobs:rain_frog|Rain Frog|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|35DBBA439131B795
+alexsmobs:rattlesnake|Rattlesnake|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|5F59B10830AD2FA4
+alexsmobs:rhinoceros|Rhinoceros|alexsmobs|overworld|ACTIVE|0.3|0.5|minecraft:mossy_stone_brick_slab|5EDDE82969959004
+alexsmobs:roadrunner|Roadrunner|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|3CB7DD4791ACBBFC
+alexsmobs:rocky_roller|Rocky Roller|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|7175A18797CF57E9
+alexsmobs:sea_bear|Sea Bear|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|76EF26BAB5C8E130
+alexsmobs:seagull|Seagull|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|46A43FDBA35518CA
+alexsmobs:seal|Seal|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|5FCCBC65FA702CCD
+alexsmobs:shoebill|Shoebill|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|508E98701E7A33BC
+alexsmobs:skelewag|Skelewag|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|2BC326349498EBA9
+alexsmobs:skreecher|Skreecher|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|3372573FC13C3F0B
+alexsmobs:skunk|Skunk|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|148A47F8AE476043
+alexsmobs:snow_leopard|Snow Leopard|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1815D04FB30534B8
+alexsmobs:soul_vulture|Soul Vulture|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|7743906A9AA6AAA6
+alexsmobs:spectre|Spectre|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|286B4C17128C30A1
+alexsmobs:straddler|Straddler|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|0F5A05C4C2231216
+alexsmobs:stradpole|Stradpole|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|2E8D3E52649C9D8A
+alexsmobs:sugar_glider|Sugar Glider|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|1FFD3666A222742B
+alexsmobs:sunbird|Sunbird|alexsmobs|overworld|ACTIVE|0.35|0.5|minecraft:mossy_stone_brick_slab|02BE814F61DBBBBE
+alexsmobs:tarantula_hawk|Tarantula Hawk|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|173CF1313F5C7BDB
+alexsmobs:tasmanian_devil|Tasmanian Devil|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|172C96F6FC5E5599
+alexsmobs:terrapin|Terrapin|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|007B59849F9CAD43
+alexsmobs:tiger|Tiger|alexsmobs|overworld|ACTIVE|0.4|0.5|minecraft:mossy_stone_brick_slab|1E1130C7A7F04456
+alexsmobs:toucan|Toucan|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|32C43514C95A79BD
+alexsmobs:triops|Triops|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|699BD7FF6F392B1E
+alexsmobs:tusklin|Tusklin|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|61CCABD26FD40656
+alexsmobs:underminer|Underminer|alexsmobs|overworld|ACTIVE|0.5|0.5|minecraft:mossy_stone_brick_slab|75791C988E219661
+alexsmobs:void_worm|Void Worm|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|3555CF402B96363D
+alexsmobs:warped_mosco|Warped Mosco|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|6B64FEAD16671646
+alexsmobs:warped_toad|Warped Toad|alexsmobs|disabled_non_ow|DISABLED|0.5|0.5|minecraft:mossy_stone_brick_slab|422DB5A167AE29AA
+cataclysm:amethyst_crab|Amethyst Crab|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|07858242DACE26F9
+cataclysm:ancient_remnant|Ancient Remnant|cataclysm|abydos|ACTIVE|0.2|0.5|minecraft:cut_sandstone_slab|7DB398E257E6AB83
+cataclysm:aptrgangr|Aptrgangr|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|41FDDEAB7CE655B0
+cataclysm:cindaria|Cindaria|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|2942FD8E2D301B4F
+cataclysm:clawdian|Clawdian|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|65C885F173AECC37
+cataclysm:coral_golem|Coral Golem|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|753166A77624706D
+cataclysm:coralssus|Coralssus|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|403074EF568A1C0E
+cataclysm:deepling|Deepling|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|4581A6C3B0EEDBEF
+cataclysm:deepling_angler|Deepling Angler|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|57B6573D727FF527
+cataclysm:deepling_brute|Deepling Brute|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|127F0AA14E79A750
+cataclysm:deepling_priest|Deepling Priest|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|228F6A37D3A9D171
+cataclysm:deepling_warlock|Deepling Warlock|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|2D1BC7660FE8EE41
+cataclysm:draugr|Draugr|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|0E5264EB81525629
+cataclysm:drowned_host|Drowned Host|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|70F1DD2D18E98D80
+cataclysm:elite_draugr|Elite Draugr|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|4F317EF3B022D042
+cataclysm:ender_golem|Ender Golem|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|58B4FDEF89C7CDF8
+cataclysm:ender_guardian|Ender Guardian|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|1EFB2E4A70E664E1
+cataclysm:endermaptera|Endermaptera|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|5B885B35DDF4DCE5
+cataclysm:hippocamtus|Hippocamtus|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|1DBAFE8B20D7B6AE
+cataclysm:ignis|Ignis|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|5E8ACC30F29E8A30
+cataclysm:ignited_berserker|Ignited Berserker|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|70B9665307D9E55E
+cataclysm:ignited_revenant|Ignited Revenant|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|280111ACE694C1E5
+cataclysm:kobolediator|Kobolediator|cataclysm|abydos|ACTIVE|0.3|0.5|minecraft:cut_sandstone_slab|089DD1700E4D2278
+cataclysm:koboleton|Koboleton|cataclysm|abydos|ACTIVE|0.5|0.5|minecraft:cut_sandstone_slab|69E3AEB25F6663D4
+cataclysm:lionfish|Lionfish|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|2A4CE78E038337FE
+cataclysm:maledictus|Maledictus|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|547EA3538AA28C68
+cataclysm:modern_remnant|Modern Remnant|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|22087A097EF35295
+cataclysm:netherite_ministrosity|Netherite Ministrosity|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|514320EDE8AFC1A0
+cataclysm:netherite_monstrosity|Netherite Monstrosity|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|52B677AABBB179E0
+cataclysm:royal_draugr|Royal Draugr|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|08AF491F229BE4DA
+cataclysm:scylla|Scylla|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|6B45B1BF264071CB
+cataclysm:symbiocto|Symbiocto|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|2BCE97B8D00453CF
+cataclysm:the_baby_leviathan|The Baby Leviathan|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|297F57FD97366D43
+cataclysm:the_harbinger|The Harbinger|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|29BC3F81569AEBAE
+cataclysm:the_leviathan|The Leviathan|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|7B78A45CEF0BD1EA
+cataclysm:the_prowler|The Prowler|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|4C7462EBCBD79B8A
+cataclysm:the_watcher|The Watcher|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|73CE1B6C69619257
+cataclysm:urchinkin|Urchinkin|cataclysm|disabled_cataclysm|DISABLED|0.5|0.5|minecraft:cut_sandstone_slab|17C363FB708C5B4F
+cataclysm:wadjet|Wadjet|cataclysm|abydos|ACTIVE|0.35|0.5|minecraft:cut_sandstone_slab|0C49F2065383EE81
+aether:aechor_plant|Aechor Plant|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|26478492E150397C
+aether:aerbunny|Aerbunny|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|31F9DEC51D703E9E
+aether:aerwhale|Aerwhale|aether|aether|ACTIVE|0.2|0.5|minecraft:quartz_slab|53534A318970663F
+aether:blue_swet|Blue Swet|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|10C4557A041ABB91
+aether:cloud_minion|Cloud Minion|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|153A48FFD8ED5757
+aether:cockatrice|Cockatrice|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|2F68D5C38298E549
+aether:evil_whirlwind|Evil Whirlwind|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|52FECFFFF8C85F73
+aether:fire_minion|Fire Minion|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|3BD529EAC2505B58
+aether:flying_cow|Flying Cow|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|112125F03798F739
+aether:golden_swet|Golden Swet|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|2454E08126795775
+aether:mimic|Mimic|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|57317A82BA553ED6
+aether:moa|Moa|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|5EF102C37B22CFDA
+aether:phyg|Phyg|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|7301D0027FEE8246
+aether:sentry|Sentry|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|1270E9E1C7EDEA5C
+aether:sheepuff|Sheepuff|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|67C661EC9EEA7D91
+aether:slider|Slider|aether|aether|ACTIVE|0.3|0.5|minecraft:quartz_slab|2166EB12D845F004
+aether:sun_spirit|Sun Spirit|aether|aether|ACTIVE|0.35|0.5|minecraft:quartz_slab|18C88F24E24118AF
+aether:valkyrie|Valkyrie|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|53A019D2CA1E5A0D
+aether:valkyrie_queen|Valkyrie Queen|aether|aether|ACTIVE|0.35|0.5|minecraft:quartz_slab|2DFA542917B960BF
+aether:whirlwind|Whirlwind|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|01A9BB8560CDBEEA
+aether:zephyr|Zephyr|aether|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|3FB9917180BDD7DE
+lost_aether_content:aerwhale_king|Aerwhale King|lost_aether_content|aether|ACTIVE|0.2|0.5|minecraft:quartz_slab|5D3ED62F157A3358
+lost_aether_content:zephyroo|Zephyroo|lost_aether_content|aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|0A3A58449A50F0F5
+aether_dragon:aether_naga|Aether Naga|aether_dragon|overworld,aether|ACTIVE|0.3|0.5|minecraft:quartz_slab|2FC9940D488F99E9
+aether_dragon:aetherdragon|Aether dragon|aether_dragon|overworld|ACTIVE|0.2|0.5|minecraft:quartz_slab|057CA85D33B56974
+aether_dragon:buterfly|Butterfly|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|35F7EA1222396FB1
+aether_dragon:crystalitegolem|Crystalite golem|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|7EDFA92E993A11E6
+aether_dragon:crystaliteminion|Crystalite minion|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|2B8D9F8E46778E55
+aether_dragon:eldershulker|Elder shulker|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|243291AB1BECDBDF
+aether_dragon:guardianangel|Guardian angel|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|6D288DD36ED0F0E7
+aether_dragon:mutatedcritter|Mutated critter|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|2CB54CB54B4D03BD
+aether_dragon:percipitus|Percipitus|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|02385BCCBD16D3B9
+aether_dragon:saltcrab|Salt crab|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|1E447D667C18C412
+aether_dragon:saltcrabking|Salt crab king|aether_dragon|overworld,aether|ACTIVE|0.3|0.5|minecraft:quartz_slab|000AF76D8CE4A985
+aether_dragon:shalkbbbb|Shalk|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|60F8A6A6C0A8DDA0
+aether_dragon:shimaenaga|Shima enaga|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|75B01030EC5A1350
+aether_dragon:spirit|Spirit|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|5C9B3CDA5A522F9A
+aether_dragon:twinkler|Twinkler|aether_dragon|overworld,aether|ACTIVE|0.5|0.5|minecraft:quartz_slab|64FB999EABCF1225
+evilcraft:controlled_zombie|Controlled Zombie|evilcraft|overworld|ACTIVE|0.5|0.5|minecraft:deepslate_brick_slab|7417F3A05E8489A6
+evilcraft:netherfish|Nether Fish|evilcraft|nether|ACTIVE|0.5|0.5|minecraft:deepslate_brick_slab|60AC4C50B17BC6A7
+evilcraft:poisonous_libelle|Poisonous Libelle|evilcraft|overworld|ACTIVE|0.5|0.5|minecraft:deepslate_brick_slab|6A6D25BDC76F6205
+evilcraft:vengeance_spirit|Vengeance Spirit|evilcraft|overworld|ACTIVE|0.5|0.5|minecraft:deepslate_brick_slab|23891CB2BE0EC350
+evilcraft:werewolf|Werewolf|evilcraft|overworld|ACTIVE|0.5|0.5|minecraft:deepslate_brick_slab|518730F8649C4E4E
+botania:doppleganger|Guardian of Gaia|botania|overworld|ACTIVE|0.4|0.5|minecraft:mossy_cobblestone_slab|16C28FA89109946C
+botania:pink_wither|Pink Wither|botania|overworld|ACTIVE|0.5|0.5|minecraft:mossy_cobblestone_slab|4FC87A10BA9F8956
+botania:pixie|Pixie|botania|overworld|ACTIVE|0.5|0.5|minecraft:mossy_cobblestone_slab|258C6360208ECAD4
+mythicbotany:alf_pixie|Alfheim Pixie|mythicbotany|alfheim|ACTIVE|0.5|0.5|minecraft:mossy_cobblestone_slab|5D22E8829CF65A50
+occultism:afrit_wild|Unbound Afrit|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|1878E0F5C69BD815
+occultism:possessed_elder_guardian|Possessed Elder Guardian|occultism|summon|ACTIVE|0.3|0.5|minecraft:polished_blackstone_slab|3DA5C6154E1104ED
+occultism:possessed_enderman|Possessed Enderman|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|3B46F1BEDEF2046A
+occultism:possessed_endermite|Possessed Endermite|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|3255FFB13FE7815E
+occultism:possessed_ghast|Possessed Ghast|occultism|summon|ACTIVE|0.25|0.5|minecraft:polished_blackstone_slab|6892ABD34B40A449
+occultism:possessed_hoglin|Possessed Hoglin|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|31F90D23618BF442
+occultism:possessed_phantom|Possessed Phantom|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|6C986268D0FE68B7
+occultism:possessed_shulker|Possessed Shulker|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|330A8868472BF93B
+occultism:possessed_skeleton|Possessed Skeleton|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|25C8E0E9F4E6D68A
+occultism:possessed_warden|Possessed Warden|occultism|summon|ACTIVE|0.3|0.5|minecraft:polished_blackstone_slab|303A7461FDD83C21
+occultism:possessed_weak_shulker|Possessed Weak Shulker|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|756F56B38D99C553
+occultism:wild_hunt_skeleton|Wild Hunt Skeleton|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|7CEE25CAFEC49550
+occultism:wild_hunt_wither_skeleton|Wild Hunt Wither Skeleton|occultism|summon|ACTIVE|0.5|0.5|minecraft:polished_blackstone_slab|1BA4312E4B3ED3D3
+sgjourney:goauld|Goa'uld|sgjourney|abydos,sg_planets|ACTIVE|0.5|0.5|minecraft:smooth_sandstone_slab|3BB5A4BA87A67157
+sgjourney:human|Human|sgjourney|abydos,sg_planets|ACTIVE|0.5|0.5|minecraft:smooth_sandstone_slab|6A437D8698A4A0CD
+sgjourney:jaffa|Jaffa|sgjourney|abydos,sg_planets|ACTIVE|0.5|0.5|minecraft:smooth_sandstone_slab|7D557640EDAA9110

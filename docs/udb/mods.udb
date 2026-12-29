@@ -17,7 +17,13 @@ lootjs|2.13.1|INF|no|no|ytech_butchery_loot.js
 morejs|0.10.1|INF|no|no|-
 jei|15.75.0.244|INF|no|no|hide_removed_progression_items.js,jei_stage_recipe_filter.js
 polymorph|0.49.11|INF|no|no|-
-ftbquests|2001.4.22|INF|no|no|00_stage_definitions.js
+ftbquests|2001.4.22|INF|no|no|00_stage_definitions.js,config/ftbquests/quests/chapters/mob_trophies.snbt
+ftbessentials|2001.2.4|CORE|no|no|defaultconfigs/ftbessentials-server.snbt(home:max=5,cd=0,wu=0;workstations+rtp=off)
+alexsmobs|1.22.9|ONB|off:quarantine|ow_only|config/alexsmobs.toml,dimension_mob_quarantine_hook.js,dimension_mob_quarantine.js,gen_mob_trophies.py
+citadel|2.6.3-1.20.1|INF|no|no|dep:alexsmobs
+bettervillage|3.3.1|ONB|off:tags_replace|ow_villages|kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_*.json
+libraryferret|4.0.0|INF|no|no|dep:bettervillage
+trophymanager|1.20.1-2.1.3|ONB|no|no|defaultconfigs/trophymanager-server.toml,00_stage_definitions.js,tools/gen_mob_trophies.py,mob_trophies.snbt
 respawn|1.0.0.1|INF|no|no|defaultconfigs/respawn-server.toml,old_world_rules.js
 cpapireforged|1.0.2|INF|no|no|old_world_portal.js
 lionfishapi|3.0|INF|no|no|-
@@ -53,4 +59,4 @@ gateways_to_eternity_mg|1.1.0|AUD|no|no|wip_age
 lostcities|7.5.13|AUD|ow_risk:lostcities,spheres|dim:lostcity|wip_age;dim_gated
 utilitarian|0.9.1|AUD|no|no|wip_age
 utilitix|0.8.29|AUD|no|no|wip_age
-@LIB_SKIP count=107 total_manifests=161 scope=libs,perf,ui,qol,client_addons
+@LIB_SKIP count=106 total_manifests=166 scope=libs,perf,ui,qol,client_addons

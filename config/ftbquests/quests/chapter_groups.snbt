@@ -1,0 +1,7 @@
+{
+	chapter_groups: [
+		{ id: "19A95237D4E0F31F", title: "Progression" }
+		{ id: "741F151D09D93C27", title: "Equitment" }
+		{ id: "692D4A4B28463DC5", title: "Trophies" }
+	]
+}
