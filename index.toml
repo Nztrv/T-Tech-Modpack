@@ -290,7 +290,7 @@ hash = "7fd5ff4e14ef702587a6cafb7c431eb07d6e24d1f07cf3308d8731a791c5b952"
 
 [[files]]
 file = "kubejs/server_scripts/story/overworld_abydos_relic.js"
-hash = "14b9bf592619383d97e22dd1aa2667255dbafabab5f1f0923c1527ad66ba54e8"
+hash = "2b2c891ee6214443e33781eaac92a05487aff99d3c16c8df3663f6fd31186435"
 
 [[files]]
 file = "kubejs/server_scripts/unification/early_material_and_tool_unification.js"

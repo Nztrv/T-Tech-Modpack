@@ -59,7 +59,7 @@ const RELIC_CARDINAL_DIRS = [
 // Active dialing state machine (single ancient gate instance)
 var _relicDial = {
   active: false,
-  phase: 'idle',      // 'start_rot' | 'wait_rot' | 'open_chev' | 'encode_chev' | 'close_chev'
+  phase: 'idle',      // 'start_rot' | 'wait_rot' | 'open_chev' | 'close_chev'
   step: 0,
   waitTicks: 0,
   elapsedTicks: 0,
@@ -123,10 +123,27 @@ function _getRelicCoords(server) {
   if (!data || !data.contains(RELIC_NBT_KEY)) return null
   var tag = data.getCompound(RELIC_NBT_KEY)
   if (!tag || !tag.getBoolean('initialized')) return null
+  var gatePos = new _SG_BlockPos(tag.getInt('gateX'), tag.getInt('gateY'), tag.getInt('gateZ'))
+  var facing = tag.getString('facing')
+  var level = server.getLevel(RELIC_DIM_ID)
+  // Recover a gate moved one block toward its pedestal without rebuilding the dais.
+  if (level && !_getGateBE(level, gatePos)) {
+    var direction = _SG_Direction.byName(facing)
+    if (direction) {
+      var nearby = gatePos.relative(direction)
+      if (_getGateBE(level, nearby) && level.getBlockState(nearby).getValue(_SG_BlockStateProps.HORIZONTAL_FACING).equals(direction)) {
+        gatePos = nearby
+        tag.putInt('gateX', gatePos.x)
+        tag.putInt('gateZ', gatePos.z)
+        data.put(RELIC_NBT_KEY, tag)
+        console.info('[ancient_relic] Recovered gate position at ' + gatePos)
+      }
+    }
+  }
   return {
-    gatePos: new _SG_BlockPos(tag.getInt('gateX'), tag.getInt('gateY'), tag.getInt('gateZ')),
+    gatePos: gatePos,
     buttonPos: new _SG_BlockPos(tag.getInt('btnX'), tag.getInt('btnY'), tag.getInt('btnZ')),
-    facing: tag.getString('facing')
+    facing: facing
   }
 }
 
@@ -689,7 +706,9 @@ BlockEvents.rightClicked('minecraft:stone_button', event => {
     return
   }
 
-  if (gate.isDialing() || gate.isRotating()) {
+  // A failed dial from an earlier version can leave all seven symbols saved.
+  // Allow the next press to reset that completed address and retry.
+  if (gate.isRotating() || (gate.isDialing() && !gate.getAddress().hasPointOfOrigin())) {
     _whisper(player, 'The inner ring is already turning.')
     return
   }
@@ -758,20 +777,20 @@ ServerEvents.tick(event => {
   if (_relicDial.phase === 'open_chev') {
     gate.openChevron()
     _spawnRelicParticles(server, _relicDial.buttonPos, 6)
-    _relicDial.phase = 'encode_chev'
-    _relicDial.waitTicks = 10
-    return
-  }
-
-  if (_relicDial.phase === 'encode_chev') {
-    gate.encodeChevron()
     _relicDial.phase = 'close_chev'
-    _relicDial.waitTicks = 8
+    _relicDial.waitTicks = 18
     return
   }
 
   if (_relicDial.phase === 'close_chev') {
-    gate.closeChevron()
+    // The Milky Way gate encodes on close and dials on the point of origin.
+    // Calling encodeChevron first makes the close reject the duplicate symbol.
+    var result = gate.closeChevron()
+    if (result.feedback().isError()) {
+      console.warn('[ancient_relic] Dial failed at symbol ' + sym + ': ' + result)
+      _abortDial(gate)
+      return
+    }
     _relicDial.step++
 
     if (_relicDial.step >= _relicDial.symbols.length) {
