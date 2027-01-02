@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "twigs_stairs",
+  "name": {
+    "translate": "collapsible_groups.group.twigs_stairs",
+    "fallback": "Twigs Stairs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "twigs"
+      },
+      {
+        "item_path_ends_with": "_stairs"
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_silt_shingle_stairs"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "fb_doors_gates_trapdoors",
+  "name": {
+    "translate": "collapsible_groups.group.fb_doors_gates_trapdoors",
+    "fallback": "Framed Doors, Gates & Trapdoors"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "framedblocks"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_door"
+          },
+          {
+            "item_path_ends_with": "_trapdoor"
+          },
+          {
+            "item_path_ends_with": "_gate"
+          }
+        ]
+      }
+    ]
+  }
+}

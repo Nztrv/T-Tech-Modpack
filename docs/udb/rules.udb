@@ -1,6 +1,6 @@
 @V 1
-@PACK mc=1.20.1 loader=forge-47.4.32 mgr=packwiz mods=166
-@NS m=minecraft g=gtceu y=ytech sp=spartanweaponry fd=farmersdelight bu=butchery ht=hardcore_torches co=copperative lch=larryscopperhopper th=thirst ss=sophisticatedstorage sb=sophisticatedbackpacks ae=ae2 oc=occultism bo=botania mb=mythicbotany bm=bloodmagic ec=evilcraft aet=aether sg=sgjourney ca=cataclysm mt=mahoutsukai hnn=hostilenetworks wr=woot_revived am=alexsmobs bv=bettervillage tm=trophymanager
+@PACK mc=1.20.1 loader=forge-47.4.32 mgr=packwiz mods=170
+@NS m=minecraft g=gtceu y=ytech sp=spartanweaponry fd=farmersdelight bu=butchery ht=hardcore_torches co=copperative lch=larryscopperhopper th=thirst ss=sophisticatedstorage sb=sophisticatedbackpacks ae=ae2 oc=occultism bo=botania mb=mythicbotany bm=bloodmagic ec=evilcraft aet=aether sg=sgjourney ca=cataclysm mt=mahoutsukai hnn=hostilenetworks wr=woot_revived am=alexsmobs bv=bettervillage tm=trophymanager db=decorative_blocks tw=twigs fb=framedblocks sgs=solid_gold_stairs
 @NS_RES c=create t=thermal mk=mekanism ie=immersiveengineering eio=enderio aa=ad_astra de=draconicevolution
 @F o=ore d=deepslate_ore r=raw i=ingot n=nugget b=block p=plate ro=rod ge=gear du=dust sd=small_dust td=tiny_dust w=wire fo=foil ri=ring sc=screw bo=bolt sr=spring fr=frame fl=fluid
 @T T0=primitive_stone T1=copper_bronze_ow T2=iron_nw T3=steam_lv T4=mv T5=hv T6=ev_plus END=draconic_end

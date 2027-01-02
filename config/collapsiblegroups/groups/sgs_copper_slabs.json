@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sgs_copper_slabs",
+  "name": {
+    "translate": "collapsible_groups.group.sgs_copper_slabs",
+    "fallback": "Solid Copper Slabs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "solid_gold_stairs"
+      },
+      {
+        "any": [
+          {
+            "type": "item",
+            "id": "solid_gold_stairs:copper_slab"
+          },
+          {
+            "item_path_ends_with": "_copper_slab"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "twigs_walls",
+  "name": {
+    "translate": "collapsible_groups.group.twigs_walls",
+    "fallback": "Twigs Walls"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "twigs"
+      },
+      {
+        "item_path_ends_with": "_wall"
+      },
+      {
+        "not": {
+          "item_path_ends_with": "_silt_shingle_wall"
+        }
+      }
+    ]
+  }
+}

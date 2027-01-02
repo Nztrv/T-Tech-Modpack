@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "sgs_stairs",
+  "name": {
+    "translate": "collapsible_groups.group.sgs_stairs",
+    "fallback": "Solid Mineral Stairs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "solid_gold_stairs"
+      },
+      {
+        "item_path_ends_with": "_stairs"
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "type": "item",
+              "id": "solid_gold_stairs:copper_stairs"
+            },
+            {
+              "item_path_ends_with": "_copper_stairs"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

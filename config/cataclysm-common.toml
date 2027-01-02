@@ -1,27 +1,27 @@
 # T-Tech Modpack — L_Ender's Cataclysm Common Config (MC 1.20.1 / Cataclysm 3.31)
-# Scoped exclusively to the Abydos Cursed Pyramid encounter scaled for End-of-Copper-Age (stone_age).
+# Scoped exclusively to the Abydos Cursed Pyramid encounter scaled for Bronze Age (bronze_age).
 # Unspecified sections inherit ForgeConfigSpec defaults automatically on load.
 # See docs/CATACLYSM_BALANCE.md for verified stat audit and formulas.
 
 [mobs]
 
 	[mobs.ancient_remnant]
-		# Charge Hp Damage (default: 0.1)
-		charge_hp_damage = 0.04
-		# Hp Damage (default: 0.05)
-		hp_damage = 0.02
-		# Stomp Hp Damage (default: 0.03)
-		stomp_hp_damage = 0.02
+		# Charge Hp Damage (default: 0.1) — removed % max-HP shred
+		charge_hp_damage = 0.0
+		# Hp Damage (default: 0.05) — removed % max-HP shred
+		hp_damage = 0.0
+		# Stomp Hp Damage (default: 0.03) — removed % max-HP shred
+		stomp_hp_damage = 0.0
 		# EarthQuake Damage (default: 11.0)
-		earthquake_damage = 5.5
+		earthquake_damage = 3.0
 		# Ancient Desert Stele Damage (default: 11.0)
-		ancient_desert_stele_damage = 5.5
+		ancient_desert_stele_damage = 3.0
 
 		[mobs.ancient_remnant.combat_config]
-			# Neutral multiplier (TOML min is 0.1 = 45 HP); exact 20.0 HP is set in KubeJS
-			health_multiplier = 1.0
-			# Scale mob attack damage by this value (25.0 * 0.24 = 6.0 base ATK)
-			attack_multiplier = 0.24
+			# Scale mob health by this value (450 * 0.20 = 90.0 HP)
+			health_multiplier = 0.20
+			# Scale mob attack damage by this value (25.0 * 0.15 = 3.75 base ATK)
+			attack_multiplier = 0.15
 
 		[mobs.ancient_remnant.cap_config]
 			# Remove per-hit damage cap
@@ -42,34 +42,34 @@
 			respawner = true
 
 		[mobs.ancient_remnant.ignore_mobgriefing_config]
-			ignore_mobgriefing = true
+			ignore_mobgriefing = false
 
 	[mobs.koboleton]
-		# CauseKoboletontoDropItemInHandPercent
-		drop_hand = 5.0
+		# Disable weapon disarming (default: 5.0%)
+		drop_hand = 0.0
 
 	[mobs.kobolediator]
 
 		[mobs.kobolediator.combat_config]
-			# Scale mob health by this value (180 * 0.42 = 75.6 HP)
-			health_multiplier = 0.42
-			# Scale mob attack damage by this value (14.0 * 0.45 = 6.3 ATK)
-			attack_multiplier = 0.45
+			# Scale mob health by this value (180 * 0.20 = 36.0 HP)
+			health_multiplier = 0.20
+			# Scale mob attack damage by this value (14.0 * 0.225 = 3.15 ATK)
+			attack_multiplier = 0.225
 
 		[mobs.kobolediator.ignore_mobgriefing_config]
 			ignore_mobgriefing = false
 
 	[mobs.wadjet]
 		# Sandstorm Damage (default: 6.0)
-		sandstorm_damage = 3.5
+		sandstorm_damage = 1.75
 		# Ancient Desert Stele Damage (default: 11.0)
-		ancient_desert_stele_damage = 5.0
+		ancient_desert_stele_damage = 2.25
 
 		[mobs.wadjet.combat_config]
-			# Scale mob health by this value (150 * 0.48 = 72.0 HP)
-			health_multiplier = 0.48
-			# Scale mob attack damage by this value (11.0 * 0.50 = 5.5 ATK)
-			attack_multiplier = 0.5
+			# Scale mob health by this value (150 * 0.20 = 30.0 HP)
+			health_multiplier = 0.20
+			# Scale mob attack damage by this value (11.0 * 0.25 = 2.75 ATK)
+			attack_multiplier = 0.25
 
 [spawning]
 	# Disable all Cataclysm overworld/nether/world natural spawns (zero leakage into Old World/Overworld).

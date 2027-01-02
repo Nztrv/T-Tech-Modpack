@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "db_braziers_chandeliers",
+  "name": {
+    "translate": "collapsible_groups.group.db_braziers_chandeliers",
+    "fallback": "Braziers & Chandeliers"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "decorative_blocks"
+      },
+      {
+        "any": [
+          {
+            "type": "item",
+            "id": "decorative_blocks:brazier"
+          },
+          {
+            "type": "item",
+            "id": "decorative_blocks:soul_brazier"
+          },
+          {
+            "type": "item",
+            "id": "decorative_blocks:chandelier"
+          },
+          {
+            "type": "item",
+            "id": "decorative_blocks:soul_chandelier"
+          }
+        ]
+      }
+    ]
+  }
+}

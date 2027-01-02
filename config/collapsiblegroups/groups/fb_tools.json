@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "fb_tools",
+  "name": {
+    "translate": "collapsible_groups.group.fb_tools",
+    "fallback": "FramedBlocks Tools"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "framedblocks"
+      },
+      {
+        "any": [
+          {
+            "type": "item",
+            "id": "framedblocks:framed_hammer"
+          },
+          {
+            "type": "item",
+            "id": "framedblocks:framed_screwdriver"
+          },
+          {
+            "type": "item",
+            "id": "framedblocks:framed_wrench"
+          },
+          {
+            "type": "item",
+            "id": "framedblocks:framed_key"
+          },
+          {
+            "type": "item",
+            "id": "framedblocks:framing_saw"
+          },
+          {
+            "type": "item",
+            "id": "framedblocks:powered_framing_saw"
+          }
+        ]
+      }
+    ]
+  }
+}

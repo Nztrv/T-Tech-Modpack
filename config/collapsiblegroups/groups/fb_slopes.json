@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "fb_slopes",
+  "name": {
+    "translate": "collapsible_groups.group.fb_slopes",
+    "fallback": "Framed Slopes & Corners"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "framedblocks"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_slope"
+          },
+          {
+            "item_path_ends_with": "_threeway_corner"
+          },
+          {
+            "item_path_ends_with": "_threeway_corner_pillar"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "framed_flat_"
+            },
+            {
+              "item_path_contains": "_slope_panel"
+            },
+            {
+              "item_path_contains": "_slope_slab"
+            },
+            {
+              "item_path_ends_with": "_rail"
+            },
+            {
+              "item_path_ends_with": "_rail_slope"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

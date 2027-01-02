@@ -22,7 +22,7 @@ hash = "a2fac3f72345caed119ec8d73a02907275520c3537eb7be41961b9c6d656a215"
 
 [[files]]
 file = "config/cataclysm-common.toml"
-hash = "e16c8a1276a8ab8426abe5dbb54337abd06b5b9ebe6b4b13e8e8c0f573740049"
+hash = "a28ff513f277dac46bac48080ed1ff84fd4bf76a4fd2de4cc568b130262a7799"
 
 [[files]]
 file = "config/collapsiblegroups/collapsiblegroups.toml"
@@ -385,6 +385,26 @@ file = "config/collapsiblegroups/groups/copperative_redstone.json"
 hash = "63ee87a56a6705a81bdd47df0727bb4fca832c53d10c5c178daa5dc8768ed2b5"
 
 [[files]]
+file = "config/collapsiblegroups/groups/db_beams.json"
+hash = "aaf6aa3c0a2f89bc348c570e7ef85da02b71f71bee054d245fd05cc0ec323e44"
+
+[[files]]
+file = "config/collapsiblegroups/groups/db_braziers_chandeliers.json"
+hash = "7ab2e2c6b76e340101baacc0a9fcb706b1ae8c10d12f72c5d901b5f3930fa8df"
+
+[[files]]
+file = "config/collapsiblegroups/groups/db_palisades.json"
+hash = "0346bd410c113a259c7355d2bdda25a5a0b8ad8fd143c7920d4a7169b43f939b"
+
+[[files]]
+file = "config/collapsiblegroups/groups/db_seats.json"
+hash = "b6a57956ddeca06061913f4d743a577d9786c8f4ad5aa41a30ceba63b7c6eaee"
+
+[[files]]
+file = "config/collapsiblegroups/groups/db_supports.json"
+hash = "e5626c3138c159af1d519f691cc833d49e97054a4116414e950686e9d2c95c4e"
+
+[[files]]
 file = "config/collapsiblegroups/groups/evilcraft_blood_promises.json"
 hash = "82439b84a1e9b1dc959f7b89effcfca885f1d2d417d9d03d19f27c345bdaf950"
 
@@ -395,6 +415,58 @@ hash = "c62b02ac3557f8df09799d638ed178d4a86782c97169785bc880e76c8d1814a5"
 [[files]]
 file = "config/collapsiblegroups/groups/evilcraft_undead_dark.json"
 hash = "9cf7bb866f1f52c66e0294ec836c61ff1df0a322bb9441c68f08ff84abe86fc9"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_buttons_plates.json"
+hash = "06b3585bc36b37c403179ddbce7cac5ae830d6520d4345e399dbe15191c749bf"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_corner_slope_panels.json"
+hash = "99342ba5bd810379ab1231eefd3a6596ee2b48f2097d2c7c02297b2639dab89c"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_doors_gates_trapdoors.json"
+hash = "5b749d557dca9b957afa183dda6ec7148608a285f579e13e10efed68e0539c15"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_flat_slope_corners.json"
+hash = "aedfff37087da514a68f8d19736a0bf2b1ecb609b13e30e1f78e0299ad8109ad"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_panels_boards.json"
+hash = "dd4bea1cf6d49e85c4ff151b59b937e55e233233414216f5669f4fb2ecc15847"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_prisms.json"
+hash = "137bf21d506489e5acef1f4d37605be14079c3654746711b37b0a4c66c5b1523"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_rails.json"
+hash = "f96f6e22d4db3248a3cd06a9f94f67f5f2312157832208cc9c9e07139df12759"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_slabs.json"
+hash = "c1675335b4a7c3f2750315377c6ff0d2fd73ee3b4e0092aba0b139f80fb6ba11"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_slope_panels.json"
+hash = "6602cdd81a701717bb9b6083b722cb1b84f6e1e69fe69ae8b605252c93dab639"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_slope_slabs.json"
+hash = "75a25ad6308a138ce0ffd403a0612e817d05a781ac35146dce2088923f658385"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_slopes.json"
+hash = "c420983b9d79817c80561befebe8fbbcc0de91290a9d3d92139454c43a0d484a"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_stairs.json"
+hash = "9f779d89a7854fce8caf25a56ea2fa29631cc10dd9c5e4623ee1446b03670267"
+
+[[files]]
+file = "config/collapsiblegroups/groups/fb_tools.json"
+hash = "fc90ae5805fce9dafbebffc63386ddf88d52512eefd9812e6cef943801787c0e"
 
 [[files]]
 file = "config/collapsiblegroups/groups/fd_cabinets.json"
@@ -579,6 +651,22 @@ hash = "1351dca51cf5b7ce7633043571b99abaf1aa29b1ff11fce98046b3cd0c0922cf"
 [[files]]
 file = "config/collapsiblegroups/groups/sgjourney_stargate_blocks.json"
 hash = "40fb5f7e3f0d7b8de36e375cb869c76afc7b7eb8ffbb85c06204733a0c50df6f"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgs_copper_slabs.json"
+hash = "1cc792d4c55afecbde562a2a1cb13b3b9a186398f9748721f6bac561f404ce96"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgs_copper_stairs.json"
+hash = "52e49e6233646e74a0d83c131fe7270b1d8b837a6a5c6804ce154ed4bd8b7bd1"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgs_slabs.json"
+hash = "0ae512f16edc29f6f11661bfe8a9083d04cae09353ccc6a0d4c9be33898d3b29"
+
+[[files]]
+file = "config/collapsiblegroups/groups/sgs_stairs.json"
+hash = "8f74c6423d80a63f07bf72bbf87c1669f2edf40c6b9702dd0348a9c60819bba4"
 
 [[files]]
 file = "config/collapsiblegroups/groups/ss_basic_barrels.json"
@@ -779,6 +867,46 @@ hash = "3581c958fd4f29acdbde9d802444c5ef26e06bde47afec8bde55afe0cb061099"
 [[files]]
 file = "config/collapsiblegroups/groups/trophymanager_trophies.json"
 hash = "db9fcb35a5a29009c47d2b66ac6b22c6f8157f17a519aab7a8f12a48f4b6debe"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_bricks.json"
+hash = "e54a36089c1e8684e52510a7e43233d621b3aff0d6c2d3da92814f4e7f30db06"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_copper_pillars.json"
+hash = "f6cc8a54f6bf74abc7d3a2180fda1053e44338e1291cf1092431b9bf17dbf959"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_packed_silt.json"
+hash = "77503140b43049c3689da001b362f5d3a73e45d095ec3eeb4b89a1a0cef94c82"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_paper_lanterns.json"
+hash = "dd003889ec036d02e710108fe45b1a5b606d84b7fc489476661b4598f61402f1"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_silt_pots.json"
+hash = "388849ffb0a48627cea2067ed31f1116a0dd8467f773065a9ecee61d2c212b9a"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_silt_shingles.json"
+hash = "90d2d6a626d7902167db81520aaef996c268796f24842a67d9a264c2b21d01d3"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_slabs.json"
+hash = "bf4b672815dd3db122bc7f97010f3eef424cad4b060d6b2864b81b5809f7499f"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_stairs.json"
+hash = "e651f62b1e1e35430376471893c1d34368bb57d868e6a2aa4233b3ce27f2620a"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_tables.json"
+hash = "a78a08c110312b3d3fdfabfead228c6e4260ae8edd0b6c5a8b5ef1a2e34f7f19"
+
+[[files]]
+file = "config/collapsiblegroups/groups/twigs_walls.json"
+hash = "1ed1e9d8d45f9ef91c3b86f0a955b1e7e6f4942a57936b0193dc42e02a72afe7"
 
 [[files]]
 file = "config/collapsiblegroups/groups/utilitarian_carpets.json"
@@ -1126,7 +1254,7 @@ hash = "775d0dec12e6862e03c147291bf07e812ff273275fb877ef31d495f2b5b127f8"
 
 [[files]]
 file = "docs/CATACLYSM_BALANCE.md"
-hash = "16118f0030818f04080726bbd1923a074c8ae105b2b655a501262282f5c42f64"
+hash = "19af97be61b2a119f5e0c04795eccc82a066eb3e70d6b94899dd85efe122cd88"
 
 [[files]]
 file = "docs/STORAGE_PROGRESSION.md"
@@ -1167,6 +1295,22 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/butchery/forge/biome_modifier/sulfuroregeneration_biome_modifier.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/cataclysm/structures/cursed_pyramid_upper1.nbt"
+hash = "ff07e42fbd724b9a7c4d8d75661ee6d003f5001b06778f78b1ec95a803585d4d"
+
+[[files]]
+file = "kubejs/data/cataclysm/structures/cursed_pyramid_upper2.nbt"
+hash = "80ee3563feba0609fcebb8606af26aae4e22ae9ebd6563ff56be57fd52146e51"
+
+[[files]]
+file = "kubejs/data/cataclysm/structures/cursed_pyramid_upper3.nbt"
+hash = "fe17380d10ca6ccae246339b6b98bb9e315d88b124aa57cb4f0e7d3dd3fe2c2a"
+
+[[files]]
+file = "kubejs/data/cataclysm/structures/cursed_pyramid_upper4.nbt"
+hash = "09b58f805c4d60fd3d2f802700083f7a01107f1b419c34b158f9b2febe6e0ed9"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/amethyst_crab_spawn.json"
@@ -1218,7 +1362,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/structure_set/cursed_pyramid_avoid.json"
-hash = "9793b2012bb357c8510b41fad8de0044c8ca5b8e536e424f0ab258d992f4fb2e"
+hash = "732a6513c71c86faf277fc4502ab89a0bf2bd2f60ca544007b92f87bb72c0ce6"
 
 [[files]]
 file = "kubejs/data/cataclysm/worldgen/structure/amethyst_nest.json"
@@ -1254,7 +1398,7 @@ hash = "4133a45ab5b69385c6585a70bbe367ed539cf1d5dceb922899a349b9438f118d"
 
 [[files]]
 file = "kubejs/data/cataclysm/worldgen/structure_set/cursed_pyramid.json"
-hash = "46e99ed6aacd292fd622c44f7f77828f591ea54ccfa8541021fa1183d37e335e"
+hash = "16461c35771779d071c1fe67926ca9629b88f878470b0361f260fa25b9f8a04f"
 
 [[files]]
 file = "kubejs/data/cataclysm/worldgen/structure_set/desert_structures.json"
@@ -1473,8 +1617,12 @@ file = "kubejs/data/old_world/worldgen/placed_feature/ore_redstone_beta.json"
 hash = "bbbf1a5a46a83e14a5a03009d34b735065223a0559b61ad309b008238d543d36"
 
 [[files]]
-file = "kubejs/server_scripts/balance/cataclysm_copper_scaling.js"
-hash = "6be75085a106f4ae9b5fcdec61ac14beca85970d71424127a9844c49440c0988"
+file = "kubejs/data/twigs/loot_modifiers/twig_loot_modifier.json"
+hash = "4338460301c4fa61bc91cd4bd160319a551f5779348b21b2972e1d5593001ca4"
+
+[[files]]
+file = "kubejs/server_scripts/balance/cataclysm_bronze_scaling.js"
+hash = "d5506874302c77d2ef684bd2e4ba6c9cf8d03bcfdc219f2d64601fb4a3da42b3"
 
 [[files]]
 file = "kubejs/server_scripts/compat/ytech_butchery_loot.js"
@@ -1498,7 +1646,7 @@ hash = "9989a868727d998d050a94e6718864d134353257807f43266e7db0501fa47a0d"
 
 [[files]]
 file = "kubejs/server_scripts/progression/ore_harvest_tags.js"
-hash = "addb274ae89f0ee101bf295983b63504d2cfec39808b8630f26d6de8cd80d87b"
+hash = "c0c259bf4ce395400e38c29d5f06bce481e522bd59ddeb57f1315ce2de9b2501"
 
 [[files]]
 file = "kubejs/server_scripts/progression/storage_tier_progression.js"
@@ -1510,7 +1658,7 @@ hash = "01e801038414d2bd60e6da0fda88e64888b103798d651af2ebe13630da153b56"
 
 [[files]]
 file = "kubejs/server_scripts/stages/00_stage_definitions.js"
-hash = "91ebedc1f177351bf6480e37a1de98c3a0ddf4629bb4e51cd800018137f7bc8c"
+hash = "8b99faf0058af52ffa62be197b468f0161bd8bc9808ad4273e5c6de44ec1f2ff"
 
 [[files]]
 file = "kubejs/server_scripts/stages/01_stage_triggers.js"
@@ -1527,6 +1675,10 @@ hash = "fee50458f788fbe5252d5e31b68c6ed49d7f37a7ef5128028b21b77fa8ad2c24"
 [[files]]
 file = "kubejs/server_scripts/world/dimension_mob_quarantine.js"
 hash = "1c98d7acaddae865bfe5af04127af33caaf8748c996bac4626184cdbe1d2edfb"
+
+[[files]]
+file = "kubejs/startup_scripts/cataclysm_combat_hooks.js"
+hash = "ea2a66881d2429ccbd582b4b36bec8b975be034cbbb61debfc7fdb213125e45f"
 
 [[files]]
 file = "kubejs/startup_scripts/dimension_mob_quarantine_hook.js"
@@ -1834,6 +1986,11 @@ hash = "6ce209c1fb04329eb79b5782b6655f5ae6800b4d0be3d412fff5cd75ae973166"
 metafile = true
 
 [[files]]
+file = "mods/decorative-blocks.pw.toml"
+hash = "dc23ac7c75b3f33b93f5725c9d6cfb2e62575550f2b8b01683397e35ad1a3955"
+metafile = true
+
+[[files]]
 file = "mods/default-options.pw.toml"
 hash = "6311134242af3f639923e825caea40821c7e7ee7caadf4105234f5d7fa44ec8b"
 metafile = true
@@ -1921,6 +2078,11 @@ metafile = true
 [[files]]
 file = "mods/flickerfix.pw.toml"
 hash = "bbcdcd1dce16605ea617b4c5f5b7da6f635017671d82da7a336e2e42c983e24a"
+metafile = true
+
+[[files]]
+file = "mods/framedblocks.pw.toml"
+hash = "9fd68ed0b2b69ddabb1cc6c6c13251c4894a7a017cdd80032d92759954270e15"
 metafile = true
 
 [[files]]
@@ -2309,6 +2471,11 @@ hash = "b592adf84840a655afc338c00be282ebe451a295a3ef73ec9d6c54e84a7803c2"
 metafile = true
 
 [[files]]
+file = "mods/solid-gold-stairs.pw.toml"
+hash = "82dd668e2c765d6b159f6d5c02e195829f7ad3feb2aa9d03071c417f4df5efbc"
+metafile = true
+
+[[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
 hash = "a52e20488f751c567c640b50767fa2de657fc4cb63105520cdd10c9c1d439c60"
 metafile = true
@@ -2366,6 +2533,11 @@ metafile = true
 [[files]]
 file = "mods/trashslot.pw.toml"
 hash = "4d18e1f93525f313ccba193e0600373f4c117616fda26dcb33bf3361d106dca0"
+metafile = true
+
+[[files]]
+file = "mods/twigs.pw.toml"
+hash = "08a5b69474ddf223809a4e624f123dd3886362011663989c1bbacd6b5167baf0"
 metafile = true
 
 [[files]]

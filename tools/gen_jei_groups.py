@@ -1010,6 +1010,117 @@ def build_new_groups() -> List[Tuple[str, str, Dict[str, Any]]]:
     # =======================================================================
     add("utilitarian_carpets", "No-Soliciting Carpets", ns_rule("utilitarian", f_end("_soliciting_carpet")))
 
+    # =======================================================================
+    # 25. DECORATIVE BLOCKS (54 items)
+    # =======================================================================
+    add("db_beams", "Decorative Beams", ns_rule("decorative_blocks", f_end("_beam")))
+    add("db_palisades", "Decorative Palisades", ns_rule("decorative_blocks", f_end("_palisade")))
+    add("db_seats", "Decorative Seats", ns_rule("decorative_blocks", f_end("_seat")))
+    add("db_supports", "Decorative Supports", ns_rule("decorative_blocks", f_end("_support")))
+    add("db_braziers_chandeliers", "Braziers & Chandeliers", ns_rule("decorative_blocks",
+        f_id("decorative_blocks:brazier"), f_id("decorative_blocks:soul_brazier"),
+        f_id("decorative_blocks:chandelier"), f_id("decorative_blocks:soul_chandelier")
+    ))
+
+    # =======================================================================
+    # 26. TWIGS (259 items)
+    # =======================================================================
+    add("twigs_silt_shingles", "Twigs Silt Shingles", ns_rule("twigs",
+        f_end("_silt_shingles"), f_end("_silt_shingle_slab"),
+        f_end("_silt_shingle_stairs"), f_end("_silt_shingle_wall")
+    ))
+    add("twigs_packed_silt", "Twigs Packed Silt", ns_rule("twigs",
+        f_end("_packed_silt"), f_id("twigs:packed_silt")
+    ))
+    add("twigs_silt_pots", "Twigs Silt Pots", ns_rule("twigs",
+        f_end("_silt_pot"), f_id("twigs:silt_pot")
+    ))
+    add("twigs_tables", "Twigs Tables", ns_rule("twigs", f_end("_table")))
+    add("twigs_paper_lanterns", "Twigs Paper Lanterns", ns_rule("twigs",
+        f_end("_paper_lantern"), f_id("twigs:paper_lantern")
+    ))
+    add("twigs_copper_pillars", "Twigs Copper Pillars", ns_rule("twigs",
+        f_end("_copper_pillar"), f_id("twigs:copper_pillar")
+    ))
+    add("twigs_slabs", "Twigs Slabs", ns_rule("twigs",
+        f_end("_slab"), exclude=[f_end("_silt_shingle_slab")]
+    ))
+    add("twigs_stairs", "Twigs Stairs", ns_rule("twigs",
+        f_end("_stairs"), exclude=[f_end("_silt_shingle_stairs")]
+    ))
+    add("twigs_walls", "Twigs Walls", ns_rule("twigs",
+        f_end("_wall"), exclude=[f_end("_silt_shingle_wall")]
+    ))
+    add("twigs_bricks", "Twigs Bricks & Polished Stones", ns_rule("twigs",
+        f_end("_bricks"), f_start("polished_"),
+        exclude=[f_end("_slab"), f_end("_stairs"), f_end("_wall")]
+    ))
+
+    # =======================================================================
+    # 27. FRAMEDBLOCKS (200+ items)
+    # =======================================================================
+    fb_flat = f_start("framed_flat_")
+    fb_csp = [f_has("_corner_slope_panel")]
+    fb_rail = [f_end("_rail"), f_end("_rail_slope")]
+    add("fb_flat_slope_corners", "Framed Flat Slope Corners", ns_rule("framedblocks", fb_flat))
+    add("fb_corner_slope_panels", "Framed Corner Slope Panels", ns_rule("framedblocks",
+        f_has("_corner_slope_panel"), exclude=[fb_flat]
+    ))
+    add("fb_slope_panels", "Framed Slope Panels", ns_rule("framedblocks",
+        f_has("_slope_panel"), exclude=[fb_flat] + fb_csp
+    ))
+    add("fb_slope_slabs", "Framed Slope Slabs", ns_rule("framedblocks",
+        f_has("_slope_slab"), exclude=[fb_flat]
+    ))
+    add("fb_rails", "Framed Rails & Rail Slopes", ns_rule("framedblocks",
+        f_end("_rail"), f_end("_rail_slope")
+    ))
+    add("fb_slopes", "Framed Slopes & Corners", ns_rule("framedblocks",
+        f_end("_slope"), f_end("_threeway_corner"), f_end("_threeway_corner_pillar"),
+        exclude=[fb_flat, f_has("_slope_panel"), f_has("_slope_slab")] + fb_rail
+    ))
+    add("fb_stairs", "Framed Stairs", ns_rule("framedblocks",
+        f_end("_stairs"), f_end("_stairs_panel"), f_end("_stairs_slab")
+    ))
+    add("fb_doors_gates_trapdoors", "Framed Doors, Gates & Trapdoors", ns_rule("framedblocks",
+        f_end("_door"), f_end("_trapdoor"), f_end("_gate")
+    ))
+    add("fb_buttons_plates", "Framed Buttons & Pressure Plates", ns_rule("framedblocks",
+        f_end("_button"), f_end("_pressure_plate")
+    ))
+    add("fb_prisms", "Framed Prisms", ns_rule("framedblocks",
+        f_end("_prism"), f_end("_prism_corner")
+    ))
+    add("fb_slabs", "Framed Slabs", ns_rule("framedblocks",
+        f_end("_slab"), f_end("_slab_corner"), f_end("_slab_edge"),
+        exclude=[fb_flat, f_has("_slope_slab"), f_end("_stairs_slab")]
+    ))
+    add("fb_panels_boards", "Framed Panels & Boards", ns_rule("framedblocks",
+        f_end("_panel"), f_end("_board"),
+        exclude=[fb_flat, f_has("_slope_panel"), f_end("_stairs_panel")] + fb_csp
+    ))
+    add("fb_tools", "FramedBlocks Tools", ns_rule("framedblocks",
+        f_id("framedblocks:framed_hammer"), f_id("framedblocks:framed_screwdriver"),
+        f_id("framedblocks:framed_wrench"), f_id("framedblocks:framed_key"),
+        f_id("framedblocks:framing_saw"), f_id("framedblocks:powered_framing_saw")
+    ))
+
+    # =======================================================================
+    # 28. SOLID GOLD STAIRS (38 items)
+    # =======================================================================
+    add("sgs_copper_stairs", "Solid Copper Stairs", ns_rule("solid_gold_stairs",
+        f_id("solid_gold_stairs:copper_stairs"), f_end("_copper_stairs")
+    ))
+    add("sgs_copper_slabs", "Solid Copper Slabs", ns_rule("solid_gold_stairs",
+        f_id("solid_gold_stairs:copper_slab"), f_end("_copper_slab")
+    ))
+    add("sgs_stairs", "Solid Mineral Stairs", ns_rule("solid_gold_stairs",
+        f_end("_stairs"), exclude=[f_id("solid_gold_stairs:copper_stairs"), f_end("_copper_stairs")]
+    ))
+    add("sgs_slabs", "Solid Mineral Slabs", ns_rule("solid_gold_stairs",
+        f_end("_slab"), exclude=[f_id("solid_gold_stairs:copper_slab"), f_end("_copper_slab")]
+    ))
+
     return groups
 
 
@@ -1152,6 +1263,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "aiotbotania", "aether", "lost_aether_content", "aether_dragon", "bloodmagic",
         "sgjourney", "cataclysm", "occultism", "ae2", "evilcraft", "woot_revived",
         "mahoutsukai", "utilitix", "utilitarian",
+        "decorative_blocks", "twigs", "framedblocks", "solid_gold_stairs",
     ]
     print("\n=== PER-MOD COVERAGE (existing + built-in + new) ===")
     for m in focus_mods:

@@ -24,6 +24,11 @@ ServerEvents.tags('block', event => {
     'ytech:nether_iron_ore'
   ]
 
+  const bronzeTierCapstoneBlocks = [
+    'solid_gold_stairs:gold_stairs',
+    'solid_gold_stairs:gold_slab'
+  ]
+
   const ironTierOres = [
     'minecraft:gold_ore',
     'minecraft:deepslate_gold_ore',
@@ -33,6 +38,7 @@ ServerEvents.tags('block', event => {
   // Ensure all target ores remain pickaxe-mineable.
   event.add('minecraft:mineable/pickaxe', stoneTierOres)
   event.add('minecraft:mineable/pickaxe', bronzeTierOres)
+  event.add('minecraft:mineable/pickaxe', bronzeTierCapstoneBlocks)
   event.add('minecraft:mineable/pickaxe', ironTierOres)
 
   // Stone tier: Copper & Cassiterite (Tin) ores (remove from any higher tier tags).
@@ -50,6 +56,15 @@ ServerEvents.tags('block', event => {
   event.remove('ttech:needs_tin_tool', bronzeTierOres)
   event.remove('minecraft:needs_iron_tool', bronzeTierOres)
   event.add('ttech:needs_bronze_tool', bronzeTierOres)
+
+  // Bronze tier: Cursed Pyramid gold capstone blocks (Solid Gold Stairs overrides needs_iron_tool).
+  event.remove('minecraft:needs_stone_tool', bronzeTierCapstoneBlocks)
+  event.remove('ttech:needs_copper_tool', bronzeTierCapstoneBlocks)
+  event.remove('ttech:needs_tin_tool', bronzeTierCapstoneBlocks)
+  event.remove('minecraft:needs_iron_tool', bronzeTierCapstoneBlocks)
+  event.remove('ttech:needs_gold_tool', bronzeTierCapstoneBlocks)
+  event.remove('minecraft:needs_diamond_tool', bronzeTierCapstoneBlocks)
+  event.add('ttech:needs_bronze_tool', bronzeTierCapstoneBlocks)
 
   // Iron tier: Gold ores including Nether Gold Ore (remove from any lower tier tags).
   event.remove('minecraft:needs_stone_tool', ironTierOres)

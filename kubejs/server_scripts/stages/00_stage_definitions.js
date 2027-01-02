@@ -81,9 +81,11 @@ const YTECH_STONE_TIN_IDS = [
   'ytech:tin_mortar_and_pestle', 'ytech:tin_shears'
 ]
 
-// Copper-Age / Abydos Cursed Pyramid carve-outs (unlocked in stone_age; excluded from wip_age)
-const STONE_AGE_ABYDOS_CATACLYSM_IDS = [
+// Bronze-Age / Abydos Cursed Pyramid carve-outs (unlocked in bronze_age; excluded from wip_age)
+const BRONZE_AGE_ABYDOS_CATACLYSM_IDS = [
   'kubejs:remnant_sigil',
+  'solid_gold_stairs:gold_stairs',
+  'solid_gold_stairs:gold_slab',
   'cataclysm:desert_eye',
   'cataclysm:necklace_of_the_desert',
   'cataclysm:koboleton_bone',
@@ -241,7 +243,8 @@ const STONE_AGE_COLOR_SUFFIXES = [
 ]
 
 const BRONZE_AGE_VANILLA_PATHS = [
-  'iron_ore', 'deepslate_iron_ore', 'raw_iron', 'raw_iron_block'
+  'iron_ore', 'deepslate_iron_ore', 'raw_iron', 'raw_iron_block',
+  'raw_gold', 'gold_ingot', 'gold_nugget'
 ]
 
 const IRON_AGE_VANILLA_PATHS = [
@@ -256,7 +259,7 @@ const IRON_AGE_VANILLA_PATHS = [
   'anvil', 'chipped_anvil', 'damaged_anvil', 'blast_furnace',
   'rail', 'minecart', 'chest_minecart', 'furnace_minecart', 'hopper_minecart',
   'iron_horse_armor', 'tripwire_hook', 'compass', 'piston', 'sticky_piston',
-  'gold_ore', 'deepslate_gold_ore', 'raw_gold', 'raw_gold_block',
+  'gold_ore', 'deepslate_gold_ore', 'raw_gold_block',
   'lapis_ore', 'deepslate_lapis_ore', 'lapis_lazuli', 'lapis_block',
   'redstone_ore', 'deepslate_redstone_ore', 'redstone', 'redstone_block'
 ]
@@ -725,8 +728,8 @@ ServerEvents.loaded(() => {
     }
     var wipNamespaces = Object.keys(wipNamespaceSet).sort()
 
-    var stoneAgeAbydosCataclysmItems = collectExplicitItems(STONE_AGE_ABYDOS_CATACLYSM_IDS)
-    restrictItemList('stage_stone_age_abydos_cataclysm', 'stone_age', stoneAgeAbydosCataclysmItems)
+    var bronzeAgeAbydosCataclysmItems = collectExplicitItems(BRONZE_AGE_ABYDOS_CATACLYSM_IDS)
+    restrictItemList('stage_bronze_age_abydos_cataclysm', 'bronze_age', bronzeAgeAbydosCataclysmItems)
 
     var questBookList = collectExplicitItems(['ftbquests:book', 'trophymanager:trophy'])
     var wipExcludedItems = dedupeItems([].concat(
@@ -735,7 +738,7 @@ ServerEvents.loaded(() => {
       gtceuStoneItems,
       gtceuBronzeItems,
       gtceuIronItems,
-      stoneAgeAbydosCataclysmItems,
+      bronzeAgeAbydosCataclysmItems,
       disabledCataclysmEyeItems
     ))
     if (wipNamespaces.length > 0) {
@@ -768,7 +771,7 @@ ServerEvents.loaded(() => {
     restrictDim('stage_dim_bloodmagic_dungeon', 'wip_age', 'bloodmagic:dungeon')
     restrictDim('stage_dim_mahoutsukai_marble', 'wip_age', 'mahoutsukai:reality_marble')
     restrictDim('stage_dim_woot_drop_sim', 'wip_age', 'woot_revived:drop_simulator')
-    restrictDim('stage_dim_sg_abydos', 'stone_age', 'sgjourney:abydos')
+    restrictDim('stage_dim_sg_abydos', 'bronze_age', 'sgjourney:abydos')
     restrictDim('stage_dim_sg_athos', 'wip_age', 'sgjourney:athos')
     restrictDim('stage_dim_sg_cavum_tenebrae', 'wip_age', 'sgjourney:cavum_tenebrae')
     restrictDim('stage_dim_sg_chulak', 'wip_age', 'sgjourney:chulak')

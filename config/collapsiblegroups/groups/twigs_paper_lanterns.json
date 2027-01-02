@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "twigs_paper_lanterns",
+  "name": {
+    "translate": "collapsible_groups.group.twigs_paper_lanterns",
+    "fallback": "Twigs Paper Lanterns"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "twigs"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_paper_lantern"
+          },
+          {
+            "type": "item",
+            "id": "twigs:paper_lantern"
+          }
+        ]
+      }
+    ]
+  }
+}

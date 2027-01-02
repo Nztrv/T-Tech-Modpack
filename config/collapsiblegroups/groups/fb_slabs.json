@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "fb_slabs",
+  "name": {
+    "translate": "collapsible_groups.group.fb_slabs",
+    "fallback": "Framed Slabs"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "framedblocks"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_slab"
+          },
+          {
+            "item_path_ends_with": "_slab_corner"
+          },
+          {
+            "item_path_ends_with": "_slab_edge"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_starts_with": "framed_flat_"
+            },
+            {
+              "item_path_contains": "_slope_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs_slab"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

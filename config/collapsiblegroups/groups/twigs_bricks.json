@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "twigs_bricks",
+  "name": {
+    "translate": "collapsible_groups.group.twigs_bricks",
+    "fallback": "Twigs Bricks & Polished Stones"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "twigs"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_bricks"
+          },
+          {
+            "item_path_starts_with": "polished_"
+          }
+        ]
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "item_path_ends_with": "_slab"
+            },
+            {
+              "item_path_ends_with": "_stairs"
+            },
+            {
+              "item_path_ends_with": "_wall"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

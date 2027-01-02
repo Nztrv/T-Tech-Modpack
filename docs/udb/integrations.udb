@@ -15,3 +15,7 @@ alexsmobs|curios|compat|NATIVE|Optional Curios compatibility built into trophyma
 trophymanager|ftbquests|reward_sync|INSTALLED|tools/gen_mob_trophies.py generates config/ftbquests/quests/chapters/mob_trophies.snbt from docs/udb/mobs.udb
 cataclysm|sgjourney|worldgen_scope|INSTALLED|kubejs/data/cataclysm/ scopes Cursed Pyramid exclusively to sgjourney:abydos_desert; Cataclysm villages disabled
 moderner_beta|bettervillage|worldgen_isolation|INSTALLED|kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_*.json replace=true overrides block villages in old_world & abydos
+cataclysm|solid_gold_stairs|pyramid_capstone|INSTALLED|kubejs/data/cataclysm/structures/cursed_pyramid_upper{1..4}.nbt replaces Y>=33 bamboo capstone with gold_stairs/gold_slab; lossy breakdown (9/4 ingots) in cataclysm_bronze_scaling.js
+twigs|moderner_beta|loot_isolation|INSTALLED|kubejs/data/twigs/loot_modifiers/twig_loot_modifier.json blocks twig drops inside old_world:old_world
+framedblocks|jei|recipe_viewer|NATIVE|Built-in JEI compat in FramedBlocks 9.4.3
+decorative_blocks|jei|recipe_viewer|NATIVE|Built-in JEI compat in Decorative Blocks 4.1.3

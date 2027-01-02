@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "twigs_silt_shingles",
+  "name": {
+    "translate": "collapsible_groups.group.twigs_silt_shingles",
+    "fallback": "Twigs Silt Shingles"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "twigs"
+      },
+      {
+        "any": [
+          {
+            "item_path_ends_with": "_silt_shingles"
+          },
+          {
+            "item_path_ends_with": "_silt_shingle_slab"
+          },
+          {
+            "item_path_ends_with": "_silt_shingle_stairs"
+          },
+          {
+            "item_path_ends_with": "_silt_shingle_wall"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "fb_corner_slope_panels",
+  "name": {
+    "translate": "collapsible_groups.group.fb_corner_slope_panels",
+    "fallback": "Framed Corner Slope Panels"
+  },
+  "enabled": true,
+  "filter": {
+    "all": [
+      {
+        "type": "item",
+        "namespace": "framedblocks"
+      },
+      {
+        "item_path_contains": "_corner_slope_panel"
+      },
+      {
+        "not": {
+          "item_path_starts_with": "framed_flat_"
+        }
+      }
+    ]
+  }
+}
